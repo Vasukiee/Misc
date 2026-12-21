@@ -283,7 +283,7 @@
       </div>
       <div class="sliders">
         <label class="sl"><span class="sl-top">Estensione (moduli per lato) <b id="v-n"></b></span><input type="range" id="sl-n" min="3" max="7" step="1" value="5"></label>
-        <label class="sl"><span class="sl-top">Passo maglia arterie <b id="v-S"></b></span><input type="range" id="sl-S" min="500" max="1000" step="25" value="700"></label>
+        <label class="sl"><span class="sl-top">Passo maglia arterie <b id="v-S"></b></span><input type="range" id="sl-S" min="504" max="1000" step="8" value="704"></label>
         <label class="sl"><span class="sl-top">Organicità (terreno, curve) <b id="v-org"></b></span><input type="range" id="sl-org" min="0" max="100" step="5" value="40"></label>
         <label class="sl"><span class="sl-top">Tolleranza allineamento <b id="v-tol"></b></span><input type="range" id="sl-tol" min="0" max="20" step="1" value="6"></label>
       </div>
@@ -368,7 +368,7 @@
       <div class="rule-block">
         <div class="rule-title">Le 6 regole del modulo</div>
         <ol>
-          <li><strong>Prima le arterie, poi i quartieri.</strong> Traccia la maglia di strade grandi/medie (500–1000 m) seguendo terreno, fiumi e coste. Ogni maglia chiusa è un modulo.</li>
+          <li><strong>Prima le arterie, poi i quartieri.</strong> Traccia la maglia di strade grandi/medie (504–1000 m, sempre a multipli di 8 m: una cella) seguendo terreno, fiumi e coste. Ogni maglia chiusa è un modulo.</li>
           <li><strong>1 modulo = 1 orientamento.</strong> La griglia locale si allinea al lato più importante del modulo (il "fronte"), di solito l'arteria da cui arriva il traffico.</li>
           <li><strong>Le strade locali non attraversano mai una cucitura.</strong> Finiscono a T sull'arteria. Solo i collettori passano da un modulo all'altro.</li>
           <li><strong>Prima strada locale = CtC esatto dal fronte</strong> (96 m + metà larghezze, vedi sezione III). Così la prima fila di lotti è piena.</li>
@@ -494,7 +494,7 @@
         <div class="line"><span>Strade</span><span>Piccole 2c dentro, medie ai bordi</span></div>
         <div class="line"><span>Isolato</span><span>12 celle × 30–36 celle</span></div>
         <div class="line"><span>CtC</span><span>112 m (piccola + piccola)</span></div>
-        <div class="desc">Isolati lunghi = meno incroci per i camion. Ogni isolato deve uscire su un collettore in meno di 2 incroci. Si zonizza dalla fondazione (M0), ma <strong>non in città</strong>: nel pianificatore è un ramo a parte, sottovento, oltre una fascia libera di circa 350 m, con il suo raccordo autostradale. Primo modulo in fase 1 (con discarica e deposito bus), secondo in fase 3.</div>
+        <div class="desc">Isolati lunghi = meno incroci per i camion. Ogni isolato deve uscire su un collettore in meno di 2 incroci. Si zonizza dalla fondazione (M0), ma <strong>non in città</strong>: nel pianificatore è un ramo a parte, sottovento, oltre una fascia libera di circa 352 m, con il suo raccordo autostradale. Primo modulo in fase 1 (con discarica e deposito bus), secondo in fase 3.</div>
       </div>
       <div class="zone-card">
         <div class="zone-card-title" style="color:#7d9a6a">2. Industria specializzata</div>
@@ -532,7 +532,7 @@
   </div>
   <div class="section-body">
     <div class="note">
-      <strong>La regola del buffer:</strong> mai attaccare la griglia urbana allo svincolo. Lascia un'arteria libera per circa <strong>240–300 m</strong> prima del primo incrocio, così le code dello svincolo non risalgono in città. La ferrovia corre al margine della metropoli; la metro si prolunga verso aeroporto e stazione.
+      <strong>La regola del buffer:</strong> mai attaccare la griglia urbana allo svincolo. Lascia un'arteria libera per circa <strong>240–304 m</strong> prima del primo incrocio, così le code dello svincolo non risalgono in città. La ferrovia corre al margine della metropoli; la metro si prolunga verso aeroporto e stazione.
     </div>
     <div class="map-wrap" style="max-width:800px; margin:0 auto;">
       <canvas id="macroMap" width="800" height="420" style="cursor:default;"></canvas>
@@ -622,7 +622,7 @@
         <div class="zone-card-title" style="color:var(--accent2)">Bus (adduzione)</div>
         <div class="line"><span>Ruolo</span><span>Raccolta capillare</span></div>
         <div class="line"><span>Percorso</span><span>Collettore e locali del modulo</span></div>
-        <div class="desc">Una linea per modulo, corta (2–4 km). Tocca il fronte dove passa il tram. Fermate ogni 300–400 m: troppe fermate rallentano tutta la linea.</div>
+        <div class="desc">Una linea per modulo, corta (2–4 km). Tocca il fronte dove passa il tram. Fermate ogni 304–400 m: troppe fermate rallentano tutta la linea.</div>
       </div>
       <div class="zone-card">
         <div class="zone-card-title" style="color:var(--srv-med)">Tram (asse portante)</div>
@@ -751,9 +751,9 @@
   <div class="section-body">
     <div class="hierarchy">
       <div class="h-row"><span class="tag">AUTOSTRADA</span><span class="h-name">Carreggiate separate, solo svincoli</span><span class="h-vals">svincoli ogni 1,5–2 km</span></div>
-      <div class="h-arrow">↓ svincolo + buffer di 240–300 m senza incroci</div>
-      <div class="h-row"><span class="tag">ARTERIA</span><span class="h-name">Grande 6c (32 m) / Viale 8c (40 m)</span><span class="h-vals">maglia 500–1000 m · tram</span></div>
-      <div class="h-arrow">↓ cuciture tra moduli: incroci ogni 200–400 m</div>
+      <div class="h-arrow">↓ svincolo + buffer di 240–304 m senza incroci</div>
+      <div class="h-row"><span class="tag">ARTERIA</span><span class="h-name">Grande 6c (32 m) / Viale 8c (40 m)</span><span class="h-vals">maglia 504–1000 m · tram</span></div>
+      <div class="h-arrow">↓ cuciture tra moduli: incroci ogni 208–400 m</div>
       <div class="h-row"><span class="tag">COLLETTORE</span><span class="h-name">Media 4c (24 m), spina e collettore del modulo</span><span class="h-vals">bus · servizi</span></div>
       <div class="h-arrow">↓ dentro il modulo</div>
       <div class="h-row"><span class="tag">LOCALE</span><span class="h-name">Piccola 2c (16 m) / Vicolo (8 m)</span><span class="h-vals">CtC 112 m · zoning</span></div>
@@ -802,6 +802,7 @@ const ROAD = {
 };
 const CELL = 8;
 const ZONE_DEPTH = 6 * CELL;          // 48 m per lato
+const q8 = v => Math.round(v / CELL) * CELL;   // aggancio alla cella di 8 m
 function ctcDist(a, b, depth) {
   const d = (depth === undefined ? 6 : depth) * CELL * 2;
   return d + ROAD[a].w / 2 + ROAD[b].w / 2;
@@ -1206,9 +1207,13 @@ function ctcDist(a, b, depth) {
           const x = i * S, y = j * S;
           const wx = Math.sin(y / (S * 1.5) + ph1) * 0.30 + Math.sin((x + y) / (S * 2.4) + ph3) * 0.12;
           const wy = Math.sin(x / (S * 1.7) + ph2) * 0.30;
-          nodes[j][i] = V(x + (wx + jit[j][i].x * 0.32) * S * org * k, y + (wy + jit[j][i].y * 0.32) * S * org * k);
+          // in CS2 le strade si costruiscono a passi di una cella (8 m): nodi sulla griglia di 8 m
+          nodes[j][i] = V(q8(x + (wx + jit[j][i].x * 0.32) * S * org * k), q8(y + (wy + jit[j][i].y * 0.32) * S * org * k));
         }
       }
+      // fronte del borgo (lato sud): punto medio su una cella intera, così il raccordo è un multiplo di 8
+      const fi = Math.floor((n - 1) / 2);
+      if ((nodes[n][fi].y + nodes[n][fi + 1].y) % 16 !== 0) nodes[n][fi + 1].y += 8;
       let ok = true;
       for (let j = 0; j < n && ok; j++) for (let i = 0; i < n && ok; i++) {
         const q = [nodes[j][i], nodes[j][i + 1], nodes[j + 1][i + 1], nodes[j + 1][i]];
@@ -1249,11 +1254,11 @@ function ctcDist(a, b, depth) {
     // ramo industriale: fuori dalla griglia urbana, sottovento (ovest), separato dalle case da una
     // fascia libera e collegato direttamente all'autostrada. Modulo A in fase 1 (l'industria serve
     // dalla fondazione, M0), modulo B in fase 3 a nord di A.
-    const GAP = 350, NG = (n + 1) * (n + 1);
+    const GAP = 352, NG = (n + 1) * (n + 1);
     let gx0 = Infinity, gy1 = -Infinity;
     nodes.forEach(r => r.forEach(q => { gx0 = Math.min(gx0, q.x); gy1 = Math.max(gy1, q.y); }));
-    const ix1 = Math.min(nodes[n - 1][0].x, nodes[n][0].x) - GAP, ix0 = ix1 - S, iy1 = nodes[n][0].y - 20, iy0 = iy1 - S, iyB = iy0 - S;
-    const xnodes = [V(ix0, iy0), V(ix1, iy0), V(ix1, iy1), V(ix0, iy1), V(ix0 + 30, iyB), V(ix1 - 30, iyB)];
+    const ix1 = gx0 - GAP, ix0 = ix1 - S, iy1 = nodes[n][0].y - 24, iy0 = iy1 - S, iyB = iy0 - S;
+    const xnodes = [V(ix0, iy0), V(ix1, iy0), V(ix1, iy1), V(ix0, iy1), V(ix0 + 32, iyB), V(ix1 - 32, iyB)];
     const indA = { id: faces.length, i: -9, j: -9, poly: [xnodes[0], xnodes[1], xnodes[2], xnodes[3]], ekeys: ['xAB', 'xAr', 'xAb', 'xAl'], nb: [-1, -1, -1, -1], corners: [NG, NG + 1, NG + 2, NG + 3] };
     faces.push(indA);
     const indB = { id: faces.length, i: -9, j: -9, poly: [xnodes[4], xnodes[5], xnodes[1], xnodes[0]], ekeys: ['xBt', 'xBr', 'xAB', 'xBl'], nb: [-1, -1, indA.id, -1], corners: [NG + 4, NG + 5, NG + 1, NG] };
@@ -1381,20 +1386,20 @@ function ctcDist(a, b, depth) {
     nodes.forEach(r => r.forEach(p => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }));
     const gridMinX = minX;
     xnodes.forEach(p => { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); });
-    const hwY = maxY + 300;
+    const hwY = q8(maxY + 296);
     const indLink = { a: lerp(xnodes[3], xnodes[2], 0.5), b: V((xnodes[3].x + xnodes[2].x) / 2, hwY) };
     const interchange = V(origin.anchor.x, hwY);
-    const railY = minY - 320;
+    const railY = q8(minY - 320);
     const railStation = V(nodes[0][ic].x + (nodes[0][ic + 1].x - nodes[0][ic].x) / 2, railY);
     const airport = V(maxX + 650, (minY + maxY) / 2 + (jc - n / 2) * S * 0.5);
     // industria specializzata: area libera sopra la risorsa, fuori dalla griglia e sottovento (ovest)
-    const spC = V(minX - 330, (iy0 + iy1) / 2 - 120), spPoly = [];
+    const spC = V(minX - 328, (iy0 + iy1) / 2 - 120), spPoly = [];
     for (let k = 0; k < 9; k++) {
       const a = k / 9 * Math.PI * 2, r = 230 * (0.75 + 0.45 * rnd());
       spPoly.push(V(spC.x + Math.cos(a) * r * 0.8, spC.y + Math.sin(a) * r));
     }
     const spRoadEnd = V(ix0, spC.y);
-    const special = { poly: spPoly, c: spC, hq: V(spC.x + 110, spC.y), road: [V(spC.x + 150, spC.y), spRoadEnd], phase: 2 };
+    const special = { poly: spPoly, c: spC, hq: V(spC.x + 110, spC.y), road: [V(spC.x + 152, spC.y), spRoadEnd], phase: 2 };
     const bounds = { minX: minX - 720, maxX: maxX + 950, minY: minY - 520, maxY: maxY + 460 };
 
     return { P, n, S, nodes, faces, edges, origin, core, hwY, interchange, railY, railStation, airport, bounds, special, indLink, xnodes, edgeNodes, transit, gridMinX };
@@ -1932,7 +1937,7 @@ function ctcDist(a, b, depth) {
   // ---------------------------------------------------------------- stato + vista
   const canvas = document.getElementById('planMap');
   const ctx = canvas.getContext('2d');
-  const P = { seed: 1729, n: 5, S: 700, org: 0.4, align: false, tol: 6 };
+  const P = { seed: 1729, n: 5, S: 704, org: 0.4, align: false, tol: 6 };
   let city = null, phase = 1, selId = null, unit = 'm';
   const layers = { zones: true, roads: true, typeColor: false, seams: false, services: true, bus: true, tram: true, metro: true, park: true, bike: true, busLane: true, oneway: true, ped: true, paid: false, traffic: true, labels: true, dims: true };
   const scen = () => ({ bike: layers.bike, busLane: layers.busLane && phase >= 2, ped: layers.ped, paid: layers.paid });
@@ -2105,7 +2110,7 @@ function ctcDist(a, b, depth) {
       pathLine(l.pts, false); ctx.stroke(); ctx.setLineDash([]);
       if (l.type === 'tram') {
         for (let i = 0; i < l.pts.length - 1; i++) {
-          const a = l.pts[i], b = l.pts[i + 1], ns = Math.max(1, Math.round(vlen(sub(b, a)) / 450));
+          const a = l.pts[i], b = l.pts[i + 1], ns = Math.max(1, Math.round(vlen(sub(b, a)) / 448));
           for (let q = 0; q <= ns; q++) drawStop(lerp(a, b, q / ns), l.color, 4);
         }
       } else l.pts.forEach(p => drawStop(p, l.color, 3.5));
