@@ -25,6 +25,7 @@
     --zone-off: #4a3a5c;
     --zone-mix: #2f5a5a;
     --zone-res: #35503a;
+    --zone-row: #4a5f3a;
     --zone-lowrent: #5a4630;
     --zone-med: #563a5a;
     --zone-high: #5e3434;
@@ -226,7 +227,7 @@
 
 <div class="header">
   <h1>CS2 // <span>Reference</span></h1>
-  <p>1 CELLA = 8 m &nbsp;|&nbsp; ZONA MAX 6 CELLE PER LATO &nbsp;|&nbsp; REV. OTT 2026 &nbsp;|&nbsp; Logica: <span>Moduli + Cuciture</span></p>
+  <p>1 CELLA = 8 m &nbsp;|&nbsp; ZONA MAX 6 CELLE PER LATO &nbsp;|&nbsp; REV. DIC 2026 &nbsp;|&nbsp; Tema: <span>Nord America (gioco base)</span> &nbsp;|&nbsp; Logica: <span>Moduli + Cuciture</span></p>
 </div>
 
 <!-- ============================================================ -->
@@ -244,11 +245,11 @@
 
     <div class="control-group">
       <span class="ctrl-label">Fase:</span>
-      <button class="btn" data-phase="1">1. BORGO</button>
-      <button class="btn" data-phase="2">2. ESPANSIONE</button>
-      <button class="btn" data-phase="3">3. CENTRO CITTÀ</button>
-      <button class="btn" data-phase="4">4. METROPOLI</button>
-      <button class="btn" data-phase="5">5. HUB GLOBALE</button>
+      <button class="btn" data-phase="1" title="Milestone 0–1">1. BORGO · M0–1</button>
+      <button class="btn" data-phase="2" title="Milestone 2–4">2. ESPANSIONE · M2–4</button>
+      <button class="btn" data-phase="3" title="Milestone 5–8">3. CENTRO CITTÀ · M5–8</button>
+      <button class="btn" data-phase="4" title="Milestone 9–11">4. METROPOLI · M9–11</button>
+      <button class="btn" data-phase="5" title="Milestone 12+">5. HUB GLOBALE · M12+</button>
     </div>
 
     <div class="control-group">
@@ -302,14 +303,16 @@
 
     <div class="legend">
       <div class="legend-item"><span class="sw" style="background:var(--zone-res)"></span>Bassa densità</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-lowrent)"></span>Low Rent</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-med)"></span>Media densità</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-high)"></span>Alta densità</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-mix)"></span>Misto (res + negozi)</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-com)"></span>Commercio</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-off)"></span>Uffici</div>
+      <div class="legend-item"><span class="sw" style="background:var(--zone-row)"></span>Case a schiera (M1)</div>
+      <div class="legend-item"><span class="sw" style="background:var(--zone-lowrent)"></span>Low Rent (M4)</div>
+      <div class="legend-item"><span class="sw" style="background:var(--zone-med)"></span>Media densità (M2)</div>
+      <div class="legend-item"><span class="sw" style="background:var(--zone-high)"></span>Alta densità (M8)</div>
+      <div class="legend-item"><span class="sw" style="background:var(--zone-mix)"></span>Misto (M5)</div>
+      <div class="legend-item"><span class="sw" style="background:var(--zone-com)"></span>Commercio (alta densità M9)</div>
+      <div class="legend-item"><span class="sw" style="background:var(--zone-off)"></span>Uffici (M4, alta densità M10)</div>
       <div class="legend-item"><span class="sw" style="background:var(--zone-ind)"></span>Industria</div>
       <div class="legend-item"><span class="sw" style="background:var(--zone-park)"></span>Residuo → parco / piazza</div>
+      <div class="legend-item"><span class="sw" style="background:#16181a;outline:1.5px solid #7a6368"></span>Edificio di servizio, ingombro reale in celle</div>
       <div class="legend-sep"></div>
       <div class="legend-item"><span class="sw-line" style="height:5px;background:#3a3f44"></span>Grande 6c (32 m)</div>
       <div class="legend-item"><span class="sw-line" style="height:4px;background:#2c3034"></span>Media 4c (24 m)</div>
@@ -525,15 +528,29 @@
       <strong>Livelli degli edifici:</strong> cambiare la zona di un lotto sostituisce l'edificio, e il nuovo riparte dal livello 1. <span class="ok">Per questo si cresce in modo ADDITIVO: nuovi moduli ai margini invece di demolire quelli vecchi.</span> Il borgo iniziale resta il "centro storico" a bassa densità.
     </div>
     <table>
-      <tr><th>Fase</th><th>Dove</th><th>Cosa zonizzare</th></tr>
-      <tr><td><span class="tag tag-ok">1. BORGO</span></td><td class="val">Modulo vicino allo svincolo</td><td>Bassa densità, commercio sul fronte dell'arteria. Acqua, fognatura ed elettricità prima di tutto.</td></tr>
-      <tr><td><span class="tag" style="color:var(--accent3);">2. ESPANSIONE</span></td><td class="val">Moduli adiacenti</td><td>Appena il gioco li sblocca: media densità, Low Rent e <strong>zone miste</strong> (casa sopra, negozio sotto) sui collettori.</td></tr>
-      <tr><td><span class="tag" style="color:var(--accent2);">3. CENTRO CITTÀ</span></td><td class="val">Modulo centro + tram</td><td>Alta densità e uffici. Uffici e commercio sul fronte delle arterie (tollerano il rumore), case all'interno.</td></tr>
-      <tr><td><span class="tag" style="color:var(--accent);">4. METROPOLI</span></td><td class="val">Anello esterno</td><td>Il valore del terreno sale al centro: non demolire, aggiungi moduli suburbani collegati dalla metro.</td></tr>
-      <tr><td><span class="tag" style="color:var(--muted);">5. HUB GLOBALE</span></td><td class="val">Connessioni esterne</td><td>Stazione ferroviaria, terminal merci, metro verso aeroporto e stazione.</td></tr>
+      <tr><th>Fase</th><th>Milestone</th><th>Dove</th><th>Cosa zonizzare e costruire</th></tr>
+      <tr><td><span class="tag tag-ok">1. BORGO</span></td><td class="val">0–1</td><td>Modulo vicino allo svincolo</td><td>Bassa densità, commercio a bassa densità sul fronte, industria. Dalla M1 case a schiera. Servizi: <strong>solo</strong> acqua, fogna, elettricità, poi (M1) clinica, cimitero e discarica. <span class="warnc">Niente scuole, polizia, pompieri, parchi o bus.</span></td></tr>
+      <tr><td><span class="tag" style="color:var(--accent3);">2. ESPANSIONE</span></td><td class="val">2–4</td><td>Moduli adiacenti</td><td>M2 media densità + scuola elementare e superiore. M3 pompieri e polizia (recupera il borgo). M4 Low Rent, uffici a bassa densità, parchi, deposito bus, distretti e policy.</td></tr>
+      <tr><td><span class="tag" style="color:var(--accent2);">3. CENTRO CITTÀ</span></td><td class="val">5–8</td><td>Modulo centro + tram</td><td>M5 <strong>zone miste</strong> e ufficio postale. M8 alta densità residenziale. Ospedale dall'albero Sanità.</td></tr>
+      <tr><td><span class="tag" style="color:var(--accent);">4. METROPOLI</span></td><td class="val">9–11</td><td>Anello esterno</td><td>M9 commercio ad alta densità, M10 uffici ad alta densità. Non demolire: aggiungi moduli collegati dalla metro.</td></tr>
+      <tr><td><span class="tag" style="color:var(--muted);">5. HUB GLOBALE</span></td><td class="val">12+</td><td>Connessioni esterne</td><td>Stazione ferroviaria, terminal merci, metro verso aeroporto e stazione.</td></tr>
+    </table>
+    <table>
+      <tr><th>Milestone</th><th>Zone</th><th>Servizi e strumenti</th></tr>
+      <tr><td class="val">0 · Fondazione</td><td>Bassa densità, commercio bassa densità, industria</td><td>Strade, elettricità (cavi, linee, trasformatore, eolico, piccola centrale a carbone), acqua e fogne (pompe, torre, scarico)</td></tr>
+      <tr><td class="val">1 · Tiny Village</td><td>Case a schiera</td><td>Clinica, cimitero, discarica · strade a 4–5 corsie · riquadri mappa, bilancio</td></tr>
+      <tr><td class="val">2 · Small Village</td><td>Media densità</td><td>Scuola elementare, scuola superiore · tasse</td></tr>
+      <tr><td class="val">3 · Large Village</td><td>—</td><td>Caserma pompieri (Fire House), stazione di polizia · allevamento, cave</td></tr>
+      <tr><td class="val">4 · Grand Village</td><td>Low Rent, uffici bassa densità</td><td>Parchi piccoli, deposito bus, deposito taxi, corsie preferenziali · distretti e policy · agricoltura, foreste</td></tr>
+      <tr><td class="val">5 · Tiny Town</td><td>Misto</td><td>Cassette postali, ufficio postale, antenna radio · ortaggi, carbone</td></tr>
+      <tr><td class="val">6 · Boom Town</td><td>—</td><td>Fibre tessili · policy traffico pesante e inquinamento</td></tr>
+      <tr><td class="val">7 · Busy Town</td><td>—</td><td>Minerali · gated community</td></tr>
+      <tr><td class="val">8 · Big Town</td><td>Alta densità residenziale</td><td>Petrolio</td></tr>
+      <tr><td class="val">9 · Great Town</td><td>Commercio alta densità</td><td>—</td></tr>
+      <tr><td class="val">10 · Small City</td><td>Uffici alta densità</td><td>Autostrade veloci, promozione città</td></tr>
     </table>
     <div class="note check">
-      <strong>Da verificare:</strong> l'ordine esatto in cui densità e zone miste si sbloccano dipende dai traguardi (milestone) della tua versione. Controlla il menu Progressione.
+      <strong>Da verificare:</strong> questa tabella segue l'elenco delle milestone dell'uscita (ott 2023). Gli edifici "grandi" (ospedale, Fire Station, Police HQ, università…) non arrivano con una milestone ma si comprano con i punti sviluppo nell'albero del servizio. Tram, treno e metro non compaiono nell'elenco: controlla in quale milestone li sblocchi nel menu Progressione.
     </div>
     <div class="note warn">
       <strong>Rumore:</strong> gli uffici <em>non</em> fanno da scudo acustico, perché in CS2 il rumore si propaga per area e gli edifici non lo bloccano. Metti uffici e commercio sulle arterie perché <em>tollerano</em> il rumore, e tieni le case a distanza.
@@ -644,6 +661,34 @@
         <div class="line"><span>Accesso</span><span>Arteria + autostrada vicina</span></div>
         <div class="desc">I mezzi devono raggiungere <em>tutta</em> la città: non metterli al bordo estremo. Un modulo industriale vicino al centro dell'area servita è ideale.</div>
       </div>
+    </div>
+    <table>
+      <tr><th>Edificio (gioco base)</th><th>Ingombro (celle)</th><th>In metri</th><th>Sblocco</th><th>Estensioni</th></tr>
+      <tr><td class="val">Medical Clinic</td><td>11 × 6</td><td>88 × 48</td><td>M1</td><td>Extension Wing 6×3</td></tr>
+      <tr><td class="val">Small Medical Clinic</td><td>5 × 6</td><td>40 × 48</td><td>—</td><td></td></tr>
+      <tr><td class="val">Cemetery</td><td>16 × 25</td><td>128 × 200</td><td>M1</td><td>Mausoleum 6×6, Temple 8×8, Columbarium 8×8</td></tr>
+      <tr><td class="val">Landfill</td><td>17 × 15</td><td>136 × 120</td><td>M1</td><td>Hazardous Waste Collection Point 12×8 · più l'area di discarica da disegnare</td></tr>
+      <tr><td class="val">Elementary School</td><td>18 × 8</td><td>144 × 64</td><td>M2</td><td>Children's Clinic 6×8, Playground 6×4</td></tr>
+      <tr><td class="val">Small Elementary School</td><td>9 × 6</td><td>72 × 48</td><td>—</td><td>Extension Wing 3×9, Gymnasium 6×11</td></tr>
+      <tr><td class="val">High School</td><td>22 × 16</td><td>176 × 128</td><td>M2</td><td>Sports Field 26×20</td></tr>
+      <tr><td class="val">Small High School</td><td>12 × 8</td><td>96 × 64</td><td>—</td><td>Extension Wing 6×6, Sports Park 13×24</td></tr>
+      <tr><td class="val">Fire House</td><td>5 × 5</td><td>40 × 40</td><td>M3</td><td>Garage Extension</td></tr>
+      <tr><td class="val">Police Station</td><td>12 × 7</td><td>96 × 56</td><td>M3</td><td>Garage Extension</td></tr>
+      <tr><td class="val">Small Police Station</td><td>5 × 6</td><td>40 × 48</td><td>—</td><td></td></tr>
+      <tr><td class="val">Bus Depot</td><td>18 × 9</td><td>144 × 72</td><td>M4</td><td>Extra Garage 7×7</td></tr>
+      <tr><td class="val">Post Office</td><td>10 × 8</td><td>80 × 64</td><td>M5</td><td>Mail Storage Extension 6×4, Post Van Garage 7×6</td></tr>
+      <tr><td class="val">Hospital</td><td>23 × 10</td><td>184 × 80</td><td>Albero Sanità</td><td>Helipad, reparti</td></tr>
+      <tr><td class="val">Fire Station</td><td>14 × 18</td><td>112 × 144</td><td>Albero Pompieri</td><td>Disaster Response Unit 7×7</td></tr>
+      <tr><td class="val">Police Headquarters</td><td>18 × 20</td><td>144 × 160</td><td>Albero Polizia</td><td>Extra Jail Cells 6×8</td></tr>
+      <tr><td class="val">University</td><td>40 × 28</td><td>320 × 224</td><td>Albero Istruzione</td><td>Library 12×12, University Park 18×18</td></tr>
+      <tr><td class="val">Cargo Train Terminal</td><td>38 × 17</td><td>304 × 136</td><td>—</td><td>Storage Warehouse 16×12</td></tr>
+      <tr><td class="val">Transformer Substation</td><td>6 × 7</td><td>48 × 56</td><td>M0</td><td></td></tr>
+      <tr><td class="val">Groundwater Pumping Station</td><td>6 × 6</td><td>48 × 48</td><td>M0</td><td></td></tr>
+      <tr><td class="val">Water Tower</td><td>4 × 4</td><td>32 × 32</td><td>M0</td><td></td></tr>
+      <tr><td class="val">Sewage Outlet</td><td>2 × 2</td><td>16 × 16</td><td>M0</td><td>Extra Settling Tank 2×3</td></tr>
+    </table>
+    <div class="note check">
+      <strong>Come leggere le misure:</strong> larghezza (lato strada) × profondità. Le estensioni si attaccano attorno all'edificio: lascia spazio. Una scuola elementare è profonda 8 celle, più dei 6 della zona: <em>non</em> entra in un lotto residenziale, le serve un residuo o un isolato dedicato. I dati sono presi da guide della community (2024–2025), non dai file del gioco: controlla il tooltip in gioco prima di riservare lo spazio. I region pack (es. USA Northeast / Southwest) aggiungono varianti con ingombri diversi.
     </div>
   </div>
 </div>
@@ -1045,39 +1090,42 @@ function ctcDist(a, b, depth) {
     parco:     { label: 'Parco',     L: 256, color: '#1f3326' }
   };
   const ZCOL = {
-    LOW: '#35503a', LOW_R: '#5a4630', MED: '#563a5a', HIGH: '#5e3434', MIX: '#2f5a5a',
+    LOW: '#35503a', ROW: '#4a5f3a', LOW_R: '#5a4630', MED: '#563a5a', HIGH: '#5e3434', MIX: '#2f5a5a',
     COM: '#34506b', OFF: '#4a3a5c', IND: '#5e4f2a', PARK: '#1f3326'
   };
-  const ZNAME = { LOW: 'Bassa densità', LOW_R: 'Low Rent', MED: 'Media densità', HIGH: 'Alta densità', MIX: 'Misto', COM: 'Commercio', OFF: 'Uffici', IND: 'Industria', PARK: 'Parco' };
+  const ZNAME = { LOW: 'Bassa densità', ROW: 'Case a schiera', LOW_R: 'Low Rent', MED: 'Media densità', HIGH: 'Alta densità', MIX: 'Misto', COM: 'Commercio', OFF: 'Uffici', IND: 'Industria', PARK: 'Parco' };
   // stime indicative (per ettaro di isolato)
-  const RES_HA = { LOW: 40, LOW_R: 170, MED: 180, HIGH: 450, MIX: 110 };
+  const RES_HA = { LOW: 40, ROW: 90, LOW_R: 170, MED: 180, HIGH: 450, MIX: 110 };
   const JOB_HA = { COM: 80, MIX: 45, OFF: 320, IND: 60 };
-  // sblocchi per fase in cui il modulo viene costruito
+  // zone sbloccate nella fase in cui il modulo viene costruito (milestone del gioco base)
+  // F1 = M0–1, F2 = M2–4, F3 = M5–8 (misto M5, alta densità M8), F4+ = alta densità commercio/uffici
   const ALLOWED = [null,
-    ['LOW', 'COM', 'IND', 'PARK'],
-    ['LOW', 'COM', 'IND', 'PARK', 'MED', 'LOW_R', 'MIX'],
-    ['LOW', 'COM', 'IND', 'PARK', 'MED', 'LOW_R', 'MIX', 'HIGH', 'OFF']];
-  const FALLBACK = { HIGH: ['HIGH', 'MED', 'LOW'], OFF: ['OFF', 'COM'], MIX: ['MIX', 'COM'], MED: ['MED', 'LOW'], LOW_R: ['LOW_R', 'LOW'] };
+    ['LOW', 'ROW', 'COM', 'IND', 'PARK'],
+    ['LOW', 'ROW', 'COM', 'IND', 'PARK', 'MED', 'LOW_R', 'OFF'],
+    ['LOW', 'ROW', 'COM', 'IND', 'PARK', 'MED', 'LOW_R', 'OFF', 'MIX', 'HIGH']];
+  const FALLBACK = { HIGH: ['HIGH', 'MED', 'ROW', 'LOW'], OFF: ['OFF', 'COM'], MIX: ['MIX', 'COM'], MED: ['MED', 'ROW', 'LOW'], LOW_R: ['LOW_R', 'LOW'] };
   function capZone(z, ph) {
     const al = ALLOWED[Math.min(ph, 3)];
     for (const c of (FALLBACK[z] || [z])) if (al.includes(c)) return c;
     return 'LOW';
   }
+  // edifici di servizio del gioco base: ingombro in celle (larghezza sul lato strada × profondità)
   const SRV = {
-    CLIN:  { icon: '🏥', label: 'Clinica',          color: '#7a6368' },
-    HOSP:  { icon: '🏥', label: 'Ospedale',         color: '#a07880' },
-    FIRE:  { icon: '🚒', label: 'Pompieri',         color: '#8c5a45' },
-    POL:   { icon: '🚓', label: 'Polizia',          color: '#455a6b' },
-    EDU1:  { icon: '📚', label: 'Elementare',       color: '#5c6b54' },
-    EDU2:  { icon: '🎓', label: 'Superiore',        color: '#5c6b54' },
-    UNI:   { icon: '🏛️', label: 'Università',       color: '#7d8f72' },
-    POST:  { icon: '📦', label: 'Poste',            color: '#7a7452' },
-    WASTE: { icon: '♻️', label: 'Rifiuti',          color: '#7a7452' },
-    CEM:   { icon: '⚰️', label: 'Cimitero',         color: '#8a8f91' },
-    CARGO: { icon: '🚂', label: 'Stazione merci',   color: '#8a7366' },
-    PR:    { icon: 'P',  label: 'Park & Ride',      color: '#948b76', park: true },
-    PARKM: { icon: 'P',  label: 'Multipiano',       color: '#948b76', park: true },
-    PARKL: { icon: '🌳', label: 'Parco di città',   color: '#4f7a5a' }
+    CLIN:  { icon: '🏥', label: 'Clinica',          name: 'Medical Clinic',         w: 11, d: 6,  unlock: 'M1',               color: '#7a6368' },
+    CEM:   { icon: '⚰️', label: 'Cimitero',         name: 'Cemetery',               w: 16, d: 25, unlock: 'M1',               color: '#8a8f91' },
+    LAND:  { icon: '🗑️', label: 'Discarica',        name: 'Landfill',               w: 17, d: 15, unlock: 'M1',               color: '#7a7452' },
+    EDU1:  { icon: '📚', label: 'Elementare',       name: 'Elementary School',      w: 18, d: 8,  unlock: 'M2',               color: '#5c6b54' },
+    EDU2:  { icon: '🎓', label: 'Superiore',        name: 'High School',            w: 22, d: 16, unlock: 'M2',               color: '#5c6b54' },
+    FIRE:  { icon: '🚒', label: 'Pompieri',         name: 'Fire House',             w: 5,  d: 5,  unlock: 'M3',               color: '#8c5a45' },
+    POL:   { icon: '🚓', label: 'Polizia',          name: 'Police Station',         w: 12, d: 7,  unlock: 'M3',               color: '#455a6b' },
+    BUSD:  { icon: '🚌', label: 'Deposito bus',     name: 'Bus Depot',              w: 18, d: 9,  unlock: 'M4',               color: '#948b76' },
+    POST:  { icon: '📦', label: 'Poste',            name: 'Post Office',            w: 10, d: 8,  unlock: 'M5',               color: '#7a7452' },
+    HOSP:  { icon: '🏥', label: 'Ospedale',         name: 'Hospital',               w: 23, d: 10, unlock: 'albero Sanità',    color: '#a07880' },
+    UNI:   { icon: '🏛️', label: 'Università',       name: 'University',             w: 40, d: 28, unlock: 'albero Istruzione', color: '#7d8f72' },
+    CARGO: { icon: '🚂', label: 'Terminal merci',   name: 'Cargo Train Terminal',   w: 38, d: 17, unlock: 'treno',            color: '#8a7366' },
+    PR:    { icon: 'P',  label: 'Park & Ride',      name: 'Large Parking Lot',      w: 10, d: 8,  unlock: '',                 color: '#948b76', park: true },
+    PARKM: { icon: 'P',  label: 'Multipiano',       name: 'Overground Parking',     w: 12, d: 14, unlock: '',                 color: '#948b76', park: true },
+    PARKL: { icon: '🌳', label: 'Parco di città',   name: 'Large City Park',        w: 10, d: 8,  unlock: 'albero Parchi',    color: '#4f7a5a' }
   };
   const NAMES = ['Borgo Vecchio', 'San Rocco', 'Le Fornaci', 'Porta Nuova', 'Belvedere', 'Il Molino', 'Santa Chiara', 'Le Vigne',
     'Ponte Alto', 'Campo Lungo', 'La Pieve', 'Torre Bianca', 'I Gelsi', 'Prato Grande', 'Le Cave', 'San Biagio', 'La Fontana',
@@ -1229,17 +1277,18 @@ function ctcDist(a, b, depth) {
     });
 
     // 5) servizi
-    let cemDone = false, uniDone = false, hospDone = false, cargoDone = false;
+    let cemDone = false, uniDone = false, hospDone = false, cargoDone = false, busDone = false;
     order.forEach(f => {
       const L = [];
       const t = f.type;
-      if (f === origin) L.push(['CLIN', 1], ['FIRE', 1], ['POL', 1], ['EDU1', 1]);
-      else if (t === 'centro') L.push(['POL', 1], ['EDU2', 1], ['POST', 1], ['PARKM', 3]);
-      else if (t === 'urbano') { L.push(['EDU1', 1], ['FIRE', 1], ['CLIN', 1]); if (!hospDone) { L.unshift(['HOSP', 3]); hospDone = true; } }
-      else if (t === 'quartiere') L.push(['EDU1', 1], ['CLIN', 1], [f.hop % 2 ? 'FIRE' : 'POL', 1]);
-      else if (t === 'suburbio') { L.push(['EDU1', 1], [f.hop % 2 ? 'FIRE' : 'POL', 1]); if (!cemDone && f.phase >= 2) { L.push(['CEM', 1]); cemDone = true; } }
-      else if (t === 'industria') { L.push(['FIRE', 1], ['WASTE', 1], ['POST', 1]); if (!cargoDone) { L.push(['CARGO', 5]); cargoDone = true; } }
-      else if (t === 'parco') { L.push(['PARKL', 1]); if (!uniDone) { L.push(['UNI', 4]); uniDone = true; } }
+      // fase minima = fase in cui la milestone sblocca l'edificio (M1 → F1, M2–4 → F2, M5–8 → F3)
+      if (f === origin) L.push(['LAND', 1], ['CLIN', 1], ['EDU1', 2], ['FIRE', 2], ['POL', 2]);
+      else if (t === 'centro') L.push(['POL', 2], ['EDU2', 2], ['POST', 3], ['PARKM', 3]);
+      else if (t === 'urbano') { L.push(['EDU1', 2], ['FIRE', 2], ['CLIN', 1]); if (!hospDone) { L.unshift(['HOSP', 3]); hospDone = true; } }
+      else if (t === 'quartiere') L.push(['EDU1', 2], ['CLIN', 1], [f.hop % 2 ? 'FIRE' : 'POL', 2]);
+      else if (t === 'suburbio') { if (!cemDone) { L.push(['CEM', 1]); cemDone = true; } L.push(['EDU1', 2], [f.hop % 2 ? 'FIRE' : 'POL', 2]); }
+      else if (t === 'industria') { if (!busDone) { L.push(['BUSD', 2]); busDone = true; } L.push(['FIRE', 2], ['POST', 3]); if (!cargoDone) { L.push(['CARGO', 5]); cargoDone = true; } }
+      else if (t === 'parco') { L.push(['PARKL', 2]); if (!uniDone) { L.push(['UNI', 4]); uniDone = true; } }
       if (t === 'urbano' && !uniDone && f.d === 1 && f.phase >= 3) { L.push(['UNI', 4]); uniDone = true; }
       f.serviceReq = L;
     });
@@ -1328,7 +1377,8 @@ function ctcDist(a, b, depth) {
       else cls = 'pieno';
       const touchColl = vs[r].type === 'medium' || vs[r + 1].type === 'medium' || us[c].type === 'medium' || us[c + 1].type === 'medium';
       const touchArt = r === 0 || r === vs.length - 2 || c === 0 || c === us.length - 2;
-      f.blocks.push({ poly: cp, area: A, cls, depth, len, touchColl, touchArt, h: rnd(), zone: null, service: null, c: centroid(cp) });
+      const sideMed = [vs[r].type === 'medium', vs[r + 1].type === 'medium', us[c].type === 'medium', us[c + 1].type === 'medium'];
+      f.blocks.push({ poly: cp, area: A, cls, depth, len, touchColl, touchArt, h: rnd(), zone: null, service: null, c: centroid(cp), lr: { u0: a0, u1: a1, v0: b0, v1: b1 }, sideMed });
     }
 
     // zonizzazione (limitata dalla fase di costruzione)
@@ -1338,12 +1388,12 @@ function ctcDist(a, b, depth) {
       switch (f.type) {
         case 'centro':    z = b.touchColl ? (h < .4 ? 'COM' : 'MIX') : b.touchArt ? (h < .6 ? 'OFF' : 'HIGH') : (h < .55 ? 'HIGH' : h < .8 ? 'OFF' : 'MIX'); break;
         case 'urbano':    z = b.touchColl ? (h < .45 ? 'MIX' : 'MED') : b.touchArt ? (h < .35 ? 'COM' : h < .6 ? 'OFF' : 'MED') : (h < .7 ? 'MED' : 'LOW_R'); break;
-        case 'quartiere': z = b.touchColl ? (h < .3 ? 'COM' : h < .5 ? 'MIX' : 'LOW') : b.touchArt ? (h < .4 ? 'MED' : 'LOW') : (h < .72 ? 'LOW' : 'LOW_R'); break;
+        case 'quartiere': z = b.touchColl ? (h < .3 ? 'COM' : h < .5 ? 'MIX' : 'ROW') : b.touchArt ? (h < .4 ? 'MED' : 'ROW') : (h < .72 ? 'LOW' : 'LOW_R'); break;
         case 'suburbio':  z = b.touchColl && h < .2 ? 'COM' : 'LOW'; break;
         case 'industria': z = 'IND'; break;
         case 'parco':     z = b.touchColl && h < .4 ? 'COM' : 'PARK'; break;
       }
-      if (f.hop === 0) z = b.touchColl && h < .3 ? 'COM' : 'LOW';
+      if (f.hop === 0) z = b.touchColl ? (h < .3 ? 'COM' : h < .6 ? 'ROW' : 'LOW') : 'LOW';
       b.zone = capZone(z, f.phase);
     });
 
@@ -1374,8 +1424,11 @@ function ctcDist(a, b, depth) {
     // stazione/hub: incrocio spina × collettore
     f.hub = f.collector ? toW(0, f.collector.pos) : centroid(f.poly);
 
-    // statistiche
-    f.stats = { pieno: 0, residuo: 0, profondo: 0, scarto: 0, zoneArea: {}, res: 0, jobs: 0 };
+    computeStats(f);
+  }
+
+  function computeStats(f) {
+    f.stats = { pieno: 0, residuo: 0, profondo: 0, scarto: 0, servizio: 0, zoneArea: {}, res: 0, jobs: 0 };
     f.blocks.forEach(b => {
       f.stats[b.cls]++;
       if (b.zone) {
@@ -1387,27 +1440,107 @@ function ctcDist(a, b, depth) {
     });
   }
 
+  // cerca dove far entrare un edificio di W×D celle dentro l'isolato b, appoggiato a un lato
+  // (preferisce i lati sul collettore). Ritorna il rettangolo in coordinate mondo o null.
+  function fitFootprint(f, b, w, d) {
+    const W = w * 8, D = d * 8, lr = b.lr, eps = 0.5;
+    const sides = [0, 1, 2, 3].sort((x, y) => (b.sideMed[y] ? 1 : 0) - (b.sideMed[x] ? 1 : 0));
+    const inside = (u0, v0, su, sv) => [[u0 + eps, v0 + eps], [u0 + su - eps, v0 + eps], [u0 + su - eps, v0 + sv - eps], [u0 + eps, v0 + sv - eps]]
+      .every(([u, v]) => inConvex(f.toW(u, v), b.poly));
+    for (const side of sides) {
+      // lati v (paralleli al fronte): larghezza lungo u; lati u: larghezza lungo v
+      const su = side < 2 ? W : D, sv = side < 2 ? D : W;
+      if (su > lr.u1 - lr.u0 + 1e-6 || sv > lr.v1 - lr.v0 + 1e-6) continue;
+      const slides = [];
+      if (side < 2) {
+        const v0 = side === 0 ? lr.v0 : lr.v1 - sv, mid = (lr.u0 + lr.u1 - su) / 2;
+        for (let u = lr.u0; u <= lr.u1 - su + 1e-6; u += 8) slides.push([u, v0]);
+        slides.push([mid, v0]);
+        slides.sort((p, q) => Math.abs(p[0] - mid) - Math.abs(q[0] - mid));
+      } else {
+        const u0 = side === 2 ? lr.u0 : lr.u1 - su, mid = (lr.v0 + lr.v1 - sv) / 2;
+        for (let v = lr.v0; v <= lr.v1 - sv + 1e-6; v += 8) slides.push([u0, v]);
+        slides.push([u0, mid]);
+        slides.sort((p, q) => Math.abs(p[1] - mid) - Math.abs(q[1] - mid));
+      }
+      for (const [u0, v0] of slides) {
+        if (!inside(u0, v0, su, sv)) continue;
+        const poly = [f.toW(u0, v0), f.toW(u0 + su, v0), f.toW(u0 + su, v0 + sv), f.toW(u0, v0 + sv)];
+        return { poly, c: f.toW(u0 + su / 2, v0 + sv / 2) };
+      }
+    }
+    return null;
+  }
+
+  // lotto dedicato per gli edifici più grandi di un isolato: appoggiato a una strada parallela
+  // al fronte, toglie le strade locali (piccole) che lo attraversano, mai collettore o spina.
+  function dedicatedLot(f, w, d) {
+    const W = w * 8, D = d * 8, RW = t => ROAD[t].w;
+    const lines = f.vLines.slice().sort((a, b) => (b.type === 'medium') - (a.type === 'medium'));
+    const big = f.vLines.filter(l => l.type !== 'small').map(l => ({ ax: 'v', pos: l.pos, w: RW(l.type) }))
+      .concat(f.uLines.filter(l => l.type !== 'small').map(l => ({ ax: 'u', pos: l.pos, w: RW(l.type) })));
+    const us = f.inset.map(q => f.toL(q).u), umin = Math.min.apply(null, us), umax = Math.max.apply(null, us);
+    for (const [su, sv] of [[W, D], [D, W]]) {
+      for (const L of lines) {
+        for (const dir of [1, -1]) {
+          const v0 = dir > 0 ? L.pos + RW(L.type) / 2 : L.pos - RW(L.type) / 2 - sv, v1 = v0 + sv;
+          const cand = [];
+          for (let u = umin; u <= umax - su; u += 8) cand.push(u);
+          cand.sort((a, b) => Math.abs(a + su / 2) - Math.abs(b + su / 2));
+          for (const u0 of cand) {
+            const u1 = u0 + su;
+            if (big.some(l => l.ax === 'v' ? (l.pos + l.w / 2 > v0 + 0.5 && l.pos - l.w / 2 < v1 - 0.5) : (l.pos + l.w / 2 > u0 + 0.5 && l.pos - l.w / 2 < u1 - 0.5))) continue;
+            const corners = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+            if (!corners.every(([u, v]) => inConvex(f.toW(u, v), f.inset))) continue;
+            return { u0, u1, v0, v1, poly: corners.map(([u, v]) => f.toW(u, v)), c: f.toW((u0 + u1) / 2, (v0 + v1) / 2) };
+          }
+        }
+      }
+    }
+    return null;
+  }
+  // toglie dal modulo isolati e strade locali coperti dal lotto dedicato
+  function claimLot(f, lot, kind) {
+    const inR = (u, v) => u > lot.u0 + 0.5 && u < lot.u1 - 0.5 && v > lot.v0 + 0.5 && v < lot.v1 - 0.5;
+    f.blocks.forEach(b => { const l = f.toL(b.c); if (!b.service && inR(l.u, l.v)) { b.service = kind; b.zone = null; b.cls = 'servizio'; } });
+    const out = [];
+    f.roads.forEach(r => {
+      if (r.type !== 'small') { out.push(r); return; }
+      const a = f.toL(r.a), b = f.toL(r.b);
+      const alongU = Math.abs(a.v - b.v) < 1e-3;
+      const fixed = alongU ? a.v : a.u, lo = alongU ? [lot.v0, lot.v1] : [lot.u0, lot.u1];
+      if (fixed <= lo[0] || fixed >= lo[1]) { out.push(r); return; }
+      const t0 = alongU ? a.u : a.v, t1 = alongU ? b.u : b.v, c0 = alongU ? lot.u0 : lot.v0, c1 = alongU ? lot.u1 : lot.v1;
+      const s0 = Math.min(t0, t1), s1 = Math.max(t0, t1);
+      const P = t => alongU ? f.toW(t, fixed) : f.toW(fixed, t);
+      if (s1 <= c0 || s0 >= c1) { out.push(r); return; }
+      if (s0 < c0 - 1) out.push({ a: P(s0), b: P(c0), type: r.type });
+      if (s1 > c1 + 1) out.push({ a: P(c1), b: P(s1), type: r.type });
+    });
+    f.roads = out;
+  }
+
   function assignServices(f) {
     f.services = [];
     const resid = f.blocks.filter(b => b.cls === 'residuo' || b.cls === 'profondo').sort((a, b) => b.area - a.area);
     const coll = f.blocks.filter(b => b.cls === 'pieno' && b.touchColl).sort((a, b) => a.h - b.h);
-    const pool = resid.concat(coll);
-    let pi = 0;
+    const other = f.blocks.filter(b => b.cls === 'pieno' && !b.touchColl).sort((a, b) => a.h - b.h);
+    const pool = resid.concat(coll, other);
     f.serviceReq.forEach(([kind, minP]) => {
-      // P&R e multipiano: residuo più vicino all'hub
-      let b = null;
-      if (SRV[kind].park) {
-        const free = pool.filter(x => !x.service);
-        free.sort((x, y) => vlen(sub(x.c, f.hub)) - vlen(sub(y.c, f.hub)));
-        b = free[0] || null;
-      } else {
-        while (pi < pool.length && pool[pi].service) pi++;
-        b = pool[pi] || null;
+      const def = SRV[kind];
+      let cands = pool.filter(x => !x.service);
+      // P&R e multipiano: il più vicino possibile all'hub
+      if (def.park) cands.sort((x, y) => vlen(sub(x.c, f.hub)) - vlen(sub(y.c, f.hub)));
+      let b = null, fp = null;
+      for (const x of cands) { const r = fitFootprint(f, x, def.w, def.d); if (r) { b = x; fp = r; break; } }
+      if (b) b.service = kind;
+      else {
+        const lot = dedicatedLot(f, def.w, def.d);
+        if (lot) { claimLot(f, lot, kind); fp = { poly: lot.poly, c: lot.c, dedicated: true }; }
       }
-      if (!b) return;
-      b.service = kind;
-      f.services.push({ kind, minPhase: Math.max(minP, f.phase), block: b });
+      f.services.push({ kind, minPhase: Math.max(minP, f.phase), block: b, fp });
     });
+    computeStats(f);
   }
 
   // ---------------------------------------------------------------- stato + vista
@@ -1574,9 +1707,9 @@ function ctcDist(a, b, depth) {
         ctx.strokeStyle = '#8a7366'; ctx.lineWidth = 2; ctx.setLineDash([3, 5]); ctx.stroke(); ctx.setLineDash([]);
         // diramazione merci verso l'industria
         c.faces.forEach(f => f.services.forEach(s => {
-          if (s.kind !== 'CARGO' || phase < s.minPhase) return;
+          if (s.kind !== 'CARGO' || phase < s.minPhase || !s.fp) return;
           ctx.strokeStyle = '#8a7366'; ctx.lineWidth = 2; ctx.setLineDash([3, 5]);
-          ctx.beginPath(); ctx.moveTo(sx(V(s.block.c.x - 300, 0)), sy(V(0, c.railY))); ctx.quadraticCurveTo(sx(s.block.c), sy(V(0, c.railY)), sx(s.block.c), sy(s.block.c)); ctx.stroke(); ctx.setLineDash([]);
+          ctx.beginPath(); ctx.moveTo(sx(V(s.fp.c.x - 300, 0)), sy(V(0, c.railY))); ctx.quadraticCurveTo(sx(s.fp.c), sy(V(0, c.railY)), sx(s.fp.c), sy(s.fp.c)); ctx.stroke(); ctx.setLineDash([]);
         }));
       }
       c.metro.forEach(m => {
@@ -1605,13 +1738,17 @@ function ctcDist(a, b, depth) {
     c.faces.forEach(f => {
       if (!built(f)) return;
       f.services.forEach(s => {
-        if (phase < s.minPhase) return;
         const def = SRV[s.kind];
         if (def.park ? !layers.park : !layers.services) return;
-        const b = s.block;
-        pathPoly(b.poly); ctx.fillStyle = '#16181a'; ctx.fill(); ctx.strokeStyle = def.color; ctx.lineWidth = 1.5; ctx.stroke();
+        if (!s.fp) return;
+        if (phase < s.minPhase) {
+          // spazio riservato: l'edificio arriva in una fase successiva
+          pathPoly(s.fp.poly); ctx.setLineDash([4, 4]); ctx.strokeStyle = def.color; ctx.globalAlpha = 0.6; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+          return;
+        }
+        pathPoly(s.fp.poly); ctx.fillStyle = '#16181a'; ctx.fill(); ctx.strokeStyle = def.color; ctx.lineWidth = 1.5; ctx.stroke();
         const r = cam.s > 0.09 ? 9 : 5;
-        const X = sx(b.c), Y = sy(b.c);
+        const X = sx(s.fp.c), Y = sy(s.fp.c);
         ctx.fillStyle = '#0d0e10'; ctx.fillRect(X - r, Y - r, 2 * r, 2 * r);
         ctx.strokeStyle = def.color; ctx.lineWidth = 1.5; ctx.strokeRect(X - r, Y - r, 2 * r, 2 * r);
         if (r > 6) {
@@ -1751,7 +1888,11 @@ function ctcDist(a, b, depth) {
     d += kv('Abitanti / lavoro (stima)', fmtInt(f.stats.res) + ' / ' + fmtInt(f.stats.jobs));
     const zs = Object.entries(f.stats.zoneArea).sort((a, b) => b[1] - a[1]);
     if (zs.length) d += kv('Zone principali', zs.slice(0, 3).map(([z, a]) => '<span style="color:' + ZCOL[z] + ';filter:brightness(1.8)">■</span> ' + ZNAME[z] + ' ' + (a / 10000).toFixed(1) + ' ha').join('<br>'));
-    if (f.services.length) d += kv('Servizi', f.services.map(s => SRV[s.kind].label + (s.minPhase > f.phase ? ' (F' + s.minPhase + ')' : '')).join(', '));
+    if (f.services.length) d += kv('Servizi', f.services.map(s => {
+      const def = SRV[s.kind];
+      return '<span title="' + def.name + (def.unlock ? ' · ' + def.unlock : '') + '">' + def.label + ' ' + def.w + '×' + def.d + 'c</span>' +
+        (s.minPhase > f.phase ? ' (F' + s.minPhase + ')' : '') + (s.fp ? '' : ' <span class="badc">non entra</span>');
+    }).join('<br>'));
     if (f.bus && f.type !== 'parco') d += kv('Bus di quartiere', (f.bus.len / 1000).toFixed(1) + ' km · ' + busVehicles(f) + ' veicoli');
 
     // consigli automatici
@@ -1766,6 +1907,9 @@ function ctcDist(a, b, depth) {
       if (cl === 'bad') tips.push(['bad', 'Lato ' + SIDE[e] + nb + ': arteria storta di ' + d.toFixed(1) + '° rispetto alla griglia → strisce sottili e lotti che non crescono. Rendila parallela alla griglia oppure curvala decisamente (&gt;12°).']);
       else if (cl === 'warn') tips.push(['warn', 'Lato ' + SIDE[e] + nb + ': ' + d.toFixed(1) + '° → transizione netta. I triangoli vanno a servizi, parcheggi o parchi.']);
     });
+    f.services.filter(s => s.fp && s.fp.dedicated).forEach(s => { const def = SRV[s.kind]; tips.push(['warn', def.label + ' (' + def.w + '×' + def.d + ' celle) è più profondo di un isolato: ha un lotto dedicato, le strade locali che lo attraverserebbero sono state tolte. Decidilo prima di tracciarle.']); });
+    f.services.filter(s => !s.fp).forEach(s => { const def = SRV[s.kind]; tips.push(['bad', def.label + ' (' + def.name + ', ' + def.w + '×' + def.d + ' celle = ' + def.w * 8 + '×' + def.d * 8 + ' m) non entra in nessun isolato libero: serve un residuo più grande o un isolato dedicato.']); });
+    if (f.hop === 0 && phase === 1) tips.push(['warn', 'Fase 1 (M0–1): niente scuole, polizia e pompieri. Lascia libero lo spazio dove andranno (riquadri tratteggiati dalla fase 2).']);
     if (f.stats.profondo) tips.push(['warn', f.stats.profondo + ' strisce più profonde di 6+6 celle: aggiungi un vicolo (8 m) nel mezzo o usale per servizi e parcheggi.']);
     if (f.stats.residuo + f.stats.profondo > f.services.length + 2) tips.push(['', 'Residui liberi oltre ai servizi: piazze, parchi di quartiere, parcheggi. Non zonizzarli a forza.']);
     if (f.hop === 0) tips.push(['', 'Borgo storico: resta a bassa densità. Densifica nei moduli nuovi invece di demolire.']);
