@@ -279,8 +279,15 @@
         <span class="ctrl-label">Città:</span>
         <button class="btn primary" id="btn-new">⟳ NUOVA CITTÀ</button>
         <span class="seed-box">SEED <input type="number" id="seedInput" value="1729"></span>
+        <span class="ctrl-label" style="margin-left:8px;">Mappa:</span>
+        <button class="btn" id="btn-hw" title="Lato della mappa dove passa l'autostrada: il borgo nasce lì e la città cresce verso il lato opposto">AUTOSTRADA: SUD</button>
+        <button class="btn" id="btn-wind" title="Lato sottovento: lì va il ramo industriale">INDUSTRIA: OVEST</button>
+        <button class="btn" id="btn-terrain" title="Clicca un modulo per escluderlo (acqua, pendenza) o riattivarlo; trascina un incrocio per seguire il terreno">✎ TERRENO</button>
+        <button class="btn" id="btn-borgo" title="Clicca un modulo lungo l'autostrada per farci nascere il borgo">⌂ SPOSTA BORGO</button>
+        <button class="btn" id="btn-reset" title="Annulla esclusioni, spostamenti e posizione del borgo">RIPRISTINA</button>
         <button class="btn" id="btn-align" title="Se due moduli vicini hanno quasi lo stesso orientamento, il secondo eredita la griglia del primo (continuità tra quartieri, ma il fronte non è più parallelo)">ALLINEA MODULI: OFF</button>
       </div>
+      <div id="editHint" style="display:none;font-size:0.8rem;color:var(--accent,#c8904a);"></div>
       <div class="sliders">
         <label class="sl"><span class="sl-top">Estensione (moduli per lato) <b id="v-n"></b></span><input type="range" id="sl-n" min="3" max="7" step="1" value="5"></label>
         <label class="sl"><span class="sl-top">Passo maglia arterie <b id="v-S"></b></span><input type="range" id="sl-S" min="504" max="1000" step="8" value="704"></label>
@@ -368,7 +375,7 @@
       <div class="rule-block">
         <div class="rule-title">Le 6 regole del modulo</div>
         <ol>
-          <li><strong>Prima le arterie, poi i quartieri.</strong> Traccia la maglia di strade grandi/medie (504–1000 m, sempre a multipli di 8 m: una cella) seguendo terreno, fiumi e coste. Ogni maglia chiusa è un modulo.</li>
+          <li><strong>Prima le arterie, poi i quartieri.</strong> Traccia la maglia di strade grandi/medie (504–1000 m, sempre a multipli di 8 m: una cella) seguendo terreno, fiumi e coste. Ogni maglia chiusa è un modulo. Nel pianificatore: AUTOSTRADA e INDUSTRIA orientano il piano sulla tua mappa, ✎ TERRENO esclude i moduli su acqua o pendenze e sposta gli incroci, ⌂ SPOSTA BORGO sceglie dove nasce la città lungo l'autostrada.</li>
           <li><strong>1 modulo = 1 orientamento.</strong> La griglia locale si allinea al lato più importante del modulo (il "fronte"), di solito l'arteria da cui arriva il traffico.</li>
           <li><strong>Le strade locali non attraversano mai una cucitura.</strong> Finiscono a T sull'arteria. Solo i collettori passano da un modulo all'altro.</li>
           <li><strong>Prima strada locale = CtC esatto dal fronte</strong> (96 m + metà larghezze, vedi sezione III). Così la prima fila di lotti è piena.</li>
@@ -438,9 +445,12 @@
       <tr><td>Piccola a senso unico</td><td class="val">16 m</td><td>2</td><td>Coppie di sensi unici nel centro: meno svolte a sinistra agli incroci</td></tr>
       <tr><td>Media 4 corsie</td><td class="val">24 m</td><td>3</td><td>Collettori, spine di quartiere, bus</td></tr>
       <tr><td>Media 4 corsie a senso unico</td><td class="val">24 m</td><td>3</td><td>Coppie sulle direttrici del centro (dalla M1)</td></tr>
-      <tr><td>Grande 6 corsie</td><td class="val">32 m</td><td>4</td><td>Arterie della maglia, tram</td></tr>
-      <tr><td>Viale 8 corsie</td><td class="val">40 m</td><td>5</td><td>Grandi assi, raccordi con l'autostrada</td></tr>
+      <tr><td>Grande 6 corsie</td><td class="val">32 m</td><td>4</td><td>Arterie della maglia, tram. <span class="warnc">Non c'è all'inizio:</span> si compra nell'albero Strade (2 punti sviluppo), quindi dalla fase 2</td></tr>
+      <tr><td>Viale 8 corsie</td><td class="val">40 m</td><td>5</td><td>Grandi assi, raccordi con l'autostrada (stesso nodo dell'albero Strade)</td></tr>
     </table>
+    <div class="note warn">
+      <strong>Arterie in fase 1:</strong> all'inizio hai al massimo la strada media (24 m). Traccia le arterie della maglia come medie ma con la geometria finale: la prima strada locale va al CtC della strada grande (120 m dalla piccola, non 116). Restano 4 m liberi per lato, meno di una cella, che nessuno zonizza. Quando compri le strade grandi fai l'<em>upgrade</em> sul posto: la carreggiata si allarga di quei 4 m per lato e non demolisci nessun lotto.
+    </div>
     <div class="note check">
       <strong>Da verificare in gioco:</strong> le larghezze valgono per le strade base. Vicoli, sterrate e strada pedonale piccola sono "larghe una cella" secondo le note della patch (dic 2024); le altre varianti a senso unico hanno la stessa classe di larghezza della strada a doppio senso corrispondente. Varianti con spartitraffico, alberi, tram o asset di mod possono essere più larghe: controlla la misura nel tooltip dello strumento strade e inseriscila nel calcolatore.
     </div>
@@ -562,7 +572,7 @@
     </div>
     <table>
       <tr><th>Fase</th><th>Milestone</th><th>Dove</th><th>Cosa zonizzare e costruire</th></tr>
-      <tr><td><span class="tag tag-ok">1. BORGO</span></td><td class="val">0–1</td><td>Modulo vicino allo svincolo + ramo industriale sottovento</td><td>Bassa densità, commercio a bassa densità sul fronte; industria nel ramo separato, oltre una fascia libera, con il suo raccordo autostradale. Dalla M1 case a schiera. Servizi: <strong>solo</strong> acqua, fogna, elettricità, poi (M1) clinica, cimitero e discarica. <span class="warnc">Niente scuole, polizia, pompieri, parchi o bus.</span></td></tr>
+      <tr><td><span class="tag tag-ok">1. BORGO</span></td><td class="val">0–1</td><td>Modulo vicino allo svincolo + ramo industriale sottovento</td><td>Bassa densità, commercio a bassa densità sul fronte; industria nel ramo separato, oltre una fascia libera, con il suo raccordo autostradale. Dalla M1 case a schiera. Strade: solo piccole e medie, arterie medie con la fascia riservata per la grande. Servizi: <strong>solo</strong> acqua, fogna, elettricità, poi (M1) clinica, cimitero e discarica. <span class="warnc">Niente scuole, polizia, pompieri, parchi o bus.</span></td></tr>
       <tr><td><span class="tag" style="color:var(--accent3);">2. ESPANSIONE</span></td><td class="val">2–4</td><td>Moduli adiacenti</td><td>M2 media densità + scuola elementare e superiore. M3 pompieri e polizia (recupera il borgo). M4 Low Rent, uffici a bassa densità, parchi, deposito bus, distretti e policy.</td></tr>
       <tr><td><span class="tag" style="color:var(--accent2);">3. CENTRO CITTÀ</span></td><td class="val">5–8</td><td>Modulo centro + tram</td><td>M5 <strong>zone miste</strong> e ufficio postale. M8 alta densità residenziale. Ospedale dall'albero Sanità.</td></tr>
       <tr><td><span class="tag" style="color:var(--accent);">4. METROPOLI</span></td><td class="val">9–11</td><td>Anello esterno</td><td>M9 commercio ad alta densità, M10 uffici ad alta densità. Non demolire: aggiungi moduli collegati dalla metro.</td></tr>
@@ -571,7 +581,7 @@
     <table>
       <tr><th>Milestone</th><th>Zone</th><th>Servizi e strumenti</th></tr>
       <tr><td class="val">0 · Fondazione</td><td>Bassa densità, commercio bassa densità, industria</td><td>Strade, elettricità (cavi, linee, trasformatore, eolico, piccola centrale a carbone), acqua e fogne (pompe, torre, scarico)</td></tr>
-      <tr><td class="val">1 · Tiny Village</td><td>Case a schiera</td><td>Clinica, cimitero, discarica · strade a 4–5 corsie · riquadri mappa, bilancio</td></tr>
+      <tr><td class="val">1 · Tiny Village</td><td>Case a schiera</td><td>Clinica, cimitero, discarica · strade a 4–5 corsie (asimmetriche, sensi unici) · riquadri mappa, bilancio · primi punti sviluppo: strade grandi nell'albero Strade (2 punti)</td></tr>
       <tr><td class="val">2 · Small Village</td><td>Media densità</td><td>Scuola elementare, scuola superiore · tasse</td></tr>
       <tr><td class="val">3 · Large Village</td><td>—</td><td>Caserma pompieri (Fire House), stazione di polizia · allevamento, cave</td></tr>
       <tr><td class="val">4 · Grand Village</td><td>Low Rent, uffici bassa densità</td><td>Parchi piccoli, deposito bus, deposito taxi, corsie preferenziali · distretti e policy · agricoltura, foreste</td></tr>
@@ -803,6 +813,10 @@ const ROAD = {
 const CELL = 8;
 const ZONE_DEPTH = 6 * CELL;          // 48 m per lato
 const q8 = v => Math.round(v / CELL) * CELL;   // aggancio alla cella di 8 m
+// le strade grandi (6 corsie) non ci sono all'inizio: si comprano nell'albero Strade con i punti
+// sviluppo della M1. Fino ad allora l'arteria si costruisce media, con la larghezza finale riservata.
+const LARGE_PHASE = 2;
+const roadAt = (t, ph) => (t === 'large' || t === 'xl') && ph < LARGE_PHASE ? 'medium' : t;
 function ctcDist(a, b, depth) {
   const d = (depth === undefined ? 6 : depth) * CELL * 2;
   return d + ROAD[a].w / 2 + ROAD[b].w / 2;
@@ -1198,6 +1212,7 @@ function ctcDist(a, b, depth) {
     const ph1 = rnd() * 6.283, ph2 = rnd() * 6.283, ph3 = rnd() * 6.283;
     const jit = [];
     for (let j = 0; j <= n; j++) { jit[j] = []; for (let i = 0; i <= n; i++) jit[j][i] = V(rnd() - 0.5, rnd() - 0.5); }
+    const iB = P.i0 != null && P.i0 < n ? P.i0 : Math.floor((n - 1) / 2);   // colonna del borgo
     let k = 1, nodes;
     for (let attempt = 0; attempt < 12; attempt++) {
       nodes = [];
@@ -1211,9 +1226,13 @@ function ctcDist(a, b, depth) {
           nodes[j][i] = V(q8(x + (wx + jit[j][i].x * 0.32) * S * org * k), q8(y + (wy + jit[j][i].y * 0.32) * S * org * k));
         }
       }
+      // incroci spostati a mano (terreno): spostamenti già a multipli di 8
+      if (P.moves) Object.keys(P.moves).forEach(key => {
+        const [j, i] = key.split('_').map(Number), d = P.moves[key];
+        if (j <= n && i <= n) nodes[j][i] = V(nodes[j][i].x + d.x, nodes[j][i].y + d.y);
+      });
       // fronte del borgo (lato sud): punto medio su una cella intera, così il raccordo è un multiplo di 8
-      const fi = Math.floor((n - 1) / 2);
-      if ((nodes[n][fi].y + nodes[n][fi + 1].y) % 16 !== 0) nodes[n][fi + 1].y += 8;
+      if ((nodes[n][iB].y + nodes[n][iB + 1].y) % 16 !== 0) nodes[n][iB + 1].y += 8;
       let ok = true;
       for (let j = 0; j < n && ok; j++) for (let i = 0; i < n && ok; i++) {
         const q = [nodes[j][i], nodes[j][i + 1], nodes[j + 1][i + 1], nodes[j + 1][i]];
@@ -1224,8 +1243,7 @@ function ctcDist(a, b, depth) {
     }
 
     // 2) moduli, adiacenze, fasi
-    const i0 = Math.floor((n - 1) / 2), j0 = n - 1;          // borgo: sud, vicino allo svincolo
-    const ic = i0, jc = Math.max(0, n - 3);                  // centro: due moduli più a nord
+    const i0 = iB, j0 = n - 1;                               // borgo: sud, vicino allo svincolo
     const faces = [];
     const fid = (i, j) => (i < 0 || j < 0 || i >= n || j >= n) ? -1 : j * n + i;
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
@@ -1236,13 +1254,21 @@ function ctcDist(a, b, depth) {
         nb: [fid(i, j - 1), fid(i + 1, j), fid(i, j + 1), fid(i - 1, j)]
       });
     }
-    const origin = faces[fid(i0, j0)], core = faces[fid(ic, jc)];
+    const origin = faces[fid(i0, j0)];
+    // moduli esclusi dal terreno (acqua, rilievi): non si costruiscono e la crescita li aggira
+    faces.forEach(f => { f.off = f !== origin && !!(P.excl && P.excl[f.i + '_' + f.j]); });
     // BFS dal borgo
     faces.forEach(f => f.hop = Infinity);
     origin.hop = 0;
     const q = [origin];
-    while (q.length) { const f = q.shift(); f.nb.forEach(id => { if (id >= 0 && faces[id].hop === Infinity) { faces[id].hop = f.hop + 1; q.push(faces[id]); } }); }
-    faces.forEach(f => { f.phase = phaseFromHop(f.hop); f.d = Math.max(Math.abs(f.i - ic), Math.abs(f.j - jc)); });
+    while (q.length) { const f = q.shift(); f.nb.forEach(id => { if (id >= 0 && !faces[id].off && faces[id].hop === Infinity) { faces[id].hop = f.hop + 1; q.push(faces[id]); } }); }
+    faces.forEach(f => { if (f.hop === Infinity) f.off = true; });
+    // centro: due moduli più a nord del borgo; se lì c'è un ostacolo, il modulo libero più vicino
+    const icW = i0, jcW = Math.max(0, n - 3);
+    let core = faces[fid(icW, jcW)];
+    if (core.off) core = faces.filter(f => !f.off && f !== origin).sort((a, b) => (Math.abs(a.i - icW) + Math.abs(a.j - jcW)) - (Math.abs(b.i - icW) + Math.abs(b.j - jcW)) || a.hop - b.hop)[0] || origin;
+    const ic = core.i, jc = core.j;
+    faces.forEach(f => { f.phase = f.off ? 99 : phaseFromHop(f.hop); f.d = Math.max(Math.abs(f.i - ic), Math.abs(f.j - jc)); });
 
     // tipo di modulo
     faces.forEach(f => {
@@ -1268,7 +1294,7 @@ function ctcDist(a, b, depth) {
     indB.type = 'industria'; indB.phase = 3; indB.hop = 2; indB.d = 9;
     const edgeNodes = { xAB: [NG, NG + 1], xAr: [NG + 1, NG + 2], xAb: [NG + 3, NG + 2], xAl: [NG, NG + 3], xBt: [NG + 4, NG + 5], xBr: [NG + 5, NG + 1], xBl: [NG + 4, NG], xC: [NG + 2, n * (n + 1)] };
     if (n >= 5) {
-      const pc = faces.filter(f => f.d === 2 && f.type === 'quartiere' && f !== origin);
+      const pc = faces.filter(f => f.d === 2 && f.type === 'quartiere' && f !== origin && !f.off);
       if (pc.length) pc[Math.floor(rnd() * pc.length)].type = 'parco';
     }
     // nomi
@@ -1378,7 +1404,7 @@ function ctcDist(a, b, depth) {
     transit.forEach(tr => tr && tr.lines.forEach(l => { if (l.type === 'metro') l.stops.forEach(st => { const f = tr.mods[st.k]; if (stPh[f.id] === undefined) stPh[f.id] = tr.P; }); }));
     Object.keys(stPh).forEach(id => { const f = faces[id]; f.station = stPh[id]; if (f.type === 'suburbio' || f.type === 'quartiere') f.serviceReq.push(['PR', stPh[id]]); });
 
-    order.forEach(f => assignServices(f));
+    order.forEach(f => { if (f.off) f.services = []; else assignServices(f); });
     order.forEach(f => buildMobility(f));
 
     // 7) elementi esterni
@@ -1881,7 +1907,7 @@ function ctcDist(a, b, depth) {
       prev.push({ pr, prr });
     }
     const logit = U => { const m = Math.max.apply(null, U); const e = U.map(u => u === -Infinity ? 0 : Math.exp(u - m)); const s = e.reduce((x, y) => x + y, 0); return e.map(x => x / s); };
-    const cap = G.list.map(g => TP.roadCap[g.e.type] || 1600);
+    const cap = G.list.map(g => TP.roadCap[roadAt(g.e.type, P)] || 1600);
     let flow = new Float64Array(G.list.length), share = new Float64Array(K * K * 4);
     const ITER = 4;
     for (let it = 1; it <= ITER; it++) {
@@ -1942,15 +1968,26 @@ function ctcDist(a, b, depth) {
   const layers = { zones: true, roads: true, typeColor: false, seams: false, services: true, bus: true, tram: true, metro: true, park: true, bike: true, busLane: true, oneway: true, ped: true, paid: false, traffic: true, labels: true, dims: true };
   const scen = () => ({ bike: layers.bike, busLane: layers.busLane && phase >= 2, ped: layers.ped, paid: layers.paid });
   let cam = { x: 0, y: 0, s: 0.1 }, Wc = 800, Hc = 800, dpr = 1;
+  // orientamento: il generatore lavora con autostrada a sud e industria a ovest; la vista ruota
+  // (rot × 90°) e specchia (flip) il piano per adattarlo alla mappa reale.
+  const view = { rot: 0, flip: false };
+  function vT(p) { let x = view.flip ? -p.x : p.x, y = p.y; for (let r = 0; r < view.rot; r++) { const t = x; x = -y; y = t; } return V(x, y); }
+  function vTi(x, y) { for (let r = 0; r < view.rot; r++) { const t = x; x = y; y = -t; } return V(view.flip ? -x : x, y); }
+  const DIRS = [[0, 1, 'SUD', '↓'], [-1, 0, 'OVEST', '←'], [0, -1, 'NORD', '↑'], [1, 0, 'EST', '→']];
+  const dirOf = p => { const v = vT(p); return DIRS.find(d => Math.round(v.x) === d[0] && Math.round(v.y) === d[1]); };
 
   function fit() {
     const b = city.bounds;
-    cam.s = Math.min(Wc / (b.maxX - b.minX), Hc / (b.maxY - b.minY));
-    cam.x = (b.minX + b.maxX) / 2; cam.y = (b.minY + b.maxY) / 2;
+    const cs = [V(b.minX, b.minY), V(b.maxX, b.minY), V(b.maxX, b.maxY), V(b.minX, b.maxY)].map(vT);
+    const x0 = Math.min.apply(null, cs.map(q => q.x)), x1 = Math.max.apply(null, cs.map(q => q.x));
+    const y0 = Math.min.apply(null, cs.map(q => q.y)), y1 = Math.max.apply(null, cs.map(q => q.y));
+    cam.s = Math.min(Wc / (x1 - x0), Hc / (y1 - y0));
+    cam.x = (x0 + x1) / 2; cam.y = (y0 + y1) / 2;
   }
-  const sx = p => (p.x - cam.x) * cam.s + Wc / 2;
-  const sy = p => (p.y - cam.y) * cam.s + Hc / 2;
-  const toWorld = (X, Y) => V((X - Wc / 2) / cam.s + cam.x, (Y - Hc / 2) / cam.s + cam.y);
+  const sx = p => (vT(p).x - cam.x) * cam.s + Wc / 2;
+  const sy = p => (vT(p).y - cam.y) * cam.s + Hc / 2;
+  const toView = (X, Y) => V((X - Wc / 2) / cam.s + cam.x, (Y - Hc / 2) / cam.s + cam.y);
+  const toWorld = (X, Y) => { const v = toView(X, Y); return vTi(v.x, v.y); };
 
   function resize() {
     dpr = window.devicePixelRatio || 1;
@@ -1996,13 +2033,26 @@ function ctcDist(a, b, depth) {
 
     // griglia di sfondo 500 m
     ctx.strokeStyle = 'rgba(255,255,255,0.025)'; ctx.lineWidth = 1;
-    const g0 = toWorld(0, 0), g1 = toWorld(Wc, Hc);
-    for (let x = Math.floor(g0.x / 500) * 500; x < g1.x; x += 500) { ctx.beginPath(); ctx.moveTo(sx(V(x, 0)), 0); ctx.lineTo(sx(V(x, 0)), Hc); ctx.stroke(); }
-    for (let y = Math.floor(g0.y / 500) * 500; y < g1.y; y += 500) { ctx.beginPath(); ctx.moveTo(0, sy(V(0, y))); ctx.lineTo(Wc, sy(V(0, y))); ctx.stroke(); }
+    const g0 = toView(0, 0), g1 = toView(Wc, Hc);
+    for (let x = Math.floor(g0.x / 500) * 500; x < g1.x; x += 500) { const X = (x - cam.x) * cam.s + Wc / 2; ctx.beginPath(); ctx.moveTo(X, 0); ctx.lineTo(X, Hc); ctx.stroke(); }
+    for (let y = Math.floor(g0.y / 500) * 500; y < g1.y; y += 500) { const Y = (y - cam.y) * cam.s + Hc / 2; ctx.beginPath(); ctx.moveTo(0, Y); ctx.lineTo(Wc, Y); ctx.stroke(); }
 
     // moduli futuri
     c.faces.forEach(f => {
-      if (built(f)) return;
+      if (!f.off) return;
+      pathPoly(f.poly); ctx.fillStyle = 'rgba(70,110,140,0.10)'; ctx.fill();
+      ctx.save(); pathPoly(f.poly); ctx.clip();
+      const C = centroid(f.poly), R = Math.max.apply(null, f.poly.map(q => vlen(sub(q, C)))) * cam.s, X = sx(C), Y = sy(C);
+      ctx.strokeStyle = 'rgba(110,150,180,0.22)'; ctx.lineWidth = 1;
+      for (let t = -R; t < R; t += 10) { ctx.beginPath(); ctx.moveTo(X + t - R, Y + R); ctx.lineTo(X + t + R, Y - R); ctx.stroke(); }
+      ctx.restore();
+      if (layers.labels) {
+        ctx.fillStyle = 'rgba(150,180,200,0.7)'; ctx.font = "10px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('ESCLUSO', X, Y - 6); ctx.font = "9px 'Space Mono', monospace"; ctx.fillText('terreno', X, Y + 7);
+      }
+    });
+    c.faces.forEach(f => {
+      if (built(f) || f.off) return;
       pathPoly(f.poly); ctx.fillStyle = 'rgba(255,255,255,0.012)'; ctx.fill();
       ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(160,160,160,0.15)'; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
       if (layers.labels) {
@@ -2046,15 +2096,16 @@ function ctcDist(a, b, depth) {
     // strade locali
     if (layers.roads) {
       c.faces.forEach(f => { if (built(f)) f.roads.forEach(r => strokeRoad(r.a, r.b, r.type)); });
-      Object.values(c.edges).forEach(e => { if (e.phase <= phase) strokeRoad(e.a, e.b, e.type); });
+      Object.values(c.edges).forEach(e => { if (e.phase <= phase) strokeRoad(e.a, e.b, roadAt(e.type, phase)); });
       // autostrada + raccordo con buffer
       ctx.strokeStyle = '#2a3138'; ctx.lineWidth = Math.max(5, 46 * cam.s);
-      ctx.beginPath(); ctx.moveTo(sx(V(c.bounds.minX - 2000, c.hwY)), sy(V(0, c.hwY))); ctx.lineTo(sx(V(c.bounds.maxX + 2000, c.hwY)), sy(V(0, c.hwY))); ctx.stroke();
+      const hA = V(c.bounds.minX - 2000, c.hwY), hB = V(c.bounds.maxX + 2000, c.hwY);
+      ctx.beginPath(); ctx.moveTo(sx(hA), sy(hA)); ctx.lineTo(sx(hB), sy(hB)); ctx.stroke();
       ctx.strokeStyle = '#52585b'; ctx.lineWidth = 1; ctx.setLineDash([8, 8]); ctx.stroke(); ctx.setLineDash([]);
       const og = c.origin, fa = og.poly[2], fb = og.poly[3], mid = lerp(fa, fb, 0.5);
-      strokeRoad(mid, c.interchange, 'large');
+      strokeRoad(mid, c.interchange, roadAt('large', phase));
       // raccordo diretto ramo industriale ↔ autostrada (i camion non entrano in città)
-      strokeRoad(c.indLink.a, c.indLink.b, 'large');
+      strokeRoad(c.indLink.a, c.indLink.b, roadAt('large', phase));
       ctx.strokeStyle = '#2a3138'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(sx(c.indLink.b), sy(c.indLink.b), Math.max(6, 70 * cam.s), 0, Math.PI * 2); ctx.stroke();
       if (layers.dims && cam.s > 0.05) {
@@ -2067,7 +2118,7 @@ function ctcDist(a, b, depth) {
       ctx.strokeStyle = '#2a3138'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(sx(c.interchange), sy(c.interchange), Math.max(6, 70 * cam.s), 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#8b8c89'; ctx.font = "bold 10px 'Space Mono', monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText('AUTOSTRADA', sx(V(c.bounds.minX, 0)) + 6, sy(V(0, c.hwY)) - Math.max(8, 30 * cam.s));
+      { const hl = V(c.interchange.x + 520, c.hwY); ctx.fillText('AUTOSTRADA', sx(hl) + 6, sy(hl) - Math.max(8, 30 * cam.s)); }
       if (layers.dims) {
         const t = Math.round(vlen(sub(c.interchange, mid)));
         ctx.fillStyle = '#948b76'; ctx.font = "10px 'Space Mono', monospace";
@@ -2154,13 +2205,15 @@ function ctcDist(a, b, depth) {
     if (layers.metro) {
       if (phase >= 5) {
         ctx.strokeStyle = '#232629'; ctx.lineWidth = Math.max(4, 20 * cam.s);
-        ctx.beginPath(); ctx.moveTo(sx(V(c.bounds.minX - 2000, 0)), sy(V(0, c.railY))); ctx.lineTo(sx(V(c.bounds.maxX + 2000, 0)), sy(V(0, c.railY))); ctx.stroke();
+        const rA = V(c.bounds.minX - 2000, c.railY), rB = V(c.bounds.maxX + 2000, c.railY);
+        ctx.beginPath(); ctx.moveTo(sx(rA), sy(rA)); ctx.lineTo(sx(rB), sy(rB)); ctx.stroke();
         ctx.strokeStyle = '#8a7366'; ctx.lineWidth = 2; ctx.setLineDash([3, 5]); ctx.stroke(); ctx.setLineDash([]);
         // diramazione merci verso l'industria
         c.faces.forEach(f => f.services.forEach(s => {
           if (s.kind !== 'CARGO' || phase < s.minPhase || !s.fp) return;
           ctx.strokeStyle = '#8a7366'; ctx.lineWidth = 2; ctx.setLineDash([3, 5]);
-          ctx.beginPath(); ctx.moveTo(sx(V(s.fp.c.x - 300, 0)), sy(V(0, c.railY))); ctx.quadraticCurveTo(sx(s.fp.c), sy(V(0, c.railY)), sx(s.fp.c), sy(s.fp.c)); ctx.stroke(); ctx.setLineDash([]);
+          const r0 = V(s.fp.c.x - 300, c.railY), rc = V(s.fp.c.x, c.railY);
+          ctx.beginPath(); ctx.moveTo(sx(r0), sy(r0)); ctx.quadraticCurveTo(sx(rc), sy(rc), sx(s.fp.c), sy(s.fp.c)); ctx.stroke(); ctx.setLineDash([]);
         }));
       }
       const ml = tr.lines.filter(l => l.type === 'metro');
@@ -2246,9 +2299,17 @@ function ctcDist(a, b, depth) {
       });
     }
 
+    // incroci trascinabili (strumento TERRENO)
+    if (tool === 'terrain') {
+      c.nodes.forEach((row, j) => row.forEach((q, i) => {
+        const moved = P.moves[j + '_' + i];
+        ctx.fillStyle = moved ? '#c8904a' : 'rgba(9,10,11,0.85)'; ctx.strokeStyle = '#c8904a'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(sx(q), sy(q), 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }));
+    }
     // vento + scala
     ctx.fillStyle = '#7a7063'; ctx.font = "10px 'Space Mono', monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText('VENTO ←', 10, 14);
+    ctx.fillText('VENTO ' + dirOf(V(-1, 0))[3] + '  (industria sottovento)', 10, 14);
     const bar = niceBar(120 / cam.s);
     ctx.strokeStyle = '#a3a8a8'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(10, Hc - 28); ctx.lineTo(10 + bar * cam.s, Hc - 28); ctx.stroke();
@@ -2349,10 +2410,11 @@ function ctcDist(a, b, depth) {
     const el = document.getElementById('districtInfo');
     if (!f) { el.innerHTML = '<h4>Quartiere</h4><div style="color:var(--muted)">Clicca un modulo sulla mappa per vedere orientamento, cuciture, isolati e consigli.</div>'; return; }
     let d = '<h4>' + f.name + ' · ' + DTYPE[f.type].label + '</h4>';
+    if (f.off) { el.innerHTML = '<h4>Modulo escluso</h4><div style="color:var(--muted)">Terreno non edificabile (acqua, pendenza, riserva). La crescita lo aggira: i moduli dietro arrivano dai vicini. Con TERRENO attivo, clicca il modulo per riattivarlo.</div>'; return; }
     if (!built(f)) d += '<div class="warnc" style="margin-bottom:6px;">Non ancora costruito: arriva in fase ' + f.phase + '.</div>';
     d += kv('Fase di costruzione', f.phase);
     d += kv('Orientamento griglia', deg(((f.theta % Math.PI) + Math.PI) % Math.PI).toFixed(1) + '°');
-    d += kv('Fronte', ROAD[f.frontType].label);
+    d += kv('Fronte', roadAt(f.frontType, phase) !== f.frontType ? ROAD.medium.label + ' → ' + ROAD[f.frontType].label.split(' (')[0] + ' dalla fase ' + LARGE_PHASE : ROAD[f.frontType].label);
     d += kv('Prima locale dal fronte', fmtD(f.firstCtc));
     d += kv('Isolati pieni', f.stats.pieno);
     d += kv('Residui (servizi/verde)', f.stats.residuo + f.stats.profondo);
@@ -2446,7 +2508,7 @@ function ctcDist(a, b, depth) {
     P.align = !P.align; e.target.classList.toggle('active', P.align); e.target.textContent = 'ALLINEA MODULI: ' + (P.align ? 'ON' : 'OFF'); regen(true);
   });
   const sliders = [
-    ['sl-n', 'v-n', v => { P.n = v; selId = null; }, v => v + ' × ' + v, false],
+    ['sl-n', 'v-n', v => { P.n = v; selId = null; P.excl = {}; P.moves = {}; P.i0 = null; }, v => v + ' × ' + v, false],
     ['sl-S', 'v-S', v => { P.S = v; }, v => v + ' m', false],
     ['sl-org', 'v-org', v => { P.org = v / 100; }, v => v + '%', true],
     ['sl-tol', 'v-tol', v => { P.tol = v; }, v => v + '°', true]
@@ -2459,30 +2521,99 @@ function ctcDist(a, b, depth) {
 
   // pan / zoom / selezione
   let drag = null;
+  const local = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function nodeAt(X, Y) {
+    let best = null;
+    city.nodes.forEach((row, j) => row.forEach((q, i) => { const d = Math.hypot(sx(q) - X, sy(q) - Y); if (d < 12 && (!best || d < best.d)) best = { j, i, d }; }));
+    return best;
+  }
   canvas.addEventListener('pointerdown', e => {
-    drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false };
+    const [X, Y] = local(e);
+    const nd = tool === 'terrain' ? nodeAt(X, Y) : null;
+    drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false, node: nd, base: nd ? city.nodes[nd.j][nd.i] : null };
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', e => {
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; canvas.classList.add('dragging'); }
-    if (drag.moved) { cam.x = drag.cx - dx / cam.s; cam.y = drag.cy - dy / cam.s; draw(); }
+    if (!drag.moved) return;
+    if (drag.node) {
+      const [X, Y] = local(e), w = toWorld(X, Y);
+      drag.to = V(q8(w.x), q8(w.y));
+      draw();
+      // anteprima: le quattro arterie che toccano l'incrocio
+      const { j, i } = drag.node, nb = [[j - 1, i], [j + 1, i], [j, i - 1], [j, i + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a <= city.n && b <= city.n);
+      ctx.strokeStyle = '#c8904a'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+      nb.forEach(([a, b]) => { const q = city.nodes[a][b]; ctx.beginPath(); ctx.moveTo(sx(drag.to), sy(drag.to)); ctx.lineTo(sx(q), sy(q)); ctx.stroke(); });
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#c8904a'; ctx.beginPath(); ctx.arc(sx(drag.to), sy(drag.to), 6, 0, Math.PI * 2); ctx.fill();
+      return;
+    }
+    cam.x = drag.cx - dx / cam.s; cam.y = drag.cy - dy / cam.s; draw();
   });
   canvas.addEventListener('pointerup', e => {
-    if (drag && !drag.moved) {
-      const r = canvas.getBoundingClientRect();
-      const w = toWorld(e.clientX - r.left, e.clientY - r.top);
+    if (drag && drag.node && drag.moved && drag.to) moveNode(drag.node, drag.base, drag.to);
+    else if (drag && !drag.moved) {
+      const [X, Y] = local(e), w = toWorld(X, Y);
       const f = city.faces.find(ff => inConvex(w, ff.poly));
-      selId = f ? (selId === f.id ? null : f.id) : null;
-      draw(); renderInfo();
+      if (tool === 'terrain' && f && f.i >= 0) toggleExcl(f);
+      else if (tool === 'borgo' && f) setBorgo(f);
+      else { selId = f ? (selId === f.id ? null : f.id) : null; draw(); renderInfo(); }
     }
     drag = null; canvas.classList.remove('dragging');
   });
+
+  // ---------------------------------------------------------------- adattamento alla mappa
+  let tool = null;
+  P.excl = {}; P.moves = {}; P.i0 = null;
+  const hint = document.getElementById('editHint');
+  function say(msg) { hint.style.display = msg ? '' : 'none'; hint.textContent = msg || ''; }
+  function setTool(t) {
+    tool = tool === t ? null : t;
+    document.getElementById('btn-terrain').classList.toggle('active', tool === 'terrain');
+    document.getElementById('btn-borgo').classList.toggle('active', tool === 'borgo');
+    say(tool === 'terrain' ? 'TERRENO: clicca un modulo per escluderlo o riattivarlo (acqua, pendenze). Trascina un incrocio (pallino) per piegare le arterie sul terreno: si sposta a passi di 8 m.'
+      : tool === 'borgo' ? 'SPOSTA BORGO: clicca un modulo della fila lungo l\'autostrada.' : '');
+    draw();
+  }
+  function toggleExcl(f) {
+    if (f === city.origin) { say('Il borgo non si può escludere: spostalo prima con SPOSTA BORGO.'); return; }
+    const key = f.i + '_' + f.j;
+    if (P.excl[key]) delete P.excl[key]; else P.excl[key] = true;
+    if (selId === f.id) selId = null;
+    regen(true);
+  }
+  function setBorgo(f) {
+    if (f.j !== city.n - 1) { say('Il borgo nasce sulla fila che tocca l\'autostrada: scegli un modulo di quella fila.'); return; }
+    P.i0 = f.i; delete P.excl[f.i + '_' + f.j];
+    selId = null; tool = 'borgo'; setTool('borgo');
+    regen(true);
+  }
+  function moveNode(nd, base, to) {
+    const { j, i } = nd, n = city.n, test = city.nodes.map(r => r.slice());
+    test[j][i] = to;
+    for (let b = Math.max(0, j - 1); b <= Math.min(n - 1, j); b++) for (let a = Math.max(0, i - 1); a <= Math.min(n - 1, i); a++) {
+      if (!isConvex([test[b][a], test[b][a + 1], test[b + 1][a + 1], test[b + 1][a]])) { say('Spostamento annullato: un modulo diventerebbe concavo. Sposta l\'incrocio di meno.'); draw(); return; }
+    }
+    const key = j + '_' + i, old = P.moves[key] || V(0, 0);
+    P.moves[key] = V(old.x + to.x - base.x, old.y + to.y - base.y);
+    say('Incrocio spostato di ' + Math.round(vlen(P.moves[key])) + ' m in tutto (multipli di 8).');
+    regen(true);
+  }
+  function updOrient() {
+    document.getElementById('btn-hw').textContent = 'AUTOSTRADA: ' + dirOf(V(0, 1))[2];
+    document.getElementById('btn-wind').textContent = 'INDUSTRIA: ' + dirOf(V(-1, 0))[2];
+  }
+  document.getElementById('btn-hw').addEventListener('click', () => { view.rot = (view.rot + 1) % 4; updOrient(); fit(); draw(); });
+  document.getElementById('btn-wind').addEventListener('click', () => { view.flip = !view.flip; updOrient(); fit(); draw(); });
+  document.getElementById('btn-terrain').addEventListener('click', () => setTool('terrain'));
+  document.getElementById('btn-borgo').addEventListener('click', () => setTool('borgo'));
+  document.getElementById('btn-reset').addEventListener('click', () => { P.excl = {}; P.moves = {}; P.i0 = null; selId = null; say(''); regen(true); });
   function zoomAt(X, Y, k) {
-    const before = toWorld(X, Y);
+    const before = toView(X, Y);
     cam.s = Math.max(0.02, Math.min(3, cam.s * k));
-    const after = toWorld(X, Y);
+    const after = toView(X, Y);
     cam.x += before.x - after.x; cam.y += before.y - after.y;
     draw();
   }
