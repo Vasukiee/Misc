@@ -267,6 +267,8 @@
       <button class="btn active" data-layer="busLane">CORSIE BUS</button>
       <button class="btn active" data-layer="oneway">SENSO UNICO</button>
       <button class="btn active" data-layer="ped">PEDONALI</button>
+      <button class="btn" data-layer="paid" title="Sosta a pagamento in centro e nei quartieri urbani">SOSTA A PAGAMENTO</button>
+      <button class="btn active" data-layer="traffic" title="Arterie colorate per carico/capacità nell'ora di punta">TRAFFICO</button>
       <button class="btn active" data-layer="labels">NOMI</button>
       <button class="btn active" data-layer="dims">QUOTE</button>
       <button class="btn primary" id="btn-unit" style="margin-left:auto;">UNITÀ: METRI</button>
@@ -332,13 +334,19 @@
       <div class="legend-item"><span style="color:#a3a8a8">›››</span>Senso unico</div>
       <div class="legend-item"><span class="sw-line" style="height:3px;border-top:3px dotted #d6cfae"></span>Strada pedonale</div>
       <div class="legend-sep"></div>
+      <div class="legend-item"><span class="sw-line" style="height:5px;background:rgba(109,179,109,0.6)"></span>Arteria scorrevole</div>
+      <div class="legend-item"><span class="sw-line" style="height:5px;background:rgba(200,144,74,0.8)"></span>Carica (60–90%)</div>
+      <div class="legend-item"><span class="sw-line" style="height:5px;background:rgba(200,80,80,0.9)"></span>Congestionata (&gt;90%)</div>
+      <div class="legend-item"><span class="sw-line" style="height:2px;border-top:2px dashed #c9a85a"></span>Bus tra moduli (B1…)</div>
+      <div class="legend-item"><span class="sw-line" style="height:3px;border-top:3px dashed #b86a6a"></span>Tram (T1…)</div>
+      <div class="legend-sep"></div>
       <div class="legend-item"><span class="sw-line" style="height:4px;background:var(--good)"></span>Cucitura continua</div>
       <div class="legend-item"><span class="sw-line" style="height:4px;background:var(--bad)"></span>Cucitura in conflitto (pochi gradi)</div>
       <div class="legend-item"><span class="sw-line" style="height:4px;background:var(--warn)"></span>Transizione voluta (angolo netto)</div>
     </div>
 
     <div class="note check">
-      <strong>Nota sulle stime:</strong> abitanti, posti di lavoro e numero di veicoli sono <em>stime da urbanista</em> (densità per ettaro), non valori estratti dal gioco. Usali come punto di partenza, poi regola i veicoli nel pannello della linea guardando l'occupazione reale.
+      <strong>Nota sulle stime:</strong> abitanti, posti di lavoro, ripartizione modale, traffico e numero di veicoli sono <em>stime da urbanista</em>, non valori estratti dal gioco. Usali per confrontare scelte (accendi e spegni BICI, CORSIE BUS, PEDONALI, SOSTA A PAGAMENTO), poi regola i veicoli in gioco guardando l'occupazione reale.
     </div>
   </div>
 </div>
@@ -486,7 +494,7 @@
         <div class="line"><span>Strade</span><span>Piccole 2c dentro, medie ai bordi</span></div>
         <div class="line"><span>Isolato</span><span>12 celle × 30–36 celle</span></div>
         <div class="line"><span>CtC</span><span>112 m (piccola + piccola)</span></div>
-        <div class="desc">Isolati lunghi = meno incroci per i camion. Ogni isolato deve uscire su un collettore in meno di 2 incroci. Si zonizza dalla fondazione (M0): nel pianificatore il primo modulo industriale è quello sottovento accanto al borgo, già in fase 1, con la discarica.</div>
+        <div class="desc">Isolati lunghi = meno incroci per i camion. Ogni isolato deve uscire su un collettore in meno di 2 incroci. Si zonizza dalla fondazione (M0), ma <strong>non in città</strong>: nel pianificatore è un ramo a parte, sottovento, oltre una fascia libera di circa 350 m, con il suo raccordo autostradale. Primo modulo in fase 1 (con discarica e deposito bus), secondo in fase 3.</div>
       </div>
       <div class="zone-card">
         <div class="zone-card-title" style="color:#7d9a6a">2. Industria specializzata</div>
@@ -554,7 +562,7 @@
     </div>
     <table>
       <tr><th>Fase</th><th>Milestone</th><th>Dove</th><th>Cosa zonizzare e costruire</th></tr>
-      <tr><td><span class="tag tag-ok">1. BORGO</span></td><td class="val">0–1</td><td>Modulo vicino allo svincolo + modulo industriale sottovento accanto</td><td>Bassa densità, commercio a bassa densità sul fronte; industria nel modulo accanto, separata dall'arteria. Dalla M1 case a schiera. Servizi: <strong>solo</strong> acqua, fogna, elettricità, poi (M1) clinica, cimitero e discarica. <span class="warnc">Niente scuole, polizia, pompieri, parchi o bus.</span></td></tr>
+      <tr><td><span class="tag tag-ok">1. BORGO</span></td><td class="val">0–1</td><td>Modulo vicino allo svincolo + ramo industriale sottovento</td><td>Bassa densità, commercio a bassa densità sul fronte; industria nel ramo separato, oltre una fascia libera, con il suo raccordo autostradale. Dalla M1 case a schiera. Servizi: <strong>solo</strong> acqua, fogna, elettricità, poi (M1) clinica, cimitero e discarica. <span class="warnc">Niente scuole, polizia, pompieri, parchi o bus.</span></td></tr>
       <tr><td><span class="tag" style="color:var(--accent3);">2. ESPANSIONE</span></td><td class="val">2–4</td><td>Moduli adiacenti</td><td>M2 media densità + scuola elementare e superiore. M3 pompieri e polizia (recupera il borgo). M4 Low Rent, uffici a bassa densità, parchi, deposito bus, distretti e policy.</td></tr>
       <tr><td><span class="tag" style="color:var(--accent2);">3. CENTRO CITTÀ</span></td><td class="val">5–8</td><td>Modulo centro + tram</td><td>M5 <strong>zone miste</strong> e ufficio postale. M8 alta densità residenziale. Ospedale dall'albero Sanità.</td></tr>
       <tr><td><span class="tag" style="color:var(--accent);">4. METROPOLI</span></td><td class="val">9–11</td><td>Anello esterno</td><td>M9 commercio ad alta densità, M10 uffici ad alta densità. Non demolire: aggiungi moduli collegati dalla metro.</td></tr>
@@ -592,6 +600,20 @@
     <span class="section-title">Trasporto Pubblico — Assi Portanti &amp; Linee di Adduzione</span>
   </div>
   <div class="section-body">
+    <div class="note">
+      <strong>Obiettivo:</strong> l'auto non deve essere la scelta automatica. In CS2 i cittadini confrontano tempi e costi di ogni mezzo, parcheggio compreso: ogni minuto tolto a piedi, bici e mezzi pubblici, e ogni minuto aggiunto alla ricerca del parcheggio, sposta gente fuori dall'auto e libera le arterie.
+    </div>
+    <div class="rule-block">
+      <div class="rule-title">Come il pianificatore traccia le linee</div>
+      <ol>
+        <li><strong>Domanda.</strong> Metà dei residenti di ogni modulo va al lavoro. Si distribuisce sui posti di lavoro di tutti i moduli costruiti (industria compresa), con un peso che cala con la distanza su strada (modello gravitazionale).</li>
+        <li><strong>Linee.</strong> I viaggi vengono caricati sui percorsi più brevi. Ogni linea parte dal collegamento più carico e si allunga dai due capi verso il vicino più carico, senza tornare indietro e senza riusare tratti di un'altra linea dello stesso tipo. Bus tra moduli dalla fase 2; tram solo sulle arterie grandi, per i viaggi da 1 a 6 km, dalla fase 3; metro per i viaggi oltre 2 km, quasi dritta, dalla fase 4.</li>
+        <li><strong>Scelta del mezzo.</strong> Per ogni coppia di moduli si confrontano i tempi: a piedi, in bici (percepita più lenta senza ciclabili), in TPL (accesso, attesa pari a metà frequenza, viaggio, cambi), in auto (traffico + ricerca del parcheggio + sosta a pagamento). Una scelta probabilistica (logit) ripartisce i viaggi; il 20% non ha l'auto.</li>
+        <li><strong>Traffico.</strong> Le auto vengono messe sulle arterie nell'ora di punta; più un'arteria è carica, più rallenta (formula BPR), e il calcolo si ripete finché si stabilizza. Il layer TRAFFICO colora le arterie per carico/capacità.</li>
+        <li><strong>Mezzi.</strong> Dal tratto più carico di ogni linea si ricavano frequenza e numero di veicoli.</li>
+      </ol>
+      <div style="color:var(--muted); font-size:0.8rem; margin-top:6px;">BICI, CORSIE BUS, PEDONALI e SOSTA A PAGAMENTO cambiano il calcolo: accendili e spegnili e guarda la ripartizione nel pannello. Tutti i parametri sono stime da urbanista, non valori del gioco: servono a confrontare scelte, non a prevedere numeri.</div>
+    </div>
     <div class="note">
       <strong>Assi e adduzione:</strong> ogni linea in CS2 è già un percorso chiuso. Il punto non è "fare anelli", ma <strong>dare a ogni mezzo il suo ruolo</strong>: il bus raccoglie dentro il modulo, il tram corre sulle arterie tra i moduli, la metro collega gli hub lontani. Gli interscambi stanno sul fronte di ogni modulo.
     </div>
@@ -1162,7 +1184,7 @@ function ctcDist(a, b, depth) {
     'Castellaccio', 'Valle Oscura', 'Le Mura', 'Collina Sud', 'San Lorenzo', 'I Navigli', 'La Ferriera', 'Monte Ripa', 'Il Lago',
     'Canneto', 'Poggio Verde', 'Le Rose', 'Sant\'Anna', 'Fossombrone', 'Gli Olmi', 'Il Porto', 'La Rotonda', 'Cascina Nuova',
     'Rio Secco', 'Le Logge', 'Madonna del Piano', 'San Vito', 'Quercianella', 'Il Ghetto', 'Campo dei Fiori', 'La Darsena',
-    'Pietralunga', 'San Felice', 'Ca\' Rossa', 'Le Serre', 'Ponte Rotto', 'Villa Bassa'];
+    'Pietralunga', 'San Felice', 'Ca\' Rossa', 'Le Serre', 'Ponte Rotto', 'Villa Bassa', 'Le Fonderie', 'Il Gasometro', 'Le Officine', 'Campo Ferro', 'La Fornace Nuova', 'I Magazzini'];
   const BUS_COL = ['#948b76', '#a8995e', '#8a7a52', '#b09a70', '#7d7458', '#a38c64'];
 
   function phaseFromHop(h) { return h === 0 ? 1 : h === 1 ? 2 : h === 2 ? 3 : h <= 4 ? 4 : 5; }
@@ -1224,13 +1246,22 @@ function ctcDist(a, b, depth) {
       else if (f.d === 2) f.type = 'quartiere';
       else f.type = 'suburbio';
     });
-    const indCand = faces.filter(f => f !== origin && f.i === 0 && f.j >= n - 2);
-    if (n === 3) indCand.splice(0, indCand.length, faces[fid(0, n - 1)]);
-    indCand.forEach(f => f.type = 'industria');
-    // l'industria serve da subito (M0): il modulo sottovento accanto al borgo è industriale e nasce in fase 1
-    const ind0 = faces[fid(i0 - 1, j0)];
-    if (ind0) { ind0.type = 'industria'; ind0.phase = 1; ind0.ind0 = true; }
-    if (n >= 6) { const f = faces[fid(1, n - 1)]; if (f !== origin) f.type = 'industria'; }
+    // ramo industriale: fuori dalla griglia urbana, sottovento (ovest), separato dalle case da una
+    // fascia libera e collegato direttamente all'autostrada. Modulo A in fase 1 (l'industria serve
+    // dalla fondazione, M0), modulo B in fase 3 a nord di A.
+    const GAP = 350, NG = (n + 1) * (n + 1);
+    let gx0 = Infinity, gy1 = -Infinity;
+    nodes.forEach(r => r.forEach(q => { gx0 = Math.min(gx0, q.x); gy1 = Math.max(gy1, q.y); }));
+    const ix1 = Math.min(nodes[n - 1][0].x, nodes[n][0].x) - GAP, ix0 = ix1 - S, iy1 = nodes[n][0].y - 20, iy0 = iy1 - S, iyB = iy0 - S;
+    const xnodes = [V(ix0, iy0), V(ix1, iy0), V(ix1, iy1), V(ix0, iy1), V(ix0 + 30, iyB), V(ix1 - 30, iyB)];
+    const indA = { id: faces.length, i: -9, j: -9, poly: [xnodes[0], xnodes[1], xnodes[2], xnodes[3]], ekeys: ['xAB', 'xAr', 'xAb', 'xAl'], nb: [-1, -1, -1, -1], corners: [NG, NG + 1, NG + 2, NG + 3] };
+    faces.push(indA);
+    const indB = { id: faces.length, i: -9, j: -9, poly: [xnodes[4], xnodes[5], xnodes[1], xnodes[0]], ekeys: ['xBt', 'xBr', 'xAB', 'xBl'], nb: [-1, -1, indA.id, -1], corners: [NG + 4, NG + 5, NG + 1, NG] };
+    faces.push(indB);
+    indA.nb[0] = indB.id;
+    indA.type = 'industria'; indA.phase = 1; indA.hop = 1; indA.d = 9; indA.ind0 = true;
+    indB.type = 'industria'; indB.phase = 3; indB.hop = 2; indB.d = 9;
+    const edgeNodes = { xAB: [NG, NG + 1], xAr: [NG + 1, NG + 2], xAb: [NG + 3, NG + 2], xAl: [NG, NG + 3], xBt: [NG + 4, NG + 5], xBr: [NG + 5, NG + 1], xBl: [NG + 4, NG], xC: [NG + 2, n * (n + 1)] };
     if (n >= 5) {
       const pc = faces.filter(f => f.d === 2 && f.type === 'quartiere' && f !== origin);
       if (pc.length) pc[Math.floor(rnd() * pc.length)].type = 'parco';
@@ -1263,6 +1294,11 @@ function ctcDist(a, b, depth) {
       if (/^v\d+_/.test(e.key) && +e.key.split('_')[1] === i0) e.type = 'large'; // asse nord-sud
       e.phase = Math.min.apply(null, e.faces.map(id => faces[id].phase));
     });
+    // collegamento ramo industriale → città: attraversa la fascia libera, nessuna casa lungo
+    edges.xC = { key: 'xC', a: xnodes[2], b: nodes[n][0], faces: [], type: 'large', tram: [], phase: 1 };
+    edges.xAb.type = 'large';   // fronte del ramo industriale: verso l'autostrada
+    // l'arteria sud dal borgo al ramo industriale serve dalla fase 1 (pendolari e merci)
+    for (let i = 0; i < i0; i++) { const e = edges['h' + n + '_' + i]; if (e) { e.phase = 1; e.type = 'large'; } }
     const tramLines = [
       { id: 'T1', name: 'Tram T1 · anello centro', poly: core.poly.slice(), minPhase: 3, color: '#7a6368' },
       { id: 'T2', name: 'Tram T2 · anello urbano', poly: T2nodes, minPhase: 4, color: '#8c5a45' }
@@ -1310,30 +1346,32 @@ function ctcDist(a, b, depth) {
     });
 
     // 5) servizi
-    let cemDone = false, uniDone = false, hospDone = false, cargoDone = false, busDone = false;
+    let cemDone = false, uniDone = false, hospDone = false, cargoDone = false, busDone = false, postDone = false;
     order.forEach(f => {
       const L = [];
       const t = f.type;
       // fase minima = fase in cui la milestone sblocca l'edificio (M1 → F1, M2–4 → F2, M5–8 → F3)
       if (f === origin) L.push(['CLIN', 1], ['EDU1', 2], ['FIRE', 2], ['POL', 2]);
-      else if (f.ind0) { L.push(['LAND', 1], ['FIRE', 2]); if (!busDone) { L.push(['BUSD', 2]); busDone = true; } if (faces.filter(g => g.type === 'industria').length === 1) { L.push(['CARGO', 5]); cargoDone = true; } }
+      else if (f.ind0) { L.push(['LAND', 1], ['FIRE', 2]); if (!busDone) { L.push(['BUSD', 2]); busDone = true; } }
       else if (t === 'centro') L.push(['POL', 2], ['EDU2', 2], ['POST', 3], ['PARKM', 3]);
-      else if (t === 'urbano') { L.push(['EDU1', 2], ['FIRE', 2], ['CLIN', 1]); if (!hospDone) { L.unshift(['HOSP', 3]); hospDone = true; } }
+      else if (t === 'urbano') { L.push(['EDU1', 2], ['FIRE', 2], ['CLIN', 1]); if (!hospDone) { L.unshift(['HOSP', 3]); hospDone = true; } if (!postDone) { L.push(['POST', 3]); postDone = true; } }
       else if (t === 'quartiere') L.push(['EDU1', 2], ['CLIN', 1], [f.hop % 2 ? 'FIRE' : 'POL', 2]);
       else if (t === 'suburbio') { if (!cemDone) { L.push(['CEM', 1]); cemDone = true; } L.push(['EDU1', 2], [f.hop % 2 ? 'FIRE' : 'POL', 2]); }
-      else if (t === 'industria') { if (!busDone) { L.push(['BUSD', 2]); busDone = true; } L.push(['FIRE', 2], ['POST', 3]); if (!cargoDone) { L.push(['CARGO', 5]); cargoDone = true; } }
+      else if (t === 'industria') { L.push(['FIRE', 3]); if (!cargoDone) { L.push(['CARGO', 5]); cargoDone = true; } }
       else if (t === 'parco') { L.push(['PARKL', 2]); if (!uniDone) { L.push(['UNI', 4]); uniDone = true; } }
       if (t === 'urbano' && !uniDone && f.d === 1 && f.phase >= 3) { L.push(['UNI', 4]); uniDone = true; }
       f.serviceReq = L;
     });
 
-    // 6) metro
-    const metro = [];
-    const m1 = []; for (let j = n - 1; j >= 0; j--) m1.push(faces[fid(ic, j)]);
-    const m2 = []; for (let i = 0; i < n; i++) m2.push(faces[fid(i, jc)]);
-    metro.push({ id: 'M1', name: 'Metro M1 · nord-sud', faces: m1, minPhase: 4, ext: 'rail' });
-    if (n >= 4) metro.push({ id: 'M2', name: 'Metro M2 · ovest-est', faces: m2, minPhase: 4, ext: 'air' });
-    metro.forEach(m => m.faces.forEach(f => { f.station = true; if (f.type === 'suburbio' || f.type === 'quartiere') f.serviceReq.push(['PR', 4]); }));
+    // 6) trasporto pubblico: linee generate dalla domanda, fase per fase
+    faces.forEach(f => { if (!f.corners) f.corners = [f.j * (n + 1) + f.i, f.j * (n + 1) + f.i + 1, (f.j + 1) * (n + 1) + f.i + 1, (f.j + 1) * (n + 1) + f.i]; });
+    const cT = { n, S, nodes, edges, faces, xnodes, edgeNodes, modLinks: [[indA.id, fid(0, n - 1), lerp(xnodes[2], nodes[n][0], 0.5)]] };
+    const transit = [null];
+    for (let Pp = 1; Pp <= 5; Pp++) transit.push(buildTransit(cT, Pp));
+    // stazioni metro: P&R nei quartieri, dalla fase in cui la stazione apre
+    const stPh = {};
+    transit.forEach(tr => tr && tr.lines.forEach(l => { if (l.type === 'metro') l.stops.forEach(st => { const f = tr.mods[st.k]; if (stPh[f.id] === undefined) stPh[f.id] = tr.P; }); }));
+    Object.keys(stPh).forEach(id => { const f = faces[id]; f.station = stPh[id]; if (f.type === 'suburbio' || f.type === 'quartiere') f.serviceReq.push(['PR', stPh[id]]); });
 
     order.forEach(f => assignServices(f));
     order.forEach(f => buildMobility(f));
@@ -1341,22 +1379,25 @@ function ctcDist(a, b, depth) {
     // 7) elementi esterni
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     nodes.forEach(r => r.forEach(p => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }));
+    const gridMinX = minX;
+    xnodes.forEach(p => { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); });
     const hwY = maxY + 300;
+    const indLink = { a: lerp(xnodes[3], xnodes[2], 0.5), b: V((xnodes[3].x + xnodes[2].x) / 2, hwY) };
     const interchange = V(origin.anchor.x, hwY);
     const railY = minY - 320;
     const railStation = V(nodes[0][ic].x + (nodes[0][ic + 1].x - nodes[0][ic].x) / 2, railY);
     const airport = V(maxX + 650, (minY + maxY) / 2 + (jc - n / 2) * S * 0.5);
     // industria specializzata: area libera sopra la risorsa, fuori dalla griglia e sottovento (ovest)
-    const spC = V(minX - 330, (nodes[j0][0].y + nodes[j0 + 1][0].y) / 2 - 120), spPoly = [];
+    const spC = V(minX - 330, (iy0 + iy1) / 2 - 120), spPoly = [];
     for (let k = 0; k < 9; k++) {
       const a = k / 9 * Math.PI * 2, r = 230 * (0.75 + 0.45 * rnd());
       spPoly.push(V(spC.x + Math.cos(a) * r * 0.8, spC.y + Math.sin(a) * r));
     }
-    const spRoadEnd = V(nodes[j0][0].x, spC.y);
+    const spRoadEnd = V(ix0, spC.y);
     const special = { poly: spPoly, c: spC, hq: V(spC.x + 110, spC.y), road: [V(spC.x + 150, spC.y), spRoadEnd], phase: 2 };
     const bounds = { minX: minX - 720, maxX: maxX + 950, minY: minY - 520, maxY: maxY + 460 };
 
-    return { P, n, S, nodes, faces, edges, origin, core, tramLines, metro, hwY, interchange, railY, railStation, airport, bounds, special };
+    return { P, n, S, nodes, faces, edges, origin, core, hwY, interchange, railY, railStation, airport, bounds, special, indLink, xnodes, edgeNodes, transit, gridMinX };
   }
 
   // ---------------------------------------------------------------- modulo
@@ -1631,12 +1672,270 @@ function ctcDist(a, b, depth) {
     computeStats(f);
   }
 
+  // ---------------------------------------------------------------- trasporti
+  // Modello da urbanista (non quello del gioco): domanda casa-lavoro con modello gravitazionale,
+  // linee tracciate dove la domanda è più alta, scelta del mezzo con un logit sui tempi
+  // generalizzati, auto assegnate alle arterie con rallentamento da congestione (BPR).
+  // Serve a confrontare scelte, non a prevedere numeri esatti.
+  const TP = {
+    workShare: 0.5, decay: 4000, peak: 0.35, occ: 1.2,
+    speed: { walk: 4.8, bike: 15, car: 30, bus: 16, busLane: 22, tram: 20, metro: 38 },
+    headway: { bus: 12, tram: 8, metro: 5 },
+    vcap: { bus: 70, tram: 180, metro: 800 },
+    // capacità all'ora nei due sensi, limitata dagli incroci (non dalla corsia libera)
+    roadCap: { medium: 900, large: 1500, xl: 2000 }, otherPeak: 0.5,
+    parkSearch: { centro: 6, urbano: 4, quartiere: 2, suburbio: 1, industria: 1, parco: 2 },
+    parkPaid: { centro: 12, urbano: 6 },
+    carOwn: 0.8, ascCar: 6, ascBike: 8, ptAccess: 6, beta: 0.1
+  };
+  const LINE_COL = { bus: ['#c9a85a', '#b07d4a', '#a8995e', '#d0b070', '#9c8a5a'], tram: ['#b86a6a', '#c07a50', '#a05a7a'], metro: ['#6f9fa0', '#8a90c8', '#9a80b0'] };
+
+  function artGraph(c, P) {
+    const N = (c.n + 1) * (c.n + 1) + c.xnodes.length, pos = [], adj = Array.from({ length: N }, () => []), list = [], eid = new Map();
+    for (let j = 0; j <= c.n; j++) for (let i = 0; i <= c.n; i++) pos[j * (c.n + 1) + i] = c.nodes[j][i];
+    c.xnodes.forEach((q, k) => { pos[(c.n + 1) * (c.n + 1) + k] = q; });
+    Object.values(c.edges).forEach(e => {
+      if (e.phase > P) return;
+      let a, b;
+      if (c.edgeNodes[e.key]) [a, b] = c.edgeNodes[e.key];
+      else { const m = /^([hv])(\d+)_(\d+)$/.exec(e.key), j = +m[2], i = +m[3]; a = j * (c.n + 1) + i; b = m[1] === 'h' ? a + 1 : a + (c.n + 1); }
+      const L = vlen(sub(pos[b], pos[a])), id = list.length;
+      list.push({ a, b, L, e }); eid.set(a * N + b, id); eid.set(b * N + a, id);
+      adj[a].push({ to: b, id, L }); adj[b].push({ to: a, id, L });
+    });
+    return { N, pos, adj, list, eid };
+  }
+  function floyd(G) {
+    const N = G.N, D = new Float64Array(N * N).fill(Infinity), nx = new Int32Array(N * N).fill(-1);
+    for (let a = 0; a < N; a++) { D[a * N + a] = 0; nx[a * N + a] = a; G.adj[a].forEach(x => { if (x.L < D[a * N + x.to]) { D[a * N + x.to] = x.L; nx[a * N + x.to] = x.to; } }); }
+    for (let k = 0; k < N; k++) for (let a = 0; a < N; a++) {
+      const dak = D[a * N + k]; if (dak === Infinity) continue;
+      for (let b = 0; b < N; b++) { const v = dak + D[k * N + b]; if (v < D[a * N + b]) { D[a * N + b] = v; nx[a * N + b] = nx[a * N + k]; } }
+    }
+    return { D, nx, N };
+  }
+  function edgePath(G, F, a, b) {
+    if (F.nx[a * F.N + b] < 0) return null;
+    const out = []; let u = a;
+    while (u !== b) { const v = F.nx[u * F.N + b]; out.push(G.eid.get(u * G.N + v)); u = v; }
+    return out;
+  }
+  // grafo dei moduli: due moduli costruiti sono collegati se condividono un'arteria
+  function modGraph(c, mods) {
+    const idx = new Map(mods.map((f, k) => [f.id, k])), adj = mods.map(() => []), list = [], eid = new Map(), N = mods.length;
+    mods.forEach((f, a) => f.nb.forEach((nid, e) => {
+      const b = idx.get(nid); if (b === undefined || b < a) return;
+      const ed = c.edges[f.ekeys[e]], mid = lerp(ed.a, ed.b, 0.5);
+      const L = vlen(sub(f.hub, mid)) + vlen(sub(mid, mods[b].hub)), id = list.length;
+      list.push({ a, b, L, mid }); eid.set(a * N + b, id); eid.set(b * N + a, id);
+      adj[a].push({ to: b, id, L }); adj[b].push({ to: a, id, L });
+    }));
+    (c.modLinks || []).forEach(([fa, fb, mid]) => {
+      const a = idx.get(fa), b = idx.get(fb); if (a === undefined || b === undefined) return;
+      const L = vlen(sub(mods[a].hub, mid)) + vlen(sub(mid, mods[b].hub)), id = list.length;
+      list.push({ a, b, L, mid }); eid.set(a * N + b, id); eid.set(b * N + a, id);
+      adj[a].push({ to: b, id, L }); adj[b].push({ to: a, id, L });
+    });
+    return { N, adj, list, eid, pos: mods.map(f => f.hub) };
+  }
+  // linee "golose": parte dal collegamento più carico e lo allunga dai due capi verso il vicino
+  // più carico, senza tornare indietro e senza riusare tratti di altre linee dello stesso tipo
+  function chains(G, load, o) {
+    const used = new Set(), out = [];
+    let max = 0; load.forEach(v => { if (v > max) max = v; });
+    const th = max * o.th;
+    for (let k = 0; k < o.K; k++) {
+      let best = -1, bv = th;
+      load.forEach((v, id) => { if (!used.has(id) && v > 0 && v >= bv) { bv = v; best = id; } });
+      if (best < 0) break;
+      const e0 = G.list[best], nodes = [e0.a, e0.b], eids = [best], inL = new Set(nodes);
+      const grow = atEnd => {
+        while (nodes.length < o.max) {
+          const end = atEnd ? nodes[nodes.length - 1] : nodes[0], prev = atEnd ? nodes[nodes.length - 2] : nodes[1];
+          const dIn = norm(sub(G.pos[end], G.pos[prev]));
+          let bx = null, bl = th * o.ext;
+          G.adj[end].forEach(x => {
+            if (inL.has(x.to) || used.has(x.id)) return;
+            if (dot(dIn, norm(sub(G.pos[x.to], G.pos[end]))) < (o.turn === undefined ? -0.2 : o.turn)) return;
+            if (load[x.id] > bl) { bl = load[x.id]; bx = x; }
+          });
+          if (!bx) return;
+          inL.add(bx.to);
+          if (atEnd) { nodes.push(bx.to); eids.push(bx.id); } else { nodes.unshift(bx.to); eids.unshift(bx.id); }
+        }
+      };
+      grow(true); grow(false);
+      eids.forEach(id => used.add(id));
+      if (nodes.length >= o.min) out.push({ nodes, eids, peak: bv });
+    }
+    return out;
+  }
+
+  function buildTransit(c, P) {
+    const mods = c.faces.filter(f => f.phase <= P && f.hub), K = mods.length;
+    const G = artGraph(c, P), F = floyd(G);
+    // distanze e percorsi in auto tra moduli (dal centro del modulo all'angolo migliore)
+    const d = new Float64Array(K * K), path = new Array(K * K);
+    mods.forEach((fi, a) => mods.forEach((fj, b) => {
+      if (a === b) { d[a * K + b] = c.S * 0.35; path[a * K + b] = null; return; }
+      let best = Infinity, bp = null;
+      fi.corners.forEach(ci => fj.corners.forEach(cj => {
+        const v = vlen(sub(fi.hub, G.pos[ci])) + F.D[ci * F.N + cj] + vlen(sub(G.pos[cj], fj.hub));
+        if (v < best) { best = v; bp = [ci, cj]; }
+      }));
+      d[a * K + b] = best; path[a * K + b] = bp && best < Infinity ? edgePath(G, F, bp[0], bp[1]) : null;
+    }));
+    // domanda casa-lavoro: chi lavora (metà dei residenti) va verso i posti di lavoro, pesati con la distanza
+    const T = new Float64Array(K * K);
+    mods.forEach((fi, a) => {
+      const O = fi.stats.res * TP.workShare; if (!O) return;
+      let sum = 0; const w = mods.map((fj, b) => { const v = fj.stats.jobs * Math.exp(-d[a * K + b] / TP.decay); sum += v; return v; });
+      if (sum > 0) w.forEach((v, b) => { T[a * K + b] = O * v / sum; });
+    });
+    const MG = modGraph(c, mods), MF = floyd(MG);
+    const modLoad = minD => {
+      const L = new Float64Array(MG.list.length);
+      for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
+        if (a === b || d[a * K + b] < minD) continue;
+        const ep = edgePath(MG, MF, a, b); if (ep) ep.forEach(id => { L[id] += T[a * K + b]; });
+      }
+      return L;
+    };
+    const lines = [];
+    const modLine = (type, ch, k) => {
+      const pts = [], stops = []; let s = 0;
+      ch.nodes.forEach((m, i) => {
+        if (i > 0) {
+          const ln = MG.list[ch.eids[i - 1]];
+          if (type === 'bus') { pts.push(ln.mid); s += ln.L; } else s += vlen(sub(mods[m].hub, mods[ch.nodes[i - 1]].hub));
+        }
+        pts.push(mods[m].hub); stops.push({ k: m, pos: s });
+      });
+      const name = (type === 'bus' ? 'Bus B' : 'Metro M') + (k + 1);
+      lines.push({ type, id: name.split(' ')[1], name, pts, stops, len: s, color: LINE_COL[type][k % LINE_COL[type].length] });
+    };
+    if (P >= 2 && K > 1) chains(MG, modLoad(0), { K: Math.min(8, Math.max(1, Math.round(K / 4))), th: 0.15, ext: 0.35, max: 5, min: 2 }).forEach((ch, k) => modLine('bus', ch, k));
+    if (P >= 3) {
+      // tram: solo sulle arterie grandi, carico = auto potenziali sui percorsi tra 1 e 6 km
+      const L = new Float64Array(G.list.length);
+      for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
+        const dd = d[a * K + b], pp = path[a * K + b];
+        if (a === b || dd < 1000 || dd > 6000 || !pp) continue;
+        pp.forEach(id => { L[id] += T[a * K + b]; });
+      }
+      G.list.forEach((g, id) => { if (g.e.type !== 'large' || g.e.key.startsWith('x')) L[id] = 0; });
+      chains(G, L, { K: c.n >= 5 ? 2 : 1, th: 0.3, ext: 0.35, max: 9, min: 3 }).forEach((ch, k) => {
+        const pts = ch.nodes.map(v => G.pos[v]), stops = [], seen = new Set(); let s = 0;
+        const idx = new Map(mods.map((f, q) => [f.id, q]));
+        ch.eids.forEach(id => {
+          const g = G.list[id];
+          g.e.faces.forEach(fid2 => { const q = idx.get(fid2); if (q !== undefined && !seen.has(q)) { seen.add(q); stops.push({ k: q, pos: s + g.L / 2 }); } });
+          s += g.L;
+        });
+        lines.push({ type: 'tram', id: 'T' + (k + 1), name: 'Tram T' + (k + 1), pts, stops, len: s, color: LINE_COL.tram[k % 3] });
+      });
+    }
+    if (P >= 4 && K >= 3) chains(MG, modLoad(2000), { K: c.n >= 6 ? 3 : c.n >= 4 ? 2 : 1, th: 0.3, ext: 0.3, max: 8, min: 3, turn: 0.5 }).forEach((ch, k) => modLine('metro', ch, k));
+    return { P, mods, K, G, d, path, T, lines, ev: {} };
+  }
+
+  // scelta del mezzo + congestione, per la fase e lo scenario (bici, corsie bus, pedonali, sosta a pagamento)
+  function evaluate(tr, sc) {
+    const key = [sc.bike, sc.busLane, sc.ped, sc.paid].map(Number).join('');
+    if (tr.ev[key]) return tr.ev[key];
+    const { mods, K, G, d, path, T, lines, P } = tr;
+    // grafo del trasporto pubblico: nodo modulo + nodo fermata per ogni linea
+    const nodes = []; mods.forEach(() => nodes.push([]));
+    const speedOf = t => t === 'bus' ? (sc.busLane ? TP.speed.busLane : TP.speed.bus) : TP.speed[t];
+    const ride = [];
+    lines.forEach((l, li) => {
+      const base = nodes.length;
+      l.stops.forEach((st, si) => {
+        nodes.push([]);
+        const me = base + si, wait = TP.headway[l.type] / 2 * 1.5 + 3;
+        nodes[st.k].push({ to: me, w: wait });
+        nodes[me].push({ to: st.k, w: 0 });
+        if (si > 0) {
+          const dt = Math.abs(st.pos - l.stops[si - 1].pos) / 1000 / speedOf(l.type) * 60;
+          const r = ride.length; ride.push({ li, a: si - 1, b: si });
+          nodes[me - 1].push({ to: me, w: dt, r }); nodes[me].push({ to: me - 1, w: dt, r });
+        }
+      });
+    });
+    const NN = nodes.length, pt = new Float64Array(K * K).fill(Infinity), prev = [];
+    for (let a = 0; a < K; a++) {
+      const dist = new Float64Array(NN).fill(Infinity), pr = new Int32Array(NN).fill(-1), prr = new Int32Array(NN).fill(-1), done = new Uint8Array(NN);
+      dist[a] = 0;
+      for (;;) {
+        let u = -1, bu = Infinity;
+        for (let v = 0; v < NN; v++) if (!done[v] && dist[v] < bu) { bu = dist[v]; u = v; }
+        if (u < 0) break; done[u] = 1;
+        nodes[u].forEach(x => { const v = dist[u] + x.w; if (v < dist[x.to]) { dist[x.to] = v; pr[x.to] = u; prr[x.to] = x.r === undefined ? -1 : x.r; } });
+      }
+      for (let b = 0; b < K; b++) pt[a * K + b] = a === b ? Infinity : dist[b] + TP.ptAccess - 3;
+      prev.push({ pr, prr });
+    }
+    const logit = U => { const m = Math.max.apply(null, U); const e = U.map(u => u === -Infinity ? 0 : Math.exp(u - m)); const s = e.reduce((x, y) => x + y, 0); return e.map(x => x / s); };
+    const cap = G.list.map(g => TP.roadCap[g.e.type] || 1600);
+    let flow = new Float64Array(G.list.length), share = new Float64Array(K * K * 4);
+    const ITER = 4;
+    for (let it = 1; it <= ITER; it++) {
+      const fac = G.list.map((g, id) => 1 + 0.15 * Math.pow(flow[id] / cap[id], 4));
+      const nf = new Float64Array(G.list.length);
+      for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
+        const t = T[a * K + b]; if (!(t > 0)) continue;
+        const fi = mods[a], fj = mods[b], dk = d[a * K + b] / 1000, pp = path[a * K + b];
+        let cong = 1;
+        if (pp && pp.length) { let sl = 0, sw = 0; pp.forEach(id => { sl += G.list[id].L; sw += G.list[id].L * fac[id]; }); cong = sw / sl; }
+        const centre = fi.type === 'centro' || fj.type === 'centro';
+        const gWalk = dk * (sc.ped && centre ? 0.85 : 0.95) / TP.speed.walk * 60 * 1.5;
+        const gBike = (dk * 0.95 / TP.speed.bike * 60 + 3) * (sc.bike ? 1.5 : 2.2) * (dk > 5 ? 1 + (dk - 5) * 0.3 : 1) + TP.ascBike;
+        let gPt = pt[a * K + b];
+        if (a === b) gPt = P >= 2 && fi.bus ? 6 + TP.headway.bus / 2 * 1.5 + dk / TP.speed.bus * 60 : Infinity;
+        const gCar = dk / TP.speed.car * 60 * cong + (TP.parkSearch[fj.type] || 1) + (sc.paid ? (TP.parkPaid[fj.type] || 0) : 0) + 2 - TP.ascCar;
+        const U = [gWalk, gBike, gPt, gCar].map(g => g === Infinity ? -Infinity : -TP.beta * g);
+        const withCar = logit(U), noCar = logit([U[0], U[1], U[2], -Infinity]);
+        const sh = [0, 1, 2, 3].map(m => TP.carOwn * withCar[m] + (1 - TP.carOwn) * noCar[m]);
+        sh.forEach((v, m) => { share[(a * K + b) * 4 + m] = v; });
+        if (pp) { const veh = t * sh[3] * TP.peak / TP.occ * (1 + TP.otherPeak); pp.forEach(id => { nf[id] += veh; }); }
+      }
+      flow = flow.map((v, id) => v + (nf[id] - v) / it);
+    }
+    // carichi sulle linee: ogni viaggio in TPL percorre il cammino minimo nel grafo delle linee
+    const rideLoad = new Float64Array(lines.reduce((s, l) => s + Math.max(0, l.stops.length - 1), 0) + 1);
+    const segLoad = lines.map(l => new Float64Array(Math.max(1, l.stops.length - 1)));
+    const rideRef = []; lines.forEach((l, li) => l.stops.forEach((st, si) => { if (si > 0) rideRef.push([li, si - 1]); }));
+    for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
+      if (a === b) continue;
+      const t = T[a * K + b] * share[(a * K + b) * 4 + 2]; if (!(t > 0)) continue;
+      const { pr, prr } = prev[a]; let v = b, guard = 0;
+      while (v !== a && v >= 0 && guard++ < 500) { const r = prr[v]; if (r >= 0) { const [li, si] = rideRef[r]; segLoad[li][si] += t; } v = pr[v]; }
+    }
+    const tot = [0, 0, 0, 0], byMod = mods.map(() => [0, 0, 0, 0]);
+    let trips = 0;
+    for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
+      const t = T[a * K + b]; if (!(t > 0)) continue; trips += t;
+      for (let m = 0; m < 4; m++) { const v = t * share[(a * K + b) * 4 + m]; tot[m] += v; byMod[a][m] += v; }
+    }
+    const lineStats = lines.map((l, li) => {
+      const peakPax = Math.max.apply(null, Array.from(segLoad[li])) * TP.peak;
+      const cycle = 2 * l.len / 1000 / speedOf(l.type) * 60 + 6;
+      const hw = Math.max(2, Math.min(TP.headway[l.type], peakPax > 0 ? TP.vcap[l.type] * 60 / peakPax : TP.headway[l.type]));
+      return { peakPax, headway: hw, veh: Math.max(2, Math.ceil(cycle / hw)) };
+    });
+    const vc = Array.from(flow).map((v, id) => v / cap[id]);
+    const res = { tot, trips, byMod, vc, flow, lineStats, modIdx: new Map(mods.map((f, k) => [f.id, k])) };
+    tr.ev[key] = res;
+    return res;
+  }
+
   // ---------------------------------------------------------------- stato + vista
   const canvas = document.getElementById('planMap');
   const ctx = canvas.getContext('2d');
   const P = { seed: 1729, n: 5, S: 700, org: 0.4, align: false, tol: 6 };
   let city = null, phase = 1, selId = null, unit = 'm';
-  const layers = { zones: true, roads: true, typeColor: false, seams: false, services: true, bus: true, tram: true, metro: true, park: true, bike: true, busLane: true, oneway: true, ped: true, labels: true, dims: true };
+  const layers = { zones: true, roads: true, typeColor: false, seams: false, services: true, bus: true, tram: true, metro: true, park: true, bike: true, busLane: true, oneway: true, ped: true, paid: false, traffic: true, labels: true, dims: true };
+  const scen = () => ({ bike: layers.bike, busLane: layers.busLane && phase >= 2, ped: layers.ped, paid: layers.paid });
   let cam = { x: 0, y: 0, s: 0.1 }, Wc = 800, Hc = 800, dpr = 1;
 
   function fit() {
@@ -1749,6 +2048,17 @@ function ctcDist(a, b, depth) {
       ctx.strokeStyle = '#52585b'; ctx.lineWidth = 1; ctx.setLineDash([8, 8]); ctx.stroke(); ctx.setLineDash([]);
       const og = c.origin, fa = og.poly[2], fb = og.poly[3], mid = lerp(fa, fb, 0.5);
       strokeRoad(mid, c.interchange, 'large');
+      // raccordo diretto ramo industriale ↔ autostrada (i camion non entrano in città)
+      strokeRoad(c.indLink.a, c.indLink.b, 'large');
+      ctx.strokeStyle = '#2a3138'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(sx(c.indLink.b), sy(c.indLink.b), Math.max(6, 70 * cam.s), 0, Math.PI * 2); ctx.stroke();
+      if (layers.dims && cam.s > 0.05) {
+        const y = c.xnodes[1].y + 40, p0 = V(c.xnodes[1].x, y), p1 = V(c.gridMinX, y);
+        ctx.strokeStyle = 'rgba(200,144,74,0.6)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(sx(p0), sy(p0)); ctx.lineTo(sx(p1), sy(p1)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#c8904a'; ctx.font = "9px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillText('FASCIA LIBERA ' + Math.round(p1.x - p0.x) + ' m', sx(lerp(p0, p1, 0.5)), sy(p0) - 3);
+      }
       ctx.strokeStyle = '#2a3138'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(sx(c.interchange), sy(c.interchange), Math.max(6, 70 * cam.s), 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#8b8c89'; ctx.font = "bold 10px 'Space Mono', monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -1777,22 +2087,31 @@ function ctcDist(a, b, depth) {
       });
     }
 
-    // tram
-    if (layers.tram) {
-      c.tramLines.forEach((t, k) => {
-        if (phase < t.minPhase) return;
-        const off = k * 6;
-        ctx.save(); ctx.translate(off * 0.5, off * 0.5);
-        ctx.strokeStyle = t.color; ctx.lineWidth = 3; ctx.setLineDash([10, 6]);
-        pathLine(t.poly, true); ctx.stroke(); ctx.setLineDash([]);
-        // fermate ogni ~450 m
-        for (let i = 0; i < t.poly.length; i++) {
-          const a = t.poly[i], b = t.poly[(i + 1) % t.poly.length], Ls = vlen(sub(b, a)), ns = Math.max(1, Math.round(Ls / 450));
-          for (let s = 0; s < ns; s++) drawStop(lerp(a, b, s / ns), t.color, 4);
+    // traffico: carico/capacità delle arterie nell'ora di punta
+    const tr = c.transit[phase], ev = evaluate(tr, scen());
+    if (layers.traffic) tr.G.list.forEach((g, id) => {
+      const v = ev.vc[id]; if (!(v > 0.05)) return;
+      ctx.strokeStyle = v < 0.6 ? 'rgba(109,179,109,0.45)' : v < 0.9 ? 'rgba(200,144,74,0.75)' : 'rgba(200,80,80,0.9)';
+      ctx.lineWidth = Math.max(2, (g.e.type === 'large' ? 14 : 10) * cam.s);
+      ctx.beginPath(); ctx.moveTo(sx(tr.G.pos[g.a]), sy(tr.G.pos[g.a])); ctx.lineTo(sx(tr.G.pos[g.b]), sy(tr.G.pos[g.b])); ctx.stroke();
+    });
+
+    // linee generate: bus tra moduli, tram sulle arterie grandi
+    tr.lines.forEach((l, k) => {
+      if (l.type === 'metro' || !layers[l.type]) return;
+      const off = (k % 3 - 1) * 3;
+      ctx.save(); ctx.translate(off, off);
+      ctx.strokeStyle = l.color; ctx.lineWidth = l.type === 'tram' ? 3 : 2.5; ctx.setLineDash(l.type === 'tram' ? [10, 6] : [7, 4]);
+      pathLine(l.pts, false); ctx.stroke(); ctx.setLineDash([]);
+      if (l.type === 'tram') {
+        for (let i = 0; i < l.pts.length - 1; i++) {
+          const a = l.pts[i], b = l.pts[i + 1], ns = Math.max(1, Math.round(vlen(sub(b, a)) / 450));
+          for (let q = 0; q <= ns; q++) drawStop(lerp(a, b, q / ns), l.color, 4);
         }
-        ctx.restore();
-      });
-    }
+      } else l.pts.forEach(p => drawStop(p, l.color, 3.5));
+      lineTag(l.pts[0], l.id, l.color);
+      ctx.restore();
+    });
 
     // bus
     if (layers.bus && phase >= 2) {
@@ -1839,14 +2158,22 @@ function ctcDist(a, b, depth) {
           ctx.beginPath(); ctx.moveTo(sx(V(s.fp.c.x - 300, 0)), sy(V(0, c.railY))); ctx.quadraticCurveTo(sx(s.fp.c), sy(V(0, c.railY)), sx(s.fp.c), sy(s.fp.c)); ctx.stroke(); ctx.setLineDash([]);
         }));
       }
-      c.metro.forEach(m => {
-        if (phase < m.minPhase) return;
-        const pts = m.faces.filter(built).map(f => f.hub);
-        if (phase >= 5) { if (m.ext === 'rail') pts.push(c.railStation); else pts.push(c.airport); }
+      const ml = tr.lines.filter(l => l.type === 'metro');
+      const ext = [];
+      if (phase >= 5 && ml.length) {
+        // la linea con il capolinea più vicino alla stazione la raggiunge; un'altra (se c'è) va all'aeroporto
+        const near = (q, skip) => { let best = null; ml.forEach((l, k) => { if (k === skip) return; [0, l.pts.length - 1].forEach(e => { const dd = vlen(sub(l.pts[e], q)); if (!best || dd < best.dd) best = { k, e, dd, q }; }); }); return best; };
+        const r = near(c.railStation, -1); ext.push(r);
+        const a = near(c.airport, ml.length > 1 ? r.k : -1); if (a && !(a.k === r.k && a.e === r.e)) ext.push(a);
+      }
+      ml.forEach((m, k) => {
+        const pts = m.pts.slice();
+        ext.forEach(x => { if (x.k !== k) return; if (x.e === 0) pts.unshift(x.q); else pts.push(x.q); });
         if (pts.length < 2) return;
         ctx.strokeStyle = 'rgba(82,107,107,0.45)'; ctx.lineWidth = 7;
         smooth(pts); ctx.stroke();
-        ctx.strokeStyle = '#6f9090'; ctx.lineWidth = 2; ctx.setLineDash([10, 8]); smooth(pts); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = m.color; ctx.lineWidth = 2; ctx.setLineDash([10, 8]); smooth(pts); ctx.stroke(); ctx.setLineDash([]);
+        lineTag(pts[0], m.id, m.color);
         pts.forEach(p => {
           const r = 7;
           ctx.fillStyle = '#111416'; ctx.fillRect(sx(p) - r, sy(p) - r, 2 * r, 2 * r);
@@ -1922,6 +2249,12 @@ function ctcDist(a, b, depth) {
     ctx.beginPath(); ctx.moveTo(10, Hc - 28); ctx.lineTo(10 + bar * cam.s, Hc - 28); ctx.stroke();
     ctx.fillStyle = '#a3a8a8'; ctx.fillText(bar >= 1000 ? (bar / 1000) + ' km' : bar + ' m', 14 + bar * cam.s, Hc - 28);
   }
+  function lineTag(p, txt, col) {
+    ctx.font = "bold 9px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const w = ctx.measureText(txt).width + 8, X = sx(p) - 14, Y = sy(p) - 12;
+    ctx.fillStyle = '#0d0e10'; ctx.fillRect(X - w / 2, Y - 7, w, 14); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(X - w / 2, Y - 7, w, 14);
+    ctx.fillStyle = col; ctx.fillText(txt, X, Y);
+  }
   function niceBar(m) { const s = [50, 100, 200, 250, 500, 1000, 2000, 5000]; let r = s[0]; s.forEach(v => { if (v <= m) r = v; }); return r; }
   function drawStop(p, col, r) {
     ctx.beginPath(); ctx.arc(sx(p), sy(p), r, 0, Math.PI * 2); ctx.fillStyle = '#0a0b0c'; ctx.fill();
@@ -1976,6 +2309,12 @@ function ctcDist(a, b, depth) {
     });
     return { res, jobs, nb, bus, busVeh, conflicts, trans, ok };
   }
+  const MODE = [['piedi', '#d6cfae'], ['bici', '#6db36d'], ['TPL', '#6f9fa0'], ['auto', '#c85050']];
+  function splitBar(v) {
+    const s = v.reduce((a, b) => a + b, 0) || 1;
+    const bar = '<div style="display:flex;height:8px;margin:3px 0 2px;min-width:150px">' + v.map((x, m) => '<span style="flex:' + x / s + ';background:' + MODE[m][1] + '"></span>').join('') + '</div>';
+    return bar + v.map((x, m) => '<span style="color:' + MODE[m][1] + '">' + MODE[m][0] + ' ' + Math.round(100 * x / s) + '%</span>').join(' · ');
+  }
   function busVehicles(f) { return Math.max(2, Math.min(10, Math.round(f.stats.res / 2500 + f.stats.jobs / 4000) + 1)); }
   function popWithin(pred) { let s = 0; city.faces.forEach(f => { if (built(f) && pred(f)) s += f.stats.res + f.stats.jobs * 0.5; }); return s; }
 
@@ -1987,16 +2326,15 @@ function ctcDist(a, b, depth) {
     h += kv('Abitanti (stima)', fmtInt(t.res));
     h += kv('Posti di lavoro (stima)', fmtInt(t.jobs));
     h += kv('Cuciture', '<span class="good">' + t.ok + '</span> · <span class="badc">' + t.conflicts + '</span> · <span class="warnc">' + t.trans + '</span>');
-    if (phase >= 2) h += kv('Linee bus', t.bus + ' (' + t.busVeh + ' veicoli)');
-    city.tramLines.forEach(tl => {
-      if (phase < tl.minPhase) return;
-      const pop = popWithin(f => f.d <= (tl.id === 'T1' ? 1 : 2));
-      h += kv(tl.name, Math.max(3, Math.round(pop / 4000) + 2) + ' veicoli');
-    });
-    city.metro.forEach(m => {
-      if (phase < m.minPhase) return;
-      const pop = m.faces.filter(built).reduce((s, f) => s + f.stats.res + f.stats.jobs * 0.5, 0);
-      h += kv(m.name, Math.max(2, Math.round(pop / 9000) + 1) + ' treni');
+    const tr = city.transit[phase], ev = evaluate(tr, scen());
+    h += kv('Spostamenti casa-lavoro', fmtInt(ev.trips) + ' / giorno');
+    h += kv('Come si spostano (stima)', splitBar(ev.tot));
+    const hot = ev.vc.filter(v => v >= 0.9).length, warm = ev.vc.filter(v => v >= 0.6 && v < 0.9).length;
+    h += kv('Arterie nell\'ora di punta', '<span class="badc">' + hot + ' congestionate</span> · <span class="warnc">' + warm + ' cariche</span> / ' + ev.vc.length);
+    if (phase >= 2) h += kv('Circolari di quartiere', t.bus + ' (' + t.busVeh + ' bus)');
+    tr.lines.forEach((l, li) => {
+      const st = ev.lineStats[li];
+      h += kv(l.name, (l.len / 1000).toFixed(1) + ' km · ' + st.veh + (l.type === 'metro' ? ' treni' : ' mezzi') + ' · ogni ' + Math.round(st.headway) + ' min<br><span style="color:var(--muted);font-weight:normal">' + fmtInt(st.peakPax) + ' pass./h nel tratto più carico</span>');
     });
     if (phase >= 2) h += kv('Industria specializzata', 'area sottovento, fuori griglia');
     if (phase >= 5) h += kv('Treno esterno', 'stazione + scalo merci');
@@ -2031,7 +2369,13 @@ function ctcDist(a, b, depth) {
       if (f.mob.ped.length) mm.push('pedonali ' + km(f.mob.ped));
       if (mm.length) d += kv('Mobilità', mm.join('<br>'));
     }
-    if (f.bus && f.type !== 'parco') d += kv('Bus di quartiere', (f.bus.len / 1000).toFixed(1) + ' km · ' + busVehicles(f) + ' veicoli');
+    {
+      const tr = city.transit[phase], ev = evaluate(tr, scen()), k = ev.modIdx.get(f.id);
+      if (k !== undefined && ev.byMod[k].some(x => x > 0)) d += kv('Chi parte da qui va in', splitBar(ev.byMod[k]));
+      const served = tr.lines.filter(l => l.stops.some(st => tr.mods[st.k] === f)).map(l => '<span style="color:' + l.color + '">' + l.name + '</span>');
+      d += kv('Linee', served.length ? served.join(', ') : '<span class="warnc">nessuna linea tra moduli</span>');
+    }
+    if (f.bus && f.type !== 'parco') d += kv('Circolare di quartiere', (f.bus.len / 1000).toFixed(1) + ' km · ' + busVehicles(f) + ' veicoli');
 
     // consigli automatici
     const tips = [];
@@ -2051,11 +2395,20 @@ function ctcDist(a, b, depth) {
     if (f.stats.profondo) tips.push(['warn', f.stats.profondo + ' strisce più profonde di 6+6 celle: aggiungi un vicolo (8 m) nel mezzo o usale per servizi e parcheggi.']);
     if (f.stats.residuo + f.stats.profondo > f.services.length + 2) tips.push(['', 'Residui liberi oltre ai servizi: piazze, parchi di quartiere, parcheggi. Non zonizzarli a forza.']);
     if (f.hop === 0) tips.push(['', 'Borgo storico: resta a bassa densità. Densifica nei moduli nuovi invece di demolire.']);
-    if (f.ind0) tips.push(['warn', 'Industria del borgo: serve dalla fondazione (M0) per dare lavoro ai primi abitanti. Sottovento e separata dalle case dall\'arteria. Qui va anche la discarica (M1), lontano dalle case.']);
+    if (f.ind0) tips.push(['warn', 'Ramo industriale: serve dalla fondazione (M0) per dare lavoro ai primi abitanti, ma sta fuori dalla città: sottovento, oltre una fascia libera, con il suo raccordo autostradale per i camion. Qui vanno anche discarica (M1) e deposito bus.']);
     if (f.type === 'industria') tips.push(['', 'Sottovento rispetto alla città e vicino all\'autostrada. I camion devono raggiungere l\'arteria senza attraversare quartieri.']);
     if (f.type === 'centro') tips.push(['', 'Centro: le locali parallele al fronte diventano coppie di sensi unici (versi alternati), le due accanto alla spina diventano pedonali fino al collettore. Le pedonali vanno servite: i mezzi di servizio le percorrono in un solo senso.']);
     if (f.mob && f.mob.bike.length) tips.push(['', 'Corsie ciclabili su spina e collettore al posto della sosta a bordo strada: chi parcheggia usa le locali o i parcheggi.']);
-    if (f.station) tips.push(['good', 'Stazione metro sull\'incrocio spina × collettore: è l\'hub del modulo, bus e P&amp;R convergono qui.']);
+    {
+      const tr = city.transit[phase], ev = evaluate(tr, scen()), k = ev.modIdx.get(f.id);
+      if (k !== undefined) {
+        const v = ev.byMod[k], s = v.reduce((a, b) => a + b, 0) || 1, car = v[3] / s;
+        const served = tr.lines.some(l => l.stops.some(st => tr.mods[st.k] === f));
+        if (car > 0.6 && !served && phase >= 2) tips.push(['bad', 'Qui l\'auto vince (' + Math.round(car * 100) + '%): nessuna linea collega il modulo agli altri. Serve una fermata sul fronte o una linea bus verso il polo di lavoro più vicino.']);
+        else if (car > 0.6) tips.push(['warn', 'Auto al ' + Math.round(car * 100) + '%: prova sosta a pagamento, corsie bus o ciclabili e guarda come cambia la ripartizione.']);
+      }
+    }
+    if (f.station && phase >= f.station) tips.push(['good', 'Stazione metro sull\'incrocio spina × collettore: è l\'hub del modulo, bus e P&amp;R convergono qui.']);
     if (tips.length) d += '<ul class="tips" style="margin-top:8px;">' + tips.map(t => '<li class="t-' + t[0] + '">' + t[1] + '</li>').join('') + '</ul>';
     el.innerHTML = d;
   }
@@ -2076,7 +2429,7 @@ function ctcDist(a, b, depth) {
   }
   document.querySelectorAll('[data-phase]').forEach(b => b.addEventListener('click', () => setPhase(+b.dataset.phase)));
   document.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.layer; layers[k] = !layers[k]; b.classList.toggle('active', layers[k]); draw();
+    const k = b.dataset.layer; layers[k] = !layers[k]; b.classList.toggle('active', layers[k]); draw(); renderInfo();
   }));
   document.getElementById('btn-unit').addEventListener('click', e => {
     unit = unit === 'm' ? 'c' : 'm'; e.target.textContent = unit === 'm' ? 'UNITÀ: METRI' : 'UNITÀ: CELLE'; draw(); renderInfo();
