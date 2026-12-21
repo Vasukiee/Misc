@@ -183,6 +183,7 @@
   .map-wrap { position: relative; width: 100%; border: 1px solid var(--border); box-shadow: 4px 4px 0px rgba(0,0,0,0.5); background: #090a0b; }
   .map-wrap canvas { display: block; width: 100%; touch-action: none; cursor: grab; }
   .map-wrap canvas.dragging { cursor: grabbing; }
+  .seg-tip { position: absolute; pointer-events: none; background: rgba(9,10,11,0.92); border: 1px solid #c8904a; color: #e8e2cc; font: 11px 'Space Mono', monospace; padding: 4px 7px; white-space: nowrap; display: none; z-index: 3; }
   .map-tools { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
   .map-tools .btn { padding: 2px 8px; font-size: 0.9rem; background: rgba(13,14,16,0.85); }
   .map-hint { position: absolute; left: 8px; bottom: 6px; font-size: 0.68rem; color: var(--muted); pointer-events: none; }
@@ -271,6 +272,7 @@
       <button class="btn active" data-layer="traffic" title="Arterie colorate per carico/capacità nell'ora di punta">TRAFFICO</button>
       <button class="btn active" data-layer="labels">NOMI</button>
       <button class="btn active" data-layer="dims">QUOTE</button>
+      <button class="btn active" data-layer="len" title="Lunghezza di ogni tratto di strada tra due incroci (avvicina la vista; passa col mouse su una strada per il valore esatto)">LUNGHEZZE</button>
       <button class="btn primary" id="btn-unit" style="margin-left:auto;">UNITÀ: METRI</button>
     </div>
 
@@ -300,12 +302,13 @@
       <div>
         <div class="map-wrap">
           <canvas id="planMap" width="800" height="800"></canvas>
+          <div class="seg-tip" id="segTip"></div>
           <div class="map-tools">
             <button class="btn" id="z-in" title="Zoom +">+</button>
             <button class="btn" id="z-out" title="Zoom −">−</button>
             <button class="btn" id="z-fit" title="Inquadra tutto">⤢</button>
           </div>
-          <div class="map-hint">trascina = sposta · rotella = zoom · click = seleziona quartiere</div>
+          <div class="map-hint">trascina = sposta · rotella = zoom · click = seleziona quartiere · mouse su una strada = lunghezza</div>
         </div>
       </div>
       <div class="info-panel">
@@ -375,7 +378,7 @@
       <div class="rule-block">
         <div class="rule-title">Le 6 regole del modulo</div>
         <ol>
-          <li><strong>Prima le arterie, poi i quartieri.</strong> Traccia la maglia di strade grandi/medie (504–1000 m, sempre a multipli di 8 m: una cella) seguendo terreno, fiumi e coste. Ogni maglia chiusa è un modulo. Nel pianificatore: AUTOSTRADA e INDUSTRIA orientano il piano sulla tua mappa, ✎ TERRENO esclude i moduli su acqua o pendenze e sposta gli incroci, ⌂ SPOSTA BORGO sceglie dove nasce la città lungo l'autostrada.</li>
+          <li><strong>Prima le arterie, poi i quartieri.</strong> Traccia la maglia di strade grandi/medie (504–1000 m, sempre a multipli di 8 m: una cella) seguendo terreno, fiumi e coste. Ogni maglia chiusa è un modulo. Nel pianificatore: AUTOSTRADA e INDUSTRIA orientano il piano sulla tua mappa, ✎ TERRENO esclude i moduli su acqua o pendenze e sposta gli incroci, ⌂ SPOSTA BORGO sceglie dove nasce la città lungo l'autostrada. LUNGHEZZE scrive la lunghezza di ogni tratto tra due incroci; col mouse sopra una strada leggi il valore al centimetro e in celle.</li>
           <li><strong>1 modulo = 1 orientamento.</strong> La griglia locale si allinea al lato più importante del modulo (il "fronte"), di solito l'arteria da cui arriva il traffico.</li>
           <li><strong>Le strade locali non attraversano mai una cucitura.</strong> Finiscono a T sull'arteria. Solo i collettori passano da un modulo all'altro.</li>
           <li><strong>Prima strada locale = CtC esatto dal fronte</strong> (96 m + metà larghezze, vedi sezione III). Così la prima fila di lotti è piena.</li>
@@ -1116,6 +1119,44 @@ function ctcDist(a, b, depth) {
     return out;
   }
   // Cyrus–Beck: segmento ∩ poligono convesso
+  // tratti di strada tra due incroci, come li conta il gioco: ogni strada si spezza dove
+  // un'altra la incrocia o ci si innesta
+  function splitAt(a, b, pts) {
+    const d = sub(b, a), L = vlen(d), u = mul(d, 1 / (L || 1)), ts = [0, L];
+    pts.forEach(q => {
+      const w = sub(q, a), t = dot(w, u), off = Math.abs(w.x * u.y - w.y * u.x);
+      if (off < 0.6 && t > 1 && t < L - 1) ts.push(t);
+    });
+    ts.sort((x, y) => x - y);
+    const out = [];
+    for (let i = 0; i < ts.length - 1; i++) if (ts[i + 1] - ts[i] > 0.5) out.push([add(a, mul(u, ts[i])), add(a, mul(u, ts[i + 1]))]);
+    return out;
+  }
+  function crossPt(a, b, c, d) {
+    const r = sub(b, a), s2 = sub(d, c), den = r.x * s2.y - r.y * s2.x;
+    if (Math.abs(den) < 1e-9) return null;
+    const w = sub(c, a), t = (w.x * s2.y - w.y * s2.x) / den, v = (w.x * r.y - w.y * r.x) / den;
+    return t > -1e-6 && t < 1 + 1e-6 && v > -1e-6 && v < 1 + 1e-6 ? add(a, mul(r, t)) : null;
+  }
+  function buildSegments(faces, edges, extra) {
+    const segs = [], ends = new Map();
+    faces.forEach(f => {
+      if (f.off || !f.roads) return;
+      const R = f.roads, pts = [];
+      R.forEach(r => pts.push(r.a, r.b));
+      for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) { const x = crossPt(R[i].a, R[i].b, R[j].a, R[j].b); if (x) pts.push(x); }
+      ends.set(f.id, pts);
+      R.forEach(r => splitAt(r.a, r.b, pts).forEach(([a, b]) => segs.push({ a, b, type: r.type, phase: f.phase, face: f.id, what: r.spine ? 'Spina del modulo' : r.type === 'medium' ? 'Collettore' : 'Strada locale' })));
+    });
+    Object.values(edges).forEach(e => {
+      const pts = [];
+      e.faces.forEach(id => (ends.get(id) || []).forEach(q => pts.push(q)));
+      splitAt(e.a, e.b, pts).forEach(([a, b]) => segs.push({ a, b, type: e.type, phase: e.phase, art: true, what: 'Arteria' }));
+    });
+    extra.forEach(x => segs.push(Object.assign({}, x, { art: true })));
+    segs.forEach(g => { g.L = vlen(sub(g.b, g.a)); });
+    return segs;
+  }
   function clipSeg(a, b, poly) {
     const s = Math.sign(polyArea(poly)) || 1, d = sub(b, a);
     let t0 = 0, t1 = 1;
@@ -1428,7 +1469,12 @@ function ctcDist(a, b, depth) {
     const special = { poly: spPoly, c: spC, hq: V(spC.x + 110, spC.y), road: [V(spC.x + 152, spC.y), spRoadEnd], phase: 2 };
     const bounds = { minX: minX - 720, maxX: maxX + 950, minY: minY - 520, maxY: maxY + 460 };
 
-    return { P, n, S, nodes, faces, edges, origin, core, hwY, interchange, railY, railStation, airport, bounds, special, indLink, xnodes, edgeNodes, transit, gridMinX };
+    const segs = buildSegments(faces, edges, [
+      { a: lerp(origin.poly[2], origin.poly[3], 0.5), b: interchange, type: 'large', phase: 1, what: 'Raccordo autostrada' },
+      { a: indLink.a, b: indLink.b, type: 'large', phase: 1, what: 'Raccordo industria' },
+      { a: special.road[0], b: special.road[1], type: 'small', phase: special.phase, what: 'Accesso industria specializzata' }
+    ]);
+    return { P, n, S, nodes, faces, edges, origin, core, hwY, interchange, railY, railStation, airport, bounds, special, indLink, xnodes, edgeNodes, transit, gridMinX, segs };
   }
 
   // ---------------------------------------------------------------- modulo
@@ -1965,7 +2011,7 @@ function ctcDist(a, b, depth) {
   const ctx = canvas.getContext('2d');
   const P = { seed: 1729, n: 5, S: 704, org: 0.4, align: false, tol: 6 };
   let city = null, phase = 1, selId = null, unit = 'm';
-  const layers = { zones: true, roads: true, typeColor: false, seams: false, services: true, bus: true, tram: true, metro: true, park: true, bike: true, busLane: true, oneway: true, ped: true, paid: false, traffic: true, labels: true, dims: true };
+  const layers = { len: true, zones: true, roads: true, typeColor: false, seams: false, services: true, bus: true, tram: true, metro: true, park: true, bike: true, busLane: true, oneway: true, ped: true, paid: false, traffic: true, labels: true, dims: true };
   const scen = () => ({ bike: layers.bike, busLane: layers.busLane && phase >= 2, ped: layers.ped, paid: layers.paid });
   let cam = { x: 0, y: 0, s: 0.1 }, Wc = 800, Hc = 800, dpr = 1;
   // orientamento: il generatore lavora con autostrada a sud e industria a ovest; la vista ruota
@@ -2280,6 +2326,22 @@ function ctcDist(a, b, depth) {
       if (layers.dims && built(sel)) drawDims(sel);
     }
 
+    // lunghezze dei tratti
+    if (layers.len && layers.roads) {
+      ctx.font = "9px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      c.segs.forEach(g => {
+        if (g.phase > phase) return;
+        const A = [sx(g.a), sy(g.a)], B = [sx(g.b), sy(g.b)], sl = Math.hypot(B[0] - A[0], B[1] - A[1]);
+        const txt = fmtLen(g.L), w = ctx.measureText(txt).width + 6;
+        if (sl < w + 14) return;
+        let ang = Math.atan2(B[1] - A[1], B[0] - A[0]);
+        if (ang > Math.PI / 2) ang -= Math.PI; else if (ang < -Math.PI / 2) ang += Math.PI;
+        ctx.save(); ctx.translate((A[0] + B[0]) / 2, (A[1] + B[1]) / 2); ctx.rotate(ang);
+        ctx.fillStyle = g.art ? 'rgba(30,24,14,0.92)' : 'rgba(9,10,11,0.85)'; ctx.fillRect(-w / 2, -6, w, 12);
+        ctx.fillStyle = g.art ? '#e0b070' : '#cfc8b0'; ctx.fillText(txt, 0, 0.5);
+        ctx.restore();
+      });
+    }
     // etichette
     if (layers.labels) {
       c.faces.forEach(f => {
@@ -2481,6 +2543,8 @@ function ctcDist(a, b, depth) {
   }
   const kv = (k, v) => '<div class="kv"><span>' + k + '</span><span>' + v + '</span></div>';
   const fmtD = m => unit === 'm' ? Math.round(m) + ' m' : (m / 8) + ' celle';
+  const trim = (x, k) => (+x.toFixed(k)).toString();
+  function fmtLen(L) { return unit === 'm' ? trim(L, 1) + ' m' : trim(L / CELL, 1) + 'c'; }
 
   // ---------------------------------------------------------------- controlli
   function regen(keepView) {
@@ -2533,8 +2597,30 @@ function ctcDist(a, b, depth) {
     drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false, node: nd, base: nd ? city.nodes[nd.j][nd.i] : null };
     canvas.setPointerCapture(e.pointerId);
   });
+  const tip = document.getElementById('segTip');
+  function segAt(X, Y) {
+    let best = null;
+    city.segs.forEach(g => {
+      if (g.phase > phase || !layers.roads) return;
+      const ax = sx(g.a), ay = sy(g.a), bx = sx(g.b), by = sy(g.b), dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, ((X - ax) * dx + (Y - ay) * dy) / l2)), d = Math.hypot(ax + t * dx - X, ay + t * dy - Y);
+      const tol = Math.max(5, ROAD[roadAt(g.type, phase)].w * cam.s / 2 + 2);
+      if (d < tol && (!best || d < best.d)) best = { g, d };
+    });
+    return best && best.g;
+  }
+  function showTip(e) {
+    const [X, Y] = local(e), g = segAt(X, Y);
+    if (!g) { tip.style.display = 'none'; return; }
+    const t = roadAt(g.type, phase), cells = g.L / CELL;
+    tip.innerHTML = g.what + ' · ' + ROAD[t].label.split(' (')[0] + (t !== g.type ? ' (poi grande)' : '') + '<br><b>' + trim(g.L, 2) + ' m</b> · ' + trim(cells, 2) + ' celle' + (Math.abs(cells - Math.round(cells)) < 0.01 ? '' : ' <span style="color:#948b76">(' + Math.floor(cells) + ' celle intere + ' + trim(g.L - Math.floor(cells) * CELL, 1) + ' m)</span>');
+    tip.style.display = 'block';
+    tip.style.left = Math.min(X + 14, Wc - tip.offsetWidth - 4) + 'px'; tip.style.top = Math.max(4, Y - 40) + 'px';
+  }
+  canvas.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
   canvas.addEventListener('pointermove', e => {
-    if (!drag) return;
+    if (!drag) { if (layers.len) showTip(e); else tip.style.display = 'none'; return; }
+    tip.style.display = 'none';
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; canvas.classList.add('dragging'); }
     if (!drag.moved) return;
