@@ -263,6 +263,10 @@
       <button class="btn active" data-layer="tram">TRAM</button>
       <button class="btn active" data-layer="metro">METRO / TRENO</button>
       <button class="btn active" data-layer="park">PARCHEGGI</button>
+      <button class="btn active" data-layer="bike">BICI</button>
+      <button class="btn active" data-layer="busLane">CORSIE BUS</button>
+      <button class="btn active" data-layer="oneway">SENSO UNICO</button>
+      <button class="btn active" data-layer="ped">PEDONALI</button>
       <button class="btn active" data-layer="labels">NOMI</button>
       <button class="btn active" data-layer="dims">QUOTE</button>
       <button class="btn primary" id="btn-unit" style="margin-left:auto;">UNITÀ: METRI</button>
@@ -321,6 +325,11 @@
       <div class="legend-item"><span class="sw-line" style="height:2px;border-top:2px dashed #948b76"></span>Bus</div>
       <div class="legend-item"><span class="sw-line" style="height:3px;background:#526b6b"></span>Metro</div>
       <div class="legend-item"><span class="sw-line" style="height:3px;border-top:3px dotted #8a7366"></span>Ferrovia</div>
+      <div class="legend-item"><span class="sw-line" style="height:2px;border-top:2px dashed #6db36d"></span>Corsia ciclabile (al posto della sosta)</div>
+      <div class="legend-item"><span class="sw-line" style="height:3px;background:#6db36d"></span>Pista ciclabile autonoma</div>
+      <div class="legend-item"><span class="sw-line" style="height:4px;background:#c85050"></span>Corsia preferenziale bus</div>
+      <div class="legend-item"><span style="color:#a3a8a8">›››</span>Senso unico</div>
+      <div class="legend-item"><span class="sw-line" style="height:3px;border-top:3px dotted #d6cfae"></span>Strada pedonale</div>
       <div class="legend-sep"></div>
       <div class="legend-item"><span class="sw-line" style="height:4px;background:var(--good)"></span>Cucitura continua</div>
       <div class="legend-item"><span class="sw-line" style="height:4px;background:var(--bad)"></span>Cucitura in conflitto (pochi gradi)</div>
@@ -414,13 +423,17 @@
     <table>
       <tr><th>Strada</th><th>Larghezza</th><th>In celle</th><th>Uso consigliato</th></tr>
       <tr><td>Vicolo / sterrata</td><td class="val">8 m</td><td>1</td><td>Retro di lotti, industria, borghi rurali</td></tr>
+      <tr><td>Vicolo / sterrata a senso unico</td><td class="val">8 m</td><td>1</td><td>Retro di lotti nel centro, con sosta a bordo strada</td></tr>
+      <tr><td>Strada pedonale piccola</td><td class="val">8 m</td><td>1</td><td>Vie del centro. I mezzi di servizio la percorrono in un solo senso: serve un'altra strada per uscire</td></tr>
       <tr><td>Piccola 2 corsie</td><td class="val">16 m</td><td>2</td><td>Strade locali: è qui che si zonizza</td></tr>
+      <tr><td>Piccola a senso unico</td><td class="val">16 m</td><td>2</td><td>Coppie di sensi unici nel centro: meno svolte a sinistra agli incroci</td></tr>
       <tr><td>Media 4 corsie</td><td class="val">24 m</td><td>3</td><td>Collettori, spine di quartiere, bus</td></tr>
+      <tr><td>Media 4 corsie a senso unico</td><td class="val">24 m</td><td>3</td><td>Coppie sulle direttrici del centro (dalla M1)</td></tr>
       <tr><td>Grande 6 corsie</td><td class="val">32 m</td><td>4</td><td>Arterie della maglia, tram</td></tr>
       <tr><td>Viale 8 corsie</td><td class="val">40 m</td><td>5</td><td>Grandi assi, raccordi con l'autostrada</td></tr>
     </table>
     <div class="note check">
-      <strong>Da verificare in gioco:</strong> le larghezze valgono per le strade base. Varianti con spartitraffico, alberi, tram o asset di mod possono essere più larghe: controlla la misura nel tooltip dello strumento strade e inseriscila nel calcolatore.
+      <strong>Da verificare in gioco:</strong> le larghezze valgono per le strade base. Vicoli, sterrate e strada pedonale piccola sono "larghe una cella" secondo le note della patch (dic 2024); le altre varianti a senso unico hanno la stessa classe di larghezza della strada a doppio senso corrispondente. Varianti con spartitraffico, alberi, tram o asset di mod possono essere più larghe: controlla la misura nel tooltip dello strumento strade e inseriscila nel calcolatore.
     </div>
 
     <div class="rule-block">
@@ -440,6 +453,16 @@
     </div>
 
     <div style="overflow-x:auto;"><table class="ctc-table" id="ctcTable"></table></div>
+    <table>
+      <tr><th>Upgrade di strada</th><th>Larghezza</th><th>Dove si trova</th><th>Effetto</th></tr>
+      <tr><td class="val">Corsia ciclabile (singola o doppia)</td><td>invariata</td><td>Servizi stradali</td><td>Prende il posto della sosta parallela a bordo strada. Quasi tutte le strade tranne le autostrade; combinabile con corsia bus e binari del tram.</td></tr>
+      <tr><td class="val">Pista ciclabile autonoma</td><td>non consuma celle di zona</td><td>Paesaggio → Bicycle Paths &amp; Quays</td><td>A senso unico o doppio, anche sopraelevata o in galleria. È la più comoda per i ciclisti: usala nei parchi e nei residui per fare scorciatoie.</td></tr>
+      <tr><td class="val">Corsia preferenziale bus</td><td>invariata</td><td>Servizi stradali (dalla M4)</td><td>Doppia o a senso unico. Riservata a bus, taxi e servizi: mettila dove il bus si incolonna, cioè sulla spina e sui collettori del centro.</td></tr>
+      <tr><td class="val">Divieto bici</td><td>invariata</td><td>Servizi stradali / policy di distretto</td><td>Toglie le bici dalla carreggiata: restano nelle corsie ciclabili o cambiano percorso.</td></tr>
+    </table>
+    <div class="note check">
+      <strong>Biciclette:</strong> arrivano con l'aggiornamento gratuito di novembre 2025. Le note ufficiali non dicono a quale milestone si sbloccano né quanto è larga una pista autonoma: controlla in gioco. Le corsie ciclabili non cambiano la larghezza della strada, quindi il CtC resta quello della strada di base.
+    </div>
     <div class="note">
       <strong>Trucco pratico:</strong> mentre tracci una strada parallela, il gioco mostra linee guida di aggancio. Usa il calcolatore per sapere <em>quale</em> linea guida corrisponde ai 6+6 celle pieni, invece di andare a occhio.
     </div>
@@ -710,6 +733,11 @@
       <div class="h-row"><span class="tag">COLLETTORE</span><span class="h-name">Media 4c (24 m), spina e collettore del modulo</span><span class="h-vals">bus · servizi</span></div>
       <div class="h-arrow">↓ dentro il modulo</div>
       <div class="h-row"><span class="tag">LOCALE</span><span class="h-name">Piccola 2c (16 m) / Vicolo (8 m)</span><span class="h-vals">CtC 112 m · zoning</span></div>
+      <div class="h-arrow">↓ nel centro</div>
+      <div class="h-row"><span class="tag">CENTRO</span><span class="h-name">Coppie di sensi unici + strade pedonali (8 m) verso l'hub</span><span class="h-vals">corsie bus su spina e collettore</span></div>
+    </div>
+    <div class="note">
+      <strong>Rete per le bici:</strong> corsie ciclabili su spina e collettore di ogni modulo (sostituiscono la sosta, che lì serve meno), piste autonome attraverso parchi e residui. Le strade locali restano senza: il traffico è basso e le bici possono stare in carreggiata.
     </div>
     <div class="note">
       <strong>Zonizza sulle strade piccole.</strong> Ogni edificio sulle arterie crea accessi che rallentano il traffico. Sulle grandi zonizza poco (commercio/uffici del centro) o lascia il fronte a servizi e verde.
@@ -1302,6 +1330,7 @@ function ctcDist(a, b, depth) {
     metro.forEach(m => m.faces.forEach(f => { f.station = true; if (f.type === 'suburbio' || f.type === 'quartiere') f.serviceReq.push(['PR', 4]); }));
 
     order.forEach(f => assignServices(f));
+    order.forEach(f => buildMobility(f));
 
     // 7) elementi esterni
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -1520,6 +1549,51 @@ function ctcDist(a, b, depth) {
     f.roads = out;
   }
 
+  // ciclabili, corsie bus, sensi unici e pedonali del modulo (dopo i lotti dedicati, che tolgono strade)
+  function buildMobility(f) {
+    const m = { bike: [], bikePath: [], busLane: [], oneway: [], ped: [] };
+    const L = p => f.toL(p);
+    const si = f.uLines.findIndex(l => l.spine);
+    const spineU = si >= 0 ? f.uLines[si].pos : 0;
+    const collV = f.collector ? f.collector.pos : null;
+    // corsie ciclabili: strade medie interne (spina e collettore), al posto della sosta
+    f.roads.forEach(r => { if (r.type === 'medium') m.bike.push(r); });
+    // corsia bus: tratto di spina percorso dal bus (dal fronte all'anello); nel centro anche il collettore
+    if (f.bus && f.type !== 'parco') {
+      const a = f.bus.pts[0], b = f.bus.pts[1];
+      if (f.uLines[si] && f.uLines[si].type === 'medium') m.busLane.push({ a, b });
+      if (f.type === 'centro' && f.collector) f.roads.forEach(r => { if (r.type === 'medium' && Math.abs(L(r.a).v - collV) < 1 && Math.abs(L(r.b).v - collV) < 1) m.busLane.push(r); });
+    }
+    if (f.type === 'centro') {
+      // pedonali: le due locali accanto alla spina, tra il fronte e il collettore (verso l'hub)
+      const pedU = [f.uLines[si - 1], f.uLines[si + 1]].filter(l => l && l.type === 'small').map(l => l.pos);
+      const vTop = collV !== null ? collV : Infinity;
+      f.roads.forEach(r => {
+        if (r.type !== 'small') return;
+        const a = L(r.a), b = L(r.b);
+        if (Math.abs(a.u - b.u) < 1e-3 && pedU.some(u => Math.abs(u - a.u) < 1)) {
+          const v0 = Math.max(0, Math.min(a.v, b.v)), v1 = Math.min(vTop, Math.max(a.v, b.v));
+          if (v1 - v0 > 20) m.ped.push({ a: f.toW(a.u, v0), b: f.toW(a.u, v1) });
+        }
+      });
+      // sensi unici: le locali parallele al fronte, a coppie con verso alternato
+      const vs = f.vLines.filter(l => l.type === 'small').map(l => l.pos).sort((x, y) => x - y);
+      f.roads.forEach(r => {
+        if (r.type !== 'small') return;
+        const a = L(r.a), b = L(r.b);
+        if (Math.abs(a.v - b.v) > 1e-3) return;
+        const k = vs.findIndex(v => Math.abs(v - a.v) < 1);
+        if (k < 0) return;
+        const fwd = k % 2 === 0;
+        const lo = a.u < b.u ? r.a : r.b, hi = a.u < b.u ? r.b : r.a;
+        m.oneway.push(fwd ? { a: lo, b: hi } : { a: hi, b: lo });
+      });
+    }
+    // pista ciclabile autonoma: attraversa i moduli parco da un angolo all'altro
+    if (f.type === 'parco') m.bikePath.push({ a: lerp(f.inset[0], f.inset[2], 0.04), b: lerp(f.inset[0], f.inset[2], 0.96) }, { a: lerp(f.inset[1], f.inset[3], 0.04), b: lerp(f.inset[1], f.inset[3], 0.96) });
+    f.mob = m;
+  }
+
   function assignServices(f) {
     f.services = [];
     const resid = f.blocks.filter(b => b.cls === 'residuo' || b.cls === 'profondo').sort((a, b) => b.area - a.area);
@@ -1548,7 +1622,7 @@ function ctcDist(a, b, depth) {
   const ctx = canvas.getContext('2d');
   const P = { seed: 1729, n: 5, S: 700, org: 0.4, align: false, tol: 6 };
   let city = null, phase = 1, selId = null, unit = 'm';
-  const layers = { zones: true, roads: true, typeColor: false, seams: false, services: true, bus: true, tram: true, metro: true, park: true, labels: true, dims: true };
+  const layers = { zones: true, roads: true, typeColor: false, seams: false, services: true, bus: true, tram: true, metro: true, park: true, bike: true, busLane: true, oneway: true, ped: true, labels: true, dims: true };
   let cam = { x: 0, y: 0, s: 0.1 }, Wc = 800, Hc = 800, dpr = 1;
 
   function fit() {
@@ -1698,6 +1772,27 @@ function ctcDist(a, b, depth) {
         f.bus.pts.forEach((p, i) => { if (i !== 6) drawStop(p, col, 3); });
       });
     }
+
+    // mobilità: ciclabili, corsie bus, sensi unici, pedonali
+    c.faces.forEach(f => {
+      if (!built(f) || !f.mob) return;
+      const m = f.mob;
+      const seg = (r, col, w, dash) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(sx(r.a), sy(r.a)); ctx.lineTo(sx(r.b), sy(r.b)); ctx.stroke(); ctx.setLineDash([]); };
+      if (layers.ped) m.ped.forEach(r => { seg(r, '#141618', Math.max(2, 14 * cam.s)); seg(r, '#d6cfae', Math.max(1.5, 3 * cam.s), [2, 4]); });
+      if (layers.busLane && phase >= 2) m.busLane.forEach(r => seg(r, 'rgba(200,80,80,0.85)', Math.max(2, 7 * cam.s)));
+      if (layers.bike) {
+        m.bike.forEach(r => seg(r, '#6db36d', Math.max(1, 2.5 * cam.s), [6, 4]));
+        m.bikePath.forEach(r => seg(r, '#6db36d', Math.max(1.5, 4 * cam.s)));
+      }
+      if (layers.oneway && cam.s > 0.12) m.oneway.forEach(r => {
+        const d = sub(r.b, r.a), Ls = vlen(d), u = mul(d, 1 / (Ls || 1)), n = V(-u.y, u.x), k = Math.max(3, 4 / cam.s);
+        ctx.strokeStyle = '#a3a8a8'; ctx.lineWidth = 1.2;
+        for (let t = 30; t < Ls - 10; t += 64) {
+          const p = add(r.a, mul(u, t)), q = sub(p, mul(u, k));
+          ctx.beginPath(); ctx.moveTo(sx(add(q, mul(n, k * 0.7))), sy(add(q, mul(n, k * 0.7)))); ctx.lineTo(sx(p), sy(p)); ctx.lineTo(sx(sub(q, mul(n, k * 0.7))), sy(sub(q, mul(n, k * 0.7)))); ctx.stroke();
+        }
+      });
+    });
 
     // metro + treno
     if (layers.metro) {
@@ -1893,6 +1988,16 @@ function ctcDist(a, b, depth) {
       return '<span title="' + def.name + (def.unlock ? ' · ' + def.unlock : '') + '">' + def.label + ' ' + def.w + '×' + def.d + 'c</span>' +
         (s.minPhase > f.phase ? ' (F' + s.minPhase + ')' : '') + (s.fp ? '' : ' <span class="badc">non entra</span>');
     }).join('<br>'));
+    if (f.mob) {
+      const km = a => (a.reduce((s, r) => s + vlen(sub(r.b, r.a)), 0) / 1000).toFixed(1) + ' km';
+      const mm = [];
+      if (f.mob.bike.length) mm.push('ciclabili ' + km(f.mob.bike));
+      if (f.mob.bikePath.length) mm.push('piste ' + km(f.mob.bikePath));
+      if (f.mob.busLane.length) mm.push('corsie bus ' + km(f.mob.busLane) + (phase < 2 ? ' (F2)' : ''));
+      if (f.mob.oneway.length) mm.push(f.mob.oneway.length + ' tratti a senso unico');
+      if (f.mob.ped.length) mm.push('pedonali ' + km(f.mob.ped));
+      if (mm.length) d += kv('Mobilità', mm.join('<br>'));
+    }
     if (f.bus && f.type !== 'parco') d += kv('Bus di quartiere', (f.bus.len / 1000).toFixed(1) + ' km · ' + busVehicles(f) + ' veicoli');
 
     // consigli automatici
@@ -1914,6 +2019,8 @@ function ctcDist(a, b, depth) {
     if (f.stats.residuo + f.stats.profondo > f.services.length + 2) tips.push(['', 'Residui liberi oltre ai servizi: piazze, parchi di quartiere, parcheggi. Non zonizzarli a forza.']);
     if (f.hop === 0) tips.push(['', 'Borgo storico: resta a bassa densità. Densifica nei moduli nuovi invece di demolire.']);
     if (f.type === 'industria') tips.push(['', 'Sottovento rispetto alla città e vicino all\'autostrada. I camion devono raggiungere l\'arteria senza attraversare quartieri.']);
+    if (f.type === 'centro') tips.push(['', 'Centro: le locali parallele al fronte diventano coppie di sensi unici (versi alternati), le due accanto alla spina diventano pedonali fino al collettore. Le pedonali vanno servite: i mezzi di servizio le percorrono in un solo senso.']);
+    if (f.mob && f.mob.bike.length) tips.push(['', 'Corsie ciclabili su spina e collettore al posto della sosta a bordo strada: chi parcheggia usa le locali o i parcheggi.']);
     if (f.station) tips.push(['good', 'Stazione metro sull\'incrocio spina × collettore: è l\'hub del modulo, bus e P&amp;R convergono qui.']);
     if (tips.length) d += '<ul class="tips" style="margin-top:8px;">' + tips.map(t => '<li class="t-' + t[0] + '">' + t[1] + '</li>').join('') + '</ul>';
     el.innerHTML = d;
