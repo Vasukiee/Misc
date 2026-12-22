@@ -474,7 +474,7 @@
         <div class="line"><span>Strade</span><span>Piccole 2c dentro, medie ai bordi</span></div>
         <div class="line"><span>Isolato</span><span>12 celle × 30–36 celle</span></div>
         <div class="line"><span>CtC</span><span>112 m (piccola + piccola)</span></div>
-        <div class="desc">Isolati lunghi = meno incroci per i camion. Ogni isolato deve uscire su un collettore in meno di 2 incroci. Si zonizza dalla fondazione (M0), ma <strong>non in città</strong>: nella guida sta sottovento, oltre una fascia libera di circa 300 m. Si riempie poco alla volta, insieme alle case, e dalla milestone 6 ha il suo svincolo.</div>
+        <div class="desc">Isolati lunghi = meno incroci per i camion. Ogni isolato deve uscire su un collettore in meno di 2 incroci. Si zonizza dalla fondazione (M0), ma <strong>non in città</strong>: nella guida sta sottovento, oltre una fascia libera di circa 300 m. Cresce presto, appena ci sono lavoratori: quasi un isolato alla fondazione, due alla milestone 1, tre alla 2 insieme allo svincolo dei camion, cinque alla 4. Il limite è la gente, non lo spazio.</div>
       </div>
       <div class="zone-card">
         <div class="zone-card-title" style="color:#7d9a6a">2. Industria specializzata</div>
@@ -542,15 +542,15 @@
     </div>
     <table>
       <tr><th>Passo</th><th>Milestone</th><th>Dove</th><th>Cosa zonizzare e costruire</th></tr>
-      <tr><td class="val">1–3</td><td class="val">0</td><td>Un quartiere accanto al Viale, dal lato opposto all'industria; poche fabbriche sottovento</td><td>Bassa densità, un po' di commercio e industria, a pezzi. Acqua, fogna, elettricità.</td></tr>
-      <tr><td class="val">4–5</td><td class="val">1</td><td>Stesso quartiere, lungo il Viale</td><td>Viale allargato, clinica, cimitero, discarica. Case a schiera. <span class="warnc">Ancora niente scuole, polizia, pompieri o bus.</span></td></tr>
-      <tr><td class="val">6–7</td><td class="val">2</td><td>Secondo quartiere, tra Viale e industria</td><td>Elementare, poi superiori. Prime palazzine a media densità.</td></tr>
-      <tr><td class="val">8</td><td class="val">3</td><td>Secondo quartiere, completo</td><td>Pompieri e polizia sul Viale.</td></tr>
-      <tr><td class="val">9</td><td class="val">4</td><td>Terzo quartiere, oltre il primo</td><td>Autobus, uffici a bassa densità, Low Rent, parchi piccoli, distretti.</td></tr>
-      <tr><td class="val">10–11</td><td class="val">5–6</td><td>Terzo quartiere e industria</td><td>Zone miste e ufficio postale. Svincolo dedicato ai camion.</td></tr>
-      <tr><td class="val">12</td><td class="val">8</td><td>Quarto quartiere: il centro</td><td>Alta densità residenziale, uffici, ospedale (albero Sanità), tram.</td></tr>
-      <tr><td class="val">13</td><td class="val">9–10</td><td>Centro, lungo il Viale</td><td>Commercio e uffici ad alta densità.</td></tr>
-      <tr><td class="val">14</td><td class="val">11+</td><td>Nuove caselle oltre Via Parco</td><td>Stesso schema, più università e metro.</td></tr>
+      <tr><td class="val">1–3</td><td class="val">0</td><td>Un quartiere accanto al Viale, dal lato opposto all'industria; fabbriche sottovento</td><td>Bassa densità, un po' di commercio, gran parte del primo isolato industriale. Acqua, fogna, elettricità.</td></tr>
+      <tr><td class="val">4–6</td><td class="val">1</td><td>Stesso quartiere, lungo il Viale, e industria</td><td>Viale allargato, clinica, cimitero, discarica. Case a schiera, secondo isolato industriale. <span class="warnc">Ancora niente scuole, polizia, pompieri o bus.</span></td></tr>
+      <tr><td class="val">7–9</td><td class="val">2</td><td>Secondo quartiere, tra Viale e industria</td><td>Elementare, poi superiori. Prime palazzine a media densità. Svincolo dei camion e terzo isolato industriale.</td></tr>
+      <tr><td class="val">10</td><td class="val">3</td><td>Secondo quartiere, completo</td><td>Pompieri e polizia sul Viale. Quarto isolato industriale.</td></tr>
+      <tr><td class="val">11</td><td class="val">4</td><td>Terzo quartiere, oltre il primo</td><td>Autobus, uffici a bassa densità, Low Rent, parchi piccoli, distretti. Quinto isolato industriale.</td></tr>
+      <tr><td class="val">12</td><td class="val">5</td><td>Terzo quartiere, completo</td><td>Zone miste e ufficio postale.</td></tr>
+      <tr><td class="val">13</td><td class="val">8</td><td>Quarto quartiere: il centro</td><td>Alta densità residenziale, uffici, ospedale (albero Sanità), tram.</td></tr>
+      <tr><td class="val">14</td><td class="val">9–10</td><td>Centro, lungo il Viale</td><td>Commercio e uffici ad alta densità.</td></tr>
+      <tr><td class="val">15</td><td class="val">11+</td><td>Nuove caselle oltre Via Parco</td><td>Stesso schema, più università e metro.</td></tr>
     </table>
     <table>
       <tr><th>Milestone</th><th>Zone</th><th>Servizi e strumenti</th></tr>
@@ -1076,7 +1076,7 @@ const GUIDE = (function () {
 
     { m: 0, title: 'I primi posti di lavoro',
       ground: [['Livella la striscia dell\'industria', 'Dalla prima all\'ultima fabbrica alla stessa quota. Il dislivello con le case lo prende il Corso.']],
-      why: 'Chi arriva cerca lavoro. L\'industria va sottovento e a circa 300 m dalle case future, ma se ne zonizza solo un pezzo: troppi posti vuoti non aiutano.',
+      why: 'Chi arriva cerca lavoro, e le fabbriche pagano tasse sui loro profitti. L\'industria va sottovento e a circa 300 m dalle case future, e se ne zonizza un pezzo: il resto arriva già al prossimo passo.',
       roads: [H('Corso Primo, lato industria', 304, -876, 0, 'medium'), V('Via Magazzini', -876, 304, 596, 'small'),
         H('Traversa Officine', 596, -876, -764, 'small'), V('Via Officine', -764, 304, 596, 'small')],
       zones: [Z('IND', -868, 316, 12, 8)], services: [], lines: [],
@@ -1087,13 +1087,14 @@ const GUIDE = (function () {
       why: 'Si riempie questo lato del Corso prima di aprire altre zone: strade corte e servizi vicini costano meno. Prima il perimetro, poi le due strade interne: ne escono tre isolati.',
       roads: [H('Corso Primo, prolungamento', 304, 236, 576, 'medium'), V('Via Parco', 576, 304, 520, 'medium'),
         H('Traversa', 520, 236, 576, 'medium'), V('Via Tre', 348, 304, 520, 'small'), V('Via Quattro', 460, 304, 520, 'small')],
-      zones: [lot('LOW', 1, 2, 0), lot('LOW', 1, 3, 0), lot('LOW', 1, 4, 0), Z('IND', -868, 380, 12, 12)], services: [], lines: [],
+      zones: [lot('LOW', 1, 2, 0), lot('LOW', 1, 3, 0), lot('LOW', 1, 4, 0), Z('IND', -868, 380, 12, 16)], services: [], lines: [],
+      tip: 'Regola per tutta la guida: se la barra gialla è alta e le fabbriche non segnalano che mancano lavoratori, zonizza subito il prossimo pezzo di industria, senza aspettare il passo.',
       next: 'Hai raggiunto la milestone 1 (Tiny Village).' },
 
     { m: 1, title: 'Primi servizi e Viale largo',
       why: 'Con la milestone 1 arrivano sanità e rifiuti. Con i primi punti sviluppo compra le strade grandi e allarga subito il Viale, finché lungo i bordi non c\'è nulla.',
       roads: [], upgrade: { viale: 'large' },
-      zones: [Z('COM', 16, 404, 6, 13)],
+      zones: [Z('COM', 16, 404, 6, 13), Z('IND', -868, 508, 12, 10)],
       services: [S('CLIN', 16, 316, true), S('LAND', -1004, 320, true), S('CEM', -700, 316)], lines: [],
       todo: ['Disegna l\'area della discarica dal lato opposto alle case'],
       tip: 'Il cimitero sta nella fascia libera tra case e industria: lì l\'inquinamento non dà fastidio a nessuno.',
@@ -1103,7 +1104,15 @@ const GUIDE = (function () {
       why: 'Più famiglie sullo stesso terreno. Il quartiere si chiude con un secondo Corso, da cui la città crescerà allontanandosi dall\'autostrada.',
       roads: [V('Viale', 0, 520, 736, 'large', { viale: true }), H('Corso Secondo', 736, 0, 576, 'medium'), V('Via Parco', 576, 520, 736, 'medium'),
         V('Via Uno', 124, 520, 736, 'small'), V('Via Due', 236, 520, 736, 'small'), V('Via Tre', 348, 520, 736, 'small'), V('Via Quattro', 460, 520, 736, 'small')],
-      zones: [lot('ROW', 1, 'I', 1), lot('ROW', 1, 1, 1, 'main'), lot('COM', 1, 1, 1, 'front'), lot('ROW', 1, 2, 1, 'main'), lot('COM', 1, 2, 1, 'front'), lot('LOW', 1, 3, 1), lot('LOW', 1, 4, 1), Z('IND', -868, 476, 12, 14)], services: [], lines: [],
+      zones: [lot('ROW', 1, 'I', 1), lot('ROW', 1, 1, 1, 'main'), lot('COM', 1, 1, 1, 'front'), lot('ROW', 1, 2, 1, 'main'), lot('COM', 1, 2, 1, 'front'), lot('LOW', 1, 3, 1), lot('LOW', 1, 4, 1)], services: [], lines: [],
+      next: 'Le case a schiera si riempiono: ci sono lavoratori per altre fabbriche.' },
+
+    { m: 1, title: 'L\'industria raddoppia',
+      ground: [['Livella anche questa striscia', 'Alla stessa quota delle fabbriche che ci sono già.']],
+      why: 'Le famiglie nuove cercano lavoro e il bilancio deve reggere le scuole, che costano. Il secondo isolato industriale arriva prima, non dopo.',
+      roads: [V('Via Magazzini', -876, 596, 884, 'small'), H('Traversa Fonderie', 884, -876, -764, 'small'), V('Via Officine', -764, 596, 884, 'small')],
+      zones: [Z('IND', -868, 604, 12, 34)], services: [], lines: [],
+      tip: 'Se le fabbriche segnalano che mancano lavoratori, fermati a metà isolato e aggiungi prima delle case.',
       next: 'Hai raggiunto la milestone 2 (Small Village).' },
 
     { m: 2, title: 'La scuola elementare',
@@ -1117,28 +1126,39 @@ const GUIDE = (function () {
     { m: 2, title: 'La scuola superiore',
       ground: [['Livella l\'area della scuola', 'È un edificio grande: su un pendio lascia scarpate alte.']],
       why: 'È un edificio da 22 × 16 celle: occupa due isolati, quindi qui la strada in mezzo non si costruisce. Costa molto: aspetta che servano davvero i posti.',
-      roads: [V('Via Ospedale', -464, 304, 520, 'medium'), H('Traversa Scuole', 520, -464, -236, 'medium'),
-        V('Via Magazzini', -876, 596, 884, 'small'), H('Traversa Fonderie', 884, -876, -764, 'small'), V('Via Officine', -764, 596, 884, 'small')],
-      zones: [Z('MED', -452, 460, 26, 6), Z('IND', -868, 604, 12, 34)],
+      roads: [V('Via Ospedale', -464, 304, 520, 'medium'), H('Traversa Scuole', 520, -464, -236, 'medium')],
+      zones: [Z('MED', -452, 460, 26, 6)],
       services: [S('EDU2', -420, 316)], lines: [],
+      todo: ['Tasse: ora puoi regolarle. Guarda nel bilancio quanto rende l\'industria e cambia un punto alla volta'],
+      next: 'La superiore ha studenti e il bilancio è in attivo.' },
+
+    { m: 2, title: 'Lo svincolo dei camion',
+      why: 'L\'industria cresce ancora e i camion aumentano. Con uno svincolo suo le merci entrano ed escono senza attraversare i quartieri.',
+      roads: [V('Raccordo industriale', -876, 0, 304, 'medium', { ramp: true }), H('Traversa Depositi', 596, -988, -876, 'small'),
+        V('Via Depositi', -988, 596, 884, 'small'), H('Traversa Fonderie', 884, -988, -876, 'small')],
+      zones: [Z('IND', -980, 604, 12, 34)], services: [], lines: [],
+      tip: 'Se il bilancio non regge, traccia prima il raccordo: è quello che evita le code. L\'isolato può aspettare.',
       next: 'Hai raggiunto la milestone 3 (Large Village).' },
 
     { m: 3, title: 'Pompieri e polizia',
       why: 'Le caserme mandano veicoli, quindi stanno sul Viale: da qui raggiungono ogni quartiere senza passare dalle strade interne.',
       roads: [H('Corso Secondo', 736, -464, 0, 'medium'), V('Via Ospedale', -464, 520, 736, 'medium'),
-        V('Via Scuola', -124, 520, 736, 'small'), V('Via Licei', -236, 520, 736, 'small'), V('Via Mulino', -348, 520, 736, 'small')],
-      zones: [Z('ROW', -116, 532, 5, 24), lot('ROW', -1, 1, 1, 'main'), lot('COM', -1, 1, 1, 'front'), lot('ROW', -1, 2, 1, 'main'), lot('COM', -1, 2, 1, 'front'), lot('LOW', -1, 3, 1)],
+        V('Via Scuola', -124, 520, 736, 'small'), V('Via Licei', -236, 520, 736, 'small'), V('Via Mulino', -348, 520, 736, 'small'),
+        V('Via Magazzini', -876, 884, 1172, 'small'), H('Traversa Segherie', 1172, -876, -764, 'small'), V('Via Officine', -764, 884, 1172, 'small')],
+      zones: [Z('ROW', -116, 532, 5, 24), lot('ROW', -1, 1, 1, 'main'), lot('COM', -1, 1, 1, 'front'), lot('ROW', -1, 2, 1, 'main'), lot('COM', -1, 2, 1, 'front'), lot('LOW', -1, 3, 1), Z('IND', -868, 892, 12, 34)],
       services: [S('POL', -72, 532, true), S('FIRE', -56, 636, true)], lines: [],
+      todo: ['Industria specializzata: se hai pascoli o pietra vicino, apri un allevamento o una cava. Le materie prime locali fanno rendere di più le fabbriche'],
       next: 'Hai raggiunto la milestone 4 (Grand Village).' },
 
     { m: 4, title: 'Autobus, uffici e terzo quartiere',
       why: 'La città è abbastanza grande per il primo autobus: collega case, scuole e industria. Gli uffici riempiono i lotti lasciati liberi sul Viale.',
       roads: [V('Viale', 0, 736, 952, 'large', { viale: true }), H('Traversa Parco', 952, 0, 576, 'medium'), V('Via Parco', 576, 736, 952, 'medium'),
-        V('Via Uno', 124, 736, 952, 'small'), V('Via Due', 236, 736, 952, 'small'), V('Via Tre', 348, 736, 952, 'small'), V('Via Quattro', 460, 736, 952, 'small')],
-      zones: [Z('OFF', -64, 412, 6, 12), lot('OFF', 1, 'V', 1), lot('MED', 1, 'I', 2), lot('MED', 1, 1, 2, 'main'), lot('COM', 1, 1, 2, 'front'), lot('LOWR', 1, 2, 2, 'main'), lot('COM', 1, 2, 2, 'front'), lot('ROW', 1, 3, 2), lot('PARK', 1, 4, 2)],
+        V('Via Uno', 124, 736, 952, 'small'), V('Via Due', 236, 736, 952, 'small'), V('Via Tre', 348, 736, 952, 'small'), V('Via Quattro', 460, 736, 952, 'small'),
+        V('Via Depositi', -988, 884, 1172, 'small'), H('Traversa Segherie', 1172, -988, -876, 'small')],
+      zones: [Z('OFF', -64, 412, 6, 12), lot('OFF', 1, 'V', 1), lot('MED', 1, 'I', 2), lot('MED', 1, 1, 2, 'main'), lot('COM', 1, 1, 2, 'front'), lot('LOWR', 1, 2, 2, 'main'), lot('COM', 1, 2, 2, 'front'), lot('ROW', 1, 3, 2), lot('PARK', 1, 4, 2), Z('IND', -980, 892, 12, 34)],
       services: [S('BUSD', -716, 220)],
       lines: [{ n: 'Bus 1', t: 'bus', p: [[-876, 304], [0, 304], [0, 736], [576, 736], [576, 304], [0, 304]], s: [[-824, 304], [-344, 304], [0, 420], [0, 640], [292, 736], [576, 520], [292, 304]] }],
-      todo: ['Crea un distretto per ogni quartiere: servirà per tasse e policy'],
+      todo: ['Crea un distretto per ogni quartiere: servirà per le policy', 'Industria specializzata: cereali o foresta, se la mappa ne ha vicino'],
       next: 'Hai raggiunto la milestone 5 (Tiny Town).' },
 
     { m: 5, title: 'La via mista',
@@ -1147,15 +1167,7 @@ const GUIDE = (function () {
         V('Via Uno', 124, 952, 1168, 'small'), V('Via Due', 236, 952, 1168, 'small'), V('Via Tre', 348, 952, 1168, 'small'), V('Via Quattro', 460, 952, 1168, 'small')],
       zones: [lot('MIX', 1, 'V', 2), lot('MIX', 1, 'V', 3), lot('MED', 1, 'I', 3), lot('MED', 1, 1, 3, 'main'), lot('COM', 1, 1, 3, 'front'), lot('OFF', 1, 2, 3), lot('MED', 1, 3, 3), Z('MED', 468, 1052, 12, 13)],
       services: [S('POST', 500, 964, true)], lines: [],
-      next: 'I camion passano in città, oppure hai raggiunto la milestone 6 (Boom Town).' },
-
-    { m: 6, title: 'Lo svincolo dei camion',
-      why: 'L\'industria riceve il suo svincolo e si allarga. Le merci entrano ed escono senza attraversare i quartieri.',
-      roads: [V('Raccordo industriale', -876, 0, 304, 'medium', { ramp: true }), H('Traversa Depositi', 596, -988, -876, 'small'),
-        V('Via Depositi', -988, 596, 884, 'small'), H('Traversa Fonderie', 884, -988, -876, 'small')],
-      zones: [Z('IND', -980, 604, 12, 34)], services: [], lines: [],
-      todo: ['Attiva il divieto di traffico pesante nei distretti residenziali'],
-      next: 'Hai raggiunto la milestone 8 (Big Town). Nella 7 non serve costruire: sistema traffico e bilancio.' },
+      next: 'Hai raggiunto la milestone 8 (Big Town). Nella 6 e nella 7 non serve costruire: sistema traffico e bilancio.' },
 
     { m: 8, title: 'Il centro',
       ground: [['Livella l\'area dell\'ospedale', 'Anche qui l\'ingombro è grande. Le torri intorno possono stare a un\'altra quota.']],
@@ -1165,7 +1177,7 @@ const GUIDE = (function () {
       zones: [lot('OFF', -1, 'V', 2), lot('OFF', -1, 'V', 3), lot('HIGH', -1, 'I', 2), lot('HIGH', -1, 1, 2), lot('OFF', -1, 2, 2), lot('MIX', -1, 'I', 3), lot('HIGH', -1, 1, 3), lot('OFF', -1, 2, 3), lot('MED', -1, 3, 3)],
       services: [S('HOSP', -452, 748, true)],
       lines: [{ n: 'Tram', t: 'tram', p: [[0, 304], [0, 1168]], s: [[0, 304], [0, 520], [0, 736], [0, 952], [0, 1168]] }],
-      todo: ['Tram sul Viale, se lo hai già sbloccato: altrimenti una seconda linea di autobus'],
+      todo: ['Attiva il divieto di traffico pesante nei distretti residenziali', 'Tram sul Viale, se lo hai già sbloccato: altrimenti una seconda linea di autobus'],
       next: 'Hai raggiunto la milestone 10 (Small City).' },
 
     { m: 10, title: 'Uffici e negozi in altezza',
