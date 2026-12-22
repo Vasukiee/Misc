@@ -25,10 +25,34 @@ test('ogni passo ha perché, segnale per proseguire e qualcosa da fare', () => G
   assert(s.title && s.why && s.next, s.title);
   assert(s.roads.length + s.zones.length + s.services.length > 0, s.title);
 }));
-test('strade dritte, ogni tratto tra due incroci è un multiplo di 8 m', () => all((st, i) => {
+test('controllo del terreno al passo 1 e dove si posa un edificio grande', () => {
+  assert(G.STEPS[0].ground.length >= 3);
+  G.STEPS.forEach((s, i) => {
+    (s.ground || []).forEach(g => assert(g.length === 2 && g[0] && g[1], s.title));
+    if (s.services.some(q => ['EDU2', 'HOSP', 'UNI'].includes(q.k))) assert(s.ground, 'passo ' + (i + 1));
+  });
+});
+// larghezza con cui la strada nasce: il Viale parte medio, le celle si contano da lì
+const born = r => r.viale ? 12 : HALF[r.t];
+test('tra due strade parallele c\'è un numero intero di celle, contate dal bordo', () => all((st, i) => {
   st.roads.forEach(r => assert(r.a[0] === r.b[0] || r.a[1] === r.b[1], show(r)));
-  G.segments(i).forEach(s => assert(s.len > 0 && s.len % 8 === 0, i + ' ' + show(s)));
+  G.segments(i).forEach(s => {
+    const ax = s.a[0] === s.b[0] ? 1 : 0;
+    const half = p => Math.max(...st.roads.filter(r => !r.ramp && (r.a[0] === r.b[0] ? 1 : 0) !== ax && r.a[ax] === p[ax] && p[1 - ax] >= Math.min(r.a[1 - ax], r.b[1 - ax]) && p[1 - ax] <= Math.max(r.a[1 - ax], r.b[1 - ax])).map(born));
+    const ends = [s.a, s.b];
+    if (ends.some(p => p[1] === 0)) return assert(s.len % 8 === 0, show(s));      // tratto dallo svincolo
+    assert.strictEqual((s.len - half(s.a) - half(s.b)) % 8, 0, i + ' ' + show(s));
+  });
 }));
+test('misure viste nel gioco: 124 dal Viale, 112 tra le interne, 116 alla strada media, 216 tra le traverse', () => {
+  const L = n => G.segments(2).filter(s => s.name.startsWith(n) && s.a[0] >= 0).map(s => s.len);
+  assert.deepStrictEqual([...L('Corso Primo')].sort(), [112, 112, 112, 116, 124]);
+  assert.deepStrictEqual([...new Set(L('Via Tre'))], [216]);
+});
+test('nel perimetro del passo 3 ci sono tre isolati pieni', () => {
+  const z = G.STEPS[2].zones.filter(q => q.z === 'LOW');
+  assert.strictEqual(z.length, 3); z.forEach(q => assert(q.w === 12 && q.h === 24));
+});
 test('nessun tratto sotto i 100 m', () => all((st, i) => G.segments(i).forEach(s => assert(s.len >= 100, i + ' ' + show(s)))));
 test('zone ed edifici a celle intere', () => all(st => st.zones.concat(st.services).forEach(q =>
   assert(Number.isInteger(q.w) && Number.isInteger(q.h) && q.w > 0 && q.h > 0, show(q)))));
@@ -77,6 +101,11 @@ test('la rete è collegata allo svincolo a ogni passo', () => all((st, i) => {
 test('case e lavoro crescono insieme', () => { const r = []; for (let i = 0; i < N; i++) { const t = G.totals(i); r.push(t.jobs / (t.res / 2)); }
   console.log('    posti per lavoratore: ' + r.map(x => x.toFixed(2)).join(' '));
   r.forEach((x, i) => assert(x >= 0.6 && x <= 1.6, 'passo ' + (i + 1) + ': ' + x.toFixed(2))); });
+test('l\'industria va avanti con la città: quasi un isolato alla fondazione, due alla M1, tre alla M2 con lo svincolo, cinque alla M4', () => {
+  const at = m => { const i = G.STEPS.map(s => s.m).lastIndexOf(m); return [G.totals(i).by.IND, G.stateAt(i).roads.some(r => r.ramp)]; };
+  assert.deepStrictEqual([0, 1, 2, 3, 4].map(m => at(m)[0]), [288, 816, 1224, 1632, 2040]);
+  assert(at(2)[1], 'svincolo dei camion entro la M2');
+});
 test('la città cresce per gradi: mai più del triplo delle celle in un passo', () => { for (let i = 1; i < N; i++) assert(G.totals(i).cells <= 3 * G.totals(i - 1).cells, 'passo ' + (i + 1)); });
 test('le linee corrono su strade costruite', () => all((st, i) => st.lines.filter(l => l.t !== 'metro').forEach(l => {
   for (let k = 1; k < l.p.length; k++) {
