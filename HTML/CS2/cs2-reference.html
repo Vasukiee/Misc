@@ -243,6 +243,7 @@
   .g-adv { font-size: 0.8rem; }
   .g-adv summary { cursor: pointer; color: var(--accent3); padding: 4px 0; }
   .g-adv p { margin-top: 8px; max-width: 80ch; }
+  .g-adv table { margin-top: 8px; max-width: 80ch; font-size: 0.8rem; }
   .g-opts { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 8px; }
   #guida :focus-visible { outline: 2px solid #e8c26a; outline-offset: 2px; }
   @media (max-width: 900px) {
@@ -298,7 +299,20 @@
         </div>
       </div>
     </div>
-    <details class="g-adv">
+    <details class="g-adv" id="gGround">
+      <summary>Terreno in salita: quanto spianare</summary>
+      <p>Non spianare tutto. Un isolato misura 216 m sul lato lungo e 112 m sul corto. Un pendio dolce va bene; il problema sono i cambi bruschi dentro lo stesso isolato, perché ogni edificio spiana il suo pezzo e restano gradini e scarpate. Rifai il controllo ogni volta che apri un quartiere.</p>
+      <table>
+        <tr><th>Salita</th><th>Su 216&nbsp;m</th><th>Su 112&nbsp;m</th><th>Cosa fare</th></tr>
+        <tr><td class="val">fino al 3%</td><td>fino a 6 m</td><td>fino a 3 m</td><td>Costruisci</td></tr>
+        <tr><td class="val">3–6%</td><td>6–13 m</td><td>3–7 m</td><td>Ammorbidisci il terreno, poi traccia le strade</td></tr>
+        <tr><td class="val">6–15%</td><td>13–32 m</td><td>7–17 m</td><td>Livella l'isolato o lascialo a verde</td></tr>
+        <tr><td class="val">oltre il 15%</td><td>oltre 32 m</td><td>oltre 17 m</td><td>Salta l'isolato e tieni la collina</td></tr>
+      </table>
+      <p><strong>Terrazze:</strong> dai a ogni quartiere la sua quota e lascia che il dislivello lo prendano il Viale e i Corsi, con lo strumento pendenza. <strong>Acqua:</strong> non abbassare il terreno vicino a fiumi e coste, può allagarsi.</p>
+      <p>Le soglie sono una regola pratica, non valori del gioco.</p>
+    </details>
+    <details class="g-adv" id="gAdv">
       <summary>Avanzate: adatta alla tua mappa</summary>
       <div class="g-opts">
         <label>Autostrada a <select id="gSide"><option value="0">Sud</option><option value="1">Ovest</option><option value="2">Nord</option><option value="3">Est</option></select></label>
@@ -308,7 +322,7 @@
       </div>
       <p>Destra e sinistra guardando la città dall'autostrada. Metti l'industria dal lato verso cui soffia il vento.</p>
       <p>Le lunghezze vanno da centro strada a centro strada. Il gioco conta le celle dal bordo, quindi la larghezza cambia la misura: 124 m dal Viale alla prima strada interna, 112 m tra due strade piccole, 116 m da una piccola a una media. Con l'aggancio alla griglia attivo lo strumento si ferma da solo su questi punti. Se il perimetro è più lungo o più corto di così, conta quante strade interne ci stanno a 112 m.</p>
-      <p>È una città tipo su terreno piano. Se un fiume o una collina taglia un isolato, salta quell'isolato intero: le misure degli altri restano valide.</p>
+      <p>È una città tipo su terreno piano. Se un fiume o una collina taglia un isolato, salta quell'isolato intero: le misure degli altri restano valide. Per i pendii c'è la tabella del terreno qui sopra.</p>
       <p>Abitanti e posti di lavoro sono ordini di grandezza ricavati dalle celle zonizzate con densità ipotizzate, non valori del gioco. Per decidere quando andare avanti guarda le barre della domanda e la milestone.</p>
     </details>
   </div>
@@ -1048,6 +1062,10 @@ const GUIDE = (function () {
 
   const STEPS = [
     { m: 0, title: 'Il primo incrocio',
+      ground: [['Scegli da dove partire', 'Serve una zona abbastanza piana accanto allo svincolo. Se è molto mossa, conviene spostarsi, non spianarla.'],
+        ['Salva la partita', 'Prima di toccare il terreno: potresti non riuscire ad annullare.'],
+        ['Guarda il dislivello di ogni isolato', 'Fino a 6 m su 216 m costruisci e basta. Per il resto c\'è la tabella sotto la mappa.'],
+        ['Modella solo questo quartiere', 'Prima delle strade. Dopo dovresti rifare strade ed edifici.']],
       why: 'Si parte piccoli: una strada dallo svincolo e due file di case. Il primo incrocio sta a 304 m dall\'autostrada, così le code dello svincolo non arrivano in città.',
       roads: [V('Viale', 0, 0, 520, 'medium', { viale: true }), H('Corso Primo', 304, 0, 236, 'medium'),
         V('Via Due', 236, 304, 520, 'small'), H('Traversa', 520, 0, 236, 'medium'), V('Via Uno', 124, 304, 520, 'small')],
@@ -1057,6 +1075,7 @@ const GUIDE = (function () {
       next: 'Le prime case sono abitate e la domanda industriale (barra gialla) è alta.' },
 
     { m: 0, title: 'I primi posti di lavoro',
+      ground: [['Livella la striscia dell\'industria', 'Dalla prima all\'ultima fabbrica alla stessa quota. Il dislivello con le case lo prende il Corso.']],
       why: 'Chi arriva cerca lavoro. L\'industria va sottovento e a circa 300 m dalle case future, ma se ne zonizza solo un pezzo: troppi posti vuoti non aiutano.',
       roads: [H('Corso Primo, lato industria', 304, -876, 0, 'medium'), V('Via Magazzini', -876, 304, 596, 'small'),
         H('Traversa Officine', 596, -876, -764, 'small'), V('Via Officine', -764, 304, 596, 'small')],
@@ -1096,6 +1115,7 @@ const GUIDE = (function () {
       next: 'L\'elementare ha studenti e c\'è domanda di istruzione superiore.' },
 
     { m: 2, title: 'La scuola superiore',
+      ground: [['Livella l\'area della scuola', 'È un edificio grande: su un pendio lascia scarpate alte.']],
       why: 'È un edificio da 22 × 16 celle: occupa due isolati, quindi qui la strada in mezzo non si costruisce. Costa molto: aspetta che servano davvero i posti.',
       roads: [V('Via Ospedale', -464, 304, 520, 'medium'), H('Traversa Scuole', 520, -464, -236, 'medium'),
         V('Via Magazzini', -876, 596, 884, 'small'), H('Traversa Fonderie', 884, -876, -764, 'small'), V('Via Officine', -764, 596, 884, 'small')],
@@ -1138,6 +1158,7 @@ const GUIDE = (function () {
       next: 'Hai raggiunto la milestone 8 (Big Town). Nella 7 non serve costruire: sistema traffico e bilancio.' },
 
     { m: 8, title: 'Il centro',
+      ground: [['Livella l\'area dell\'ospedale', 'Anche qui l\'ingombro è grande. Le torri intorno possono stare a un\'altra quota.']],
       why: 'Le torri vanno su terreno nuovo, accanto al Viale e agli autobus. I quartieri vecchi restano come sono: cambiare zona farebbe ripartire gli edifici dal livello 1.',
       roads: [H('Corso Terzo', 1168, -464, 0, 'medium'), V('Via Ospedale', -464, 736, 1168, 'medium'), H('Traversa Centro', 952, -464, 0, 'medium'),
         V('Via Scuola', -124, 736, 1168, 'small'), V('Via Licei', -236, 736, 1168, 'small'), V('Via Mulino', -348, 736, 1168, 'small')],
@@ -1155,7 +1176,8 @@ const GUIDE = (function () {
       services: [], lines: [{ n: 'Tram', t: 'tram', p: [[0, 1168], [0, 1384]], s: [[0, 1384]] }],
       next: 'L\'area iniziale è quasi piena e hai permessi di espansione da spendere.' },
 
-    { m: 11, title: 'Un quartiere oltre Via Parco', tiles: true,
+    { m: 11, title: 'Un quartiere oltre Via Parco',
+      ground: [['Livella l\'area dell\'università', 'È l\'edificio più grande della guida. Se il terreno è mosso, spostala dove è già piano.']], tiles: true,
       why: 'Si comprano caselle e si ripete lo stesso schema oltre Via Parco. L\'università ha bisogno di 40 × 28 celle: meglio darle un quartiere intero.',
       roads: [H('Corso Primo, prolungamento', 304, 576, 1032, 'medium'), H('Corso Secondo, prolungamento', 736, 576, 1032, 'medium'), H('Corso Terzo, prolungamento', 1168, 576, 1032, 'medium'),
         V('Via Ateneo', 1032, 304, 1168, 'medium'), H('Traversa Ateneo', 520, 576, 1032, 'medium'),
@@ -1365,6 +1387,7 @@ const GUIDE = (function () {
   }
   function items(i) {
     const s = STEPS[i], segs = GUIDE.segments(i), out = [];
+    if (s.ground) out.push(['Prima di costruire: il terreno', s.ground.map((g, n) => ['g' + n, g[0], g[1]])]);
     const roads = [];
     if (s.upgrade) roads.push(['up', 'Viale: allarga a strada grande', '6 corsie, 32 m. Usa lo strumento di sostituzione su tutto il tratto.']);
     s.roads.forEach((r, n) => {

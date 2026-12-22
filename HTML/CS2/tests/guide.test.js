@@ -25,6 +25,13 @@ test('ogni passo ha perché, segnale per proseguire e qualcosa da fare', () => G
   assert(s.title && s.why && s.next, s.title);
   assert(s.roads.length + s.zones.length + s.services.length > 0, s.title);
 }));
+test('controllo del terreno al passo 1 e dove si posa un edificio grande', () => {
+  assert(G.STEPS[0].ground.length >= 3);
+  G.STEPS.forEach((s, i) => {
+    (s.ground || []).forEach(g => assert(g.length === 2 && g[0] && g[1], s.title));
+    if (s.services.some(q => ['EDU2', 'HOSP', 'UNI'].includes(q.k))) assert(s.ground, 'passo ' + (i + 1));
+  });
+});
 // larghezza con cui la strada nasce: il Viale parte medio, le celle si contano da lì
 const born = r => r.viale ? 12 : HALF[r.t];
 test('tra due strade parallele c\'è un numero intero di celle, contate dal bordo', () => all((st, i) => {
