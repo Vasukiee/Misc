@@ -101,11 +101,12 @@ test('la rete è collegata allo svincolo a ogni passo', () => all((st, i) => {
 test('case e lavoro crescono insieme', () => { const r = []; for (let i = 0; i < N; i++) { const t = G.totals(i); r.push(t.jobs / (t.res / 2)); }
   console.log('    posti per lavoratore: ' + r.map(x => x.toFixed(2)).join(' '));
   r.forEach((x, i) => assert(x >= 0.6 && x <= 1.6, 'passo ' + (i + 1) + ': ' + x.toFixed(2))); });
-test('l\'industria va avanti con la città: quasi un isolato alla fondazione, due alla M1, tre alla M2 con lo svincolo, cinque alla M4', () => {
+test('l\'industria va avanti con la città: quasi un isolato alla fondazione, due alla M1, tre alla M2 con lo svincolo, cinque alla M4, sette alla M8', () => {
   const at = m => { const i = G.STEPS.map(s => s.m).lastIndexOf(m); return [G.totals(i).by.IND, G.stateAt(i).roads.some(r => r.ramp)]; };
-  assert.deepStrictEqual([0, 1, 2, 3, 4].map(m => at(m)[0]), [288, 816, 1224, 1632, 2040]);
+  assert.deepStrictEqual([0, 1, 2, 3, 4, 5, 8].map(m => at(m)[0]), [288, 816, 1224, 1632, 2040, 2448, 2856]);
   assert(at(2)[1], 'svincolo dei camion entro la M2');
 });
+test('abitanti a fine passo 12 vicini alla partita vera (6.225 alla milestone 6)', () => { const r = G.totals(11).res; assert(r > 5600 && r < 6900, r); });
 test('la città cresce per gradi: mai più del triplo delle celle in un passo', () => { for (let i = 1; i < N; i++) assert(G.totals(i).cells <= 3 * G.totals(i - 1).cells, 'passo ' + (i + 1)); });
 test('le linee corrono su strade costruite', () => all((st, i) => st.lines.filter(l => l.t !== 'metro').forEach(l => {
   for (let k = 1; k < l.p.length; k++) {

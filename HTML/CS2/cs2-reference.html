@@ -323,7 +323,7 @@
       <p>Destra e sinistra guardando la città dall'autostrada. Metti l'industria dal lato verso cui soffia il vento.</p>
       <p>Le lunghezze vanno da centro strada a centro strada. Il gioco conta le celle dal bordo, quindi la larghezza cambia la misura: 124 m dal Viale alla prima strada interna, 112 m tra due strade piccole, 116 m da una piccola a una media. Con l'aggancio alla griglia attivo lo strumento si ferma da solo su questi punti. Se il perimetro è più lungo o più corto di così, conta quante strade interne ci stanno a 112 m.</p>
       <p>È una città tipo su terreno piano. Se un fiume o una collina taglia un isolato, salta quell'isolato intero: le misure degli altri restano valide. Per i pendii c'è la tabella del terreno qui sopra.</p>
-      <p>Abitanti e posti di lavoro sono ordini di grandezza ricavati dalle celle zonizzate con densità ipotizzate, non valori del gioco. Per decidere quando andare avanti guarda le barre della domanda e la milestone.</p>
+      <p>Abitanti e posti di lavoro sono ordini di grandezza ricavati dalle celle zonizzate, tarati su una partita vera (6.225 abitanti alla milestone 6): nella tua città possono cambiare parecchio. Per decidere quando andare avanti guarda le barre della domanda e la milestone.</p>
     </details>
   </div>
 </div>
@@ -474,7 +474,7 @@
         <div class="line"><span>Strade</span><span>Piccole 2c dentro, medie ai bordi</span></div>
         <div class="line"><span>Isolato</span><span>12 celle × 30–36 celle</span></div>
         <div class="line"><span>CtC</span><span>112 m (piccola + piccola)</span></div>
-        <div class="desc">Isolati lunghi = meno incroci per i camion. Ogni isolato deve uscire su un collettore in meno di 2 incroci. Si zonizza dalla fondazione (M0), ma <strong>non in città</strong>: nella guida sta sottovento, oltre una fascia libera di circa 300 m. Cresce presto, appena ci sono lavoratori: quasi un isolato alla fondazione, due alla milestone 1, tre alla 2 insieme allo svincolo dei camion, cinque alla 4. Il limite è la gente, non lo spazio.</div>
+        <div class="desc">Isolati lunghi = meno incroci per i camion. Ogni isolato deve uscire su un collettore in meno di 2 incroci. Si zonizza dalla fondazione (M0), ma <strong>non in città</strong>: nella guida sta sottovento, oltre una fascia libera di circa 300 m. Cresce presto, appena ci sono lavoratori: quasi un isolato alla fondazione, due alla milestone 1, tre alla 2 insieme allo svincolo dei camion, cinque alla 4, sei alla 5, sette alla 8. Il limite è la gente, non lo spazio.</div>
       </div>
       <div class="zone-card">
         <div class="zone-card-title" style="color:#7d9a6a">2. Industria specializzata</div>
@@ -547,8 +547,8 @@
       <tr><td class="val">7–9</td><td class="val">2</td><td>Secondo quartiere, tra Viale e industria</td><td>Elementare, poi superiori. Prime palazzine a media densità. Svincolo dei camion e terzo isolato industriale.</td></tr>
       <tr><td class="val">10</td><td class="val">3</td><td>Secondo quartiere, completo</td><td>Pompieri e polizia sul Viale. Quarto isolato industriale.</td></tr>
       <tr><td class="val">11</td><td class="val">4</td><td>Terzo quartiere, oltre il primo</td><td>Autobus, uffici a bassa densità, Low Rent, parchi piccoli, distretti. Quinto isolato industriale.</td></tr>
-      <tr><td class="val">12</td><td class="val">5</td><td>Terzo quartiere, completo</td><td>Zone miste e ufficio postale.</td></tr>
-      <tr><td class="val">13</td><td class="val">8</td><td>Quarto quartiere: il centro</td><td>Alta densità residenziale, uffici, ospedale (albero Sanità), tram.</td></tr>
+      <tr><td class="val">12</td><td class="val">5</td><td>Terzo quartiere, completo</td><td>Zone miste e ufficio postale. Sesto isolato industriale.</td></tr>
+      <tr><td class="val">13</td><td class="val">8</td><td>Quarto quartiere: il centro</td><td>Alta densità residenziale, uffici, ospedale (albero Sanità), tram. Settimo isolato industriale.</td></tr>
       <tr><td class="val">14</td><td class="val">9–10</td><td>Centro, lungo il Viale</td><td>Commercio e uffici ad alta densità.</td></tr>
       <tr><td class="val">15</td><td class="val">11+</td><td>Nuove caselle oltre Via Parco</td><td>Stesso schema, più università e metro.</td></tr>
     </table>
@@ -1164,17 +1164,20 @@ const GUIDE = (function () {
     { m: 5, title: 'La via mista',
       why: 'Le zone miste mettono i negozi sotto le case. Lungo il Viale, vicino alle fermate, la gente può fare la spesa a piedi.',
       roads: [V('Viale', 0, 952, 1168, 'large', { viale: true }), H('Corso Terzo', 1168, 0, 576, 'medium'), V('Via Parco', 576, 952, 1168, 'medium'),
-        V('Via Uno', 124, 952, 1168, 'small'), V('Via Due', 236, 952, 1168, 'small'), V('Via Tre', 348, 952, 1168, 'small'), V('Via Quattro', 460, 952, 1168, 'small')],
-      zones: [lot('MIX', 1, 'V', 2), lot('MIX', 1, 'V', 3), lot('MED', 1, 'I', 3), lot('MED', 1, 1, 3, 'main'), lot('COM', 1, 1, 3, 'front'), lot('OFF', 1, 2, 3), lot('MED', 1, 3, 3), Z('MED', 468, 1052, 12, 13)],
+        V('Via Uno', 124, 952, 1168, 'small'), V('Via Due', 236, 952, 1168, 'small'), V('Via Tre', 348, 952, 1168, 'small'), V('Via Quattro', 460, 952, 1168, 'small'),
+        H('Traversa Depositi', 596, -1100, -988, 'small'), V('Via Cantieri', -1100, 596, 884, 'small'), H('Traversa Fonderie', 884, -1100, -988, 'small')],
+      zones: [lot('MIX', 1, 'V', 2), lot('MIX', 1, 'V', 3), lot('MED', 1, 'I', 3), lot('MED', 1, 1, 3, 'main'), lot('COM', 1, 1, 3, 'front'), lot('OFF', 1, 2, 3), lot('MED', 1, 3, 3), Z('MED', 468, 1052, 12, 13), Z('IND', -1092, 604, 12, 34)],
       services: [S('POST', 500, 964, true)], lines: [],
+      tip: 'Da dove arrivano le tasse in una partita vera, milestone 6, tutte le aliquote al 15%: industria 45%, case 27%, negozi 25%, uffici 4%. Per questo l\'industria continua a crescere.',
       next: 'Hai raggiunto la milestone 8 (Big Town). Nella 6 e nella 7 non serve costruire: sistema traffico e bilancio.' },
 
     { m: 8, title: 'Il centro',
       ground: [['Livella l\'area dell\'ospedale', 'Anche qui l\'ingombro è grande. Le torri intorno possono stare a un\'altra quota.']],
       why: 'Le torri vanno su terreno nuovo, accanto al Viale e agli autobus. I quartieri vecchi restano come sono: cambiare zona farebbe ripartire gli edifici dal livello 1.',
       roads: [H('Corso Terzo', 1168, -464, 0, 'medium'), V('Via Ospedale', -464, 736, 1168, 'medium'), H('Traversa Centro', 952, -464, 0, 'medium'),
-        V('Via Scuola', -124, 736, 1168, 'small'), V('Via Licei', -236, 736, 1168, 'small'), V('Via Mulino', -348, 736, 1168, 'small')],
-      zones: [lot('OFF', -1, 'V', 2), lot('OFF', -1, 'V', 3), lot('HIGH', -1, 'I', 2), lot('HIGH', -1, 1, 2), lot('OFF', -1, 2, 2), lot('MIX', -1, 'I', 3), lot('HIGH', -1, 1, 3), lot('OFF', -1, 2, 3), lot('MED', -1, 3, 3)],
+        V('Via Scuola', -124, 736, 1168, 'small'), V('Via Licei', -236, 736, 1168, 'small'), V('Via Mulino', -348, 736, 1168, 'small'),
+        V('Via Cantieri', -1100, 884, 1172, 'small'), H('Traversa Segherie', 1172, -1100, -988, 'small')],
+      zones: [lot('OFF', -1, 'V', 2), lot('OFF', -1, 'V', 3), lot('HIGH', -1, 'I', 2), lot('HIGH', -1, 1, 2), lot('OFF', -1, 2, 2), lot('MIX', -1, 'I', 3), lot('HIGH', -1, 1, 3), lot('OFF', -1, 2, 3), lot('MED', -1, 3, 3), Z('IND', -1092, 892, 12, 34)],
       services: [S('HOSP', -452, 748, true)],
       lines: [{ n: 'Tram', t: 'tram', p: [[0, 304], [0, 1168]], s: [[0, 304], [0, 520], [0, 736], [0, 952], [0, 1168]] }],
       todo: ['Attiva il divieto di traffico pesante nei distretti residenziali', 'Tram sul Viale, se lo hai già sbloccato: altrimenti una seconda linea di autobus'],
@@ -1230,13 +1233,15 @@ const GUIDE = (function () {
     });
     return out;
   }
-  // stime di ordine di grandezza, non valori del gioco (2,5 persone per famiglia)
+  // Stime di ordine di grandezza (2,5 persone per famiglia). REAL le tara su una partita vera:
+  // 6.225 abitanti alla milestone 6, a fine passo 12. I posti di lavoro seguono lo stesso fattore, non misurato.
+  const REAL = 2.34;
   function totals(i) {
     const t = { cells: 0, res: 0, jobs: 0, by: {} };
     stateAt(i).zones.forEach(z => {
       const n = z.w * z.h, d = ZONES[z.z];
       if (z.z !== 'PARK') t.cells += n;
-      t.by[z.z] = (t.by[z.z] || 0) + n; t.res += n * d.hh * 2.5; t.jobs += n * d.job;
+      t.by[z.z] = (t.by[z.z] || 0) + n; t.res += n * d.hh * 2.5 * REAL; t.jobs += n * d.job * REAL;
     });
     return t;
   }
