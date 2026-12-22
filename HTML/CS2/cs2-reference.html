@@ -307,6 +307,7 @@
         <button class="btn" id="gReset">Ricomincia da capo</button>
       </div>
       <p>Destra e sinistra guardando la città dall'autostrada. Metti l'industria dal lato verso cui soffia il vento.</p>
+      <p>Le lunghezze vanno da centro strada a centro strada. Il gioco conta le celle dal bordo, quindi la larghezza cambia la misura: 124 m dal Viale alla prima strada interna, 112 m tra due strade piccole, 116 m da una piccola a una media. Con l'aggancio alla griglia attivo lo strumento si ferma da solo su questi punti. Se il perimetro è più lungo o più corto di così, conta quante strade interne ci stanno a 112 m.</p>
       <p>È una città tipo su terreno piano. Se un fiume o una collina taglia un isolato, salta quell'isolato intero: le misure degli altri restano valide.</p>
       <p>Abitanti e posti di lavoro sono ordini di grandezza ricavati dalle celle zonizzate con densità ipotizzate, non valori del gioco. Per decidere quando andare avanti guarda le barre della domanda e la milestone.</p>
     </details>
@@ -330,7 +331,7 @@
       <div class="rule-block">
         <div class="rule-title">Le 6 regole del modulo</div>
         <ol>
-          <li><strong>Prima le arterie, poi i quartieri.</strong> Traccia la maglia di strade grandi/medie (504–1000 m, sempre a multipli di 8 m: una cella) seguendo terreno, fiumi e coste. Ogni maglia chiusa è un modulo. Nella guida (sezione I) i moduli sono 464 × 432 m, dritti: comincia così e curva le arterie solo dove il terreno lo impone.</li>
+          <li><strong>Prima le arterie, poi i quartieri.</strong> Traccia la maglia di strade grandi/medie (504–1000 m, sempre a multipli di 8 m: una cella) seguendo terreno, fiumi e coste. Ogni maglia chiusa è un modulo. Nella guida (sezione I) i moduli sono larghi 4 o 5 isolati e profondi 432 m, dritti: comincia così e curva le arterie solo dove il terreno lo impone.</li>
           <li><strong>1 modulo = 1 orientamento.</strong> La griglia locale si allinea al lato più importante del modulo (il "fronte"), di solito l'arteria da cui arriva il traffico.</li>
           <li><strong>Le strade locali non attraversano mai una cucitura.</strong> Finiscono a T sull'arteria. Solo i collettori passano da un modulo all'altro.</li>
           <li><strong>Prima strada locale = CtC esatto dal fronte</strong> (96 m + metà larghezze, vedi sezione III). Così la prima fila di lotti è piena.</li>
@@ -404,7 +405,7 @@
       <tr><td>Viale 8 corsie</td><td class="val">40 m</td><td>5</td><td>Grandi assi, raccordi con l'autostrada (stesso nodo dell'albero Strade)</td></tr>
     </table>
     <div class="note warn">
-      <strong>Allargare un'arteria:</strong> all'inizio la strada più larga utile è la media (24 m). Traccia l'arteria come media ma metti la prima strada locale alla distanza della strada grande: 120 m, non 116. Gli edifici nascono a filo della carreggiata, e la strada grande occupa 4 m in più per lato: se hai già zonizzato lungo l'arteria, allargandola rischi di demolire quella fila. <strong>Lascia vuote le 6 celle sull'arteria finché non l'hai allargata</strong>, poi zonizzale.
+      <strong>Allargare un'arteria:</strong> all'inizio la strada più larga utile è la media (24 m). Traccia l'arteria come media ma tieni la prima strada locale una cella più lontana: 124 m, non 116 (con l'aggancio alla griglia a 120 m non ci arrivi). Gli edifici nascono a filo della carreggiata, e la strada grande occupa 4 m in più per lato: se hai già zonizzato lungo l'arteria, allargandola rischi di demolire quella fila. <strong>Lascia vuote le 6 celle sull'arteria finché non l'hai allargata</strong>, poi zonizzale.
     </div>
     <div class="note check">
       <strong>Da verificare in gioco:</strong> le larghezze valgono per le strade base. Vicoli, sterrate e strada pedonale piccola sono "larghe una cella" secondo le note della patch (dic 2024); le altre varianti a senso unico hanno la stessa classe di larghezza della strada a doppio senso corrispondente. Varianti con spartitraffico, alberi, tram o asset di mod possono essere più larghe: controlla la misura nel tooltip dello strumento strade e inseriscila nel calcolatore.
@@ -527,15 +528,15 @@
     </div>
     <table>
       <tr><th>Passo</th><th>Milestone</th><th>Dove</th><th>Cosa zonizzare e costruire</th></tr>
-      <tr><td class="val">1–3</td><td class="val">0</td><td>Un quartiere a est del Viale, poche fabbriche sottovento</td><td>Bassa densità, un po' di commercio e industria, a pezzi. Acqua, fogna, elettricità.</td></tr>
-      <tr><td class="val">4–5</td><td class="val">1</td><td>Stesso quartiere, verso nord</td><td>Viale allargato, clinica, cimitero, discarica. Case a schiera. <span class="warnc">Ancora niente scuole, polizia, pompieri o bus.</span></td></tr>
-      <tr><td class="val">6–7</td><td class="val">2</td><td>Quartiere ovest</td><td>Elementare, poi superiori. Prime palazzine a media densità.</td></tr>
-      <tr><td class="val">8</td><td class="val">3</td><td>Quartiere ovest, completo</td><td>Pompieri e polizia sul Viale.</td></tr>
-      <tr><td class="val">9</td><td class="val">4</td><td>Quartiere nord-est</td><td>Autobus, uffici a bassa densità, Low Rent, parchi piccoli, distretti.</td></tr>
-      <tr><td class="val">10–11</td><td class="val">5–6</td><td>Quartiere nord-est e industria</td><td>Zone miste e ufficio postale. Svincolo dedicato ai camion.</td></tr>
-      <tr><td class="val">12</td><td class="val">8</td><td>Quartiere nord-ovest: il centro</td><td>Alta densità residenziale, uffici, ospedale (albero Sanità), tram.</td></tr>
-      <tr><td class="val">13</td><td class="val">9–10</td><td>Centro, verso nord</td><td>Commercio e uffici ad alta densità.</td></tr>
-      <tr><td class="val">14</td><td class="val">11+</td><td>Nuove caselle a est</td><td>Stesso schema, più università e metro.</td></tr>
+      <tr><td class="val">1–3</td><td class="val">0</td><td>Un quartiere accanto al Viale, dal lato opposto all'industria; poche fabbriche sottovento</td><td>Bassa densità, un po' di commercio e industria, a pezzi. Acqua, fogna, elettricità.</td></tr>
+      <tr><td class="val">4–5</td><td class="val">1</td><td>Stesso quartiere, lungo il Viale</td><td>Viale allargato, clinica, cimitero, discarica. Case a schiera. <span class="warnc">Ancora niente scuole, polizia, pompieri o bus.</span></td></tr>
+      <tr><td class="val">6–7</td><td class="val">2</td><td>Secondo quartiere, tra Viale e industria</td><td>Elementare, poi superiori. Prime palazzine a media densità.</td></tr>
+      <tr><td class="val">8</td><td class="val">3</td><td>Secondo quartiere, completo</td><td>Pompieri e polizia sul Viale.</td></tr>
+      <tr><td class="val">9</td><td class="val">4</td><td>Terzo quartiere, oltre il primo</td><td>Autobus, uffici a bassa densità, Low Rent, parchi piccoli, distretti.</td></tr>
+      <tr><td class="val">10–11</td><td class="val">5–6</td><td>Terzo quartiere e industria</td><td>Zone miste e ufficio postale. Svincolo dedicato ai camion.</td></tr>
+      <tr><td class="val">12</td><td class="val">8</td><td>Quarto quartiere: il centro</td><td>Alta densità residenziale, uffici, ospedale (albero Sanità), tram.</td></tr>
+      <tr><td class="val">13</td><td class="val">9–10</td><td>Centro, lungo il Viale</td><td>Commercio e uffici ad alta densità.</td></tr>
+      <tr><td class="val">14</td><td class="val">11+</td><td>Nuove caselle oltre Via Parco</td><td>Stesso schema, più università e metro.</td></tr>
     </table>
     <table>
       <tr><th>Milestone</th><th>Zone</th><th>Servizi e strumenti</th></tr>
@@ -991,7 +992,9 @@ function ctcDist(a, b, depth) {
 <!-- ==================== SCRIPT: GUIDA, CITTÀ ==================== -->
 <script id="guide-model">
 // Città guida: coordinate in metri, x verso est, y verso nord. (0,0) = svincolo di partenza.
-// Assi delle strade sempre a multipli di 8 m. Isolato standard: 12 × 24 celle.
+// Il gioco conta le celle dal bordo della strada: tra due strade c'è sempre un numero intero di celle.
+// Da asse ad asse: Viale-piccola 124, piccola-piccola 112, piccola-media 116, media-media 216.
+// Isolato standard: 12 × 24 celle. Prima il perimetro di un quartiere, poi le strade interne.
 const GUIDE = (function () {
   'use strict';
   const ZONES = {
@@ -1031,14 +1034,14 @@ const GUIDE = (function () {
   // rot = il lato lungo la strada è quello nord-sud
   const S = (k, x, y, rot) => ({ k, x, y, w: rot ? SERVICES[k].d : SERVICES[k].w, h: rot ? SERVICES[k].w : SERVICES[k].d });
 
-  // Isolati di un quartiere. side: 1 est del viale, -1 ovest. c = colonna 0..3, k = fila (0 da y=304).
+  // Isolati di un quartiere. side: 1 est del viale, -1 ovest. c = colonna 1..4, k = fila (0 da y=304).
   // La colonna 0 è divisa: 6 celle verso il viale ('V'), 6 verso la strada interna ('I').
-  const COLS = { V: [16, 6], I: [64, 6], 1: [128, 12], 2: [240, 12], 3: [352, 12] };
-  const rowLo = k => 304 + 432 * Math.floor(k / 2) + (k % 2 ? 224 : 12);
+  const COLS = { V: [16, 6], I: [68, 6], 1: [132, 12], 2: [244, 12], 3: [356, 12], 4: [468, 12] };
+  const rowLo = k => 304 + 432 * Math.floor(k / 2) + (k % 2 ? 228 : 12);
   // part: 'all' 24 celle · 'main' 18 celle · 'front' 6 celle sul corso (sotto nelle file pari, sopra nelle dispari)
   function lot(z, side, c, k, part) {
     const x0 = COLS[c][0], w = COLS[c][1], x = side > 0 ? x0 : -x0 - w * 8, y = rowLo(k), odd = k % 2;
-    if (part === 'front') return Z(z, x, odd ? y + 148 : y, w, 6);
+    if (part === 'front') return Z(z, x, odd ? y + 144 : y, w, 6);
     if (part === 'main') return Z(z, x, odd ? y : y + 48, w, 18);
     return Z(z, x, y, w, 24);
   }
@@ -1046,123 +1049,123 @@ const GUIDE = (function () {
   const STEPS = [
     { m: 0, title: 'Il primo incrocio',
       why: 'Si parte piccoli: una strada dallo svincolo e due file di case. Il primo incrocio sta a 304 m dall\'autostrada, così le code dello svincolo non arrivano in città.',
-      roads: [V('Viale', 0, 0, 520, 'medium', { viale: true }), H('Corso Primo', 304, 0, 232, 'medium'),
-        V('Via Uno', 120, 304, 520, 'small'), V('Via Due', 232, 304, 520, 'small'), H('Traversa', 520, 0, 232, 'small')],
+      roads: [V('Viale', 0, 0, 520, 'medium', { viale: true }), H('Corso Primo', 304, 0, 236, 'medium'),
+        V('Via Due', 236, 304, 520, 'small'), H('Traversa', 520, 0, 236, 'medium'), V('Via Uno', 124, 304, 520, 'small')],
       zones: [lot('LOW', 1, 'I', 0), lot('LOW', 1, 1, 0, 'main'), lot('COM', 1, 1, 0, 'front')], services: [], lines: [],
       todo: ['Elettricità: una turbina eolica o la piccola centrale a carbone, sottovento', 'Acqua: pompa a monte o su falda. Scarico fognario a valle, lontano dalla presa'],
-      tip: 'Lascia vuote le 6 celle lungo il Viale: gli edifici nascono a filo strada e tra poco il Viale si allarga.',
+      tip: 'Lascia vuote le 6 celle lungo il Viale: gli edifici nascono a filo strada e tra poco il Viale si allarga. La striscia da una cella che resta al centro è lo spazio per farlo.',
       next: 'Le prime case sono abitate e la domanda industriale (barra gialla) è alta.' },
 
     { m: 0, title: 'I primi posti di lavoro',
       why: 'Chi arriva cerca lavoro. L\'industria va sottovento e a circa 300 m dalle case future, ma se ne zonizza solo un pezzo: troppi posti vuoti non aiutano.',
-      roads: [H('Corso Primo, lato industria', 304, -880, 0, 'medium'), V('Via Officine', -768, 304, 600, 'small'),
-        V('Via Magazzini', -880, 304, 600, 'small'), H('Traversa Officine', 600, -880, -768, 'small')],
-      zones: [Z('IND', -872, 316, 12, 8)], services: [], lines: [],
+      roads: [H('Corso Primo, lato industria', 304, -876, 0, 'medium'), V('Via Magazzini', -876, 304, 596, 'small'),
+        H('Traversa Officine', 596, -876, -764, 'small'), V('Via Officine', -764, 304, 596, 'small')],
+      zones: [Z('IND', -868, 316, 12, 8)], services: [], lines: [],
       tip: 'Controlla la freccia del vento nel gioco: se soffia dall\'altra parte, inverti il lato nelle opzioni avanzate.',
       next: 'Le fabbriche hanno assunto e torna alta la domanda residenziale (barra verde).' },
 
     { m: 0, title: 'Completa il primo quartiere',
-      why: 'Si riempie questo lato del Corso prima di aprire altre zone: strade corte e servizi vicini costano meno.',
-      roads: [H('Corso Primo, prolungamento', 304, 232, 464, 'medium'), V('Via Tre', 344, 304, 520, 'small'),
-        V('Via Est', 464, 304, 520, 'medium'), H('Traversa', 520, 232, 464, 'small')],
-      zones: [lot('LOW', 1, 2, 0), lot('LOW', 1, 3, 0), Z('IND', -872, 380, 12, 12)], services: [], lines: [],
+      why: 'Si riempie questo lato del Corso prima di aprire altre zone: strade corte e servizi vicini costano meno. Prima il perimetro, poi le due strade interne: ne escono tre isolati.',
+      roads: [H('Corso Primo, prolungamento', 304, 236, 576, 'medium'), V('Via Parco', 576, 304, 520, 'medium'),
+        H('Traversa', 520, 236, 576, 'medium'), V('Via Tre', 348, 304, 520, 'small'), V('Via Quattro', 460, 304, 520, 'small')],
+      zones: [lot('LOW', 1, 2, 0), lot('LOW', 1, 3, 0), lot('LOW', 1, 4, 0), Z('IND', -868, 380, 12, 12)], services: [], lines: [],
       next: 'Hai raggiunto la milestone 1 (Tiny Village).' },
 
     { m: 1, title: 'Primi servizi e Viale largo',
       why: 'Con la milestone 1 arrivano sanità e rifiuti. Con i primi punti sviluppo compra le strade grandi e allarga subito il Viale, finché lungo i bordi non c\'è nulla.',
       roads: [], upgrade: { viale: 'large' },
       zones: [Z('COM', 16, 404, 6, 13)],
-      services: [S('CLIN', 16, 316, true), S('LAND', -1008, 320, true), S('CEM', -704, 316)], lines: [],
+      services: [S('CLIN', 16, 316, true), S('LAND', -1004, 320, true), S('CEM', -700, 316)], lines: [],
       todo: ['Disegna l\'area della discarica dal lato opposto alle case'],
       tip: 'Il cimitero sta nella fascia libera tra case e industria: lì l\'inquinamento non dà fastidio a nessuno.',
       next: 'La domanda residenziale è di nuovo alta e il bilancio regge i nuovi servizi.' },
 
     { m: 1, title: 'Case a schiera',
       why: 'Più famiglie sullo stesso terreno. Il quartiere si chiude con un secondo Corso, da cui la città crescerà allontanandosi dall\'autostrada.',
-      roads: [V('Viale', 0, 520, 736, 'large', { viale: true }), V('Via Uno', 120, 520, 736, 'small'), V('Via Due', 232, 520, 736, 'small'),
-        V('Via Tre', 344, 520, 736, 'small'), V('Via Est', 464, 520, 736, 'medium'), H('Corso Secondo', 736, 0, 464, 'medium')],
-      zones: [lot('ROW', 1, 'I', 1), lot('ROW', 1, 1, 1, 'main'), lot('COM', 1, 1, 1, 'front'), lot('ROW', 1, 2, 1), lot('LOW', 1, 3, 1), Z('IND', -872, 476, 12, 14)], services: [], lines: [],
+      roads: [V('Viale', 0, 520, 736, 'large', { viale: true }), H('Corso Secondo', 736, 0, 576, 'medium'), V('Via Parco', 576, 520, 736, 'medium'),
+        V('Via Uno', 124, 520, 736, 'small'), V('Via Due', 236, 520, 736, 'small'), V('Via Tre', 348, 520, 736, 'small'), V('Via Quattro', 460, 520, 736, 'small')],
+      zones: [lot('ROW', 1, 'I', 1), lot('ROW', 1, 1, 1, 'main'), lot('COM', 1, 1, 1, 'front'), lot('ROW', 1, 2, 1, 'main'), lot('COM', 1, 2, 1, 'front'), lot('LOW', 1, 3, 1), lot('LOW', 1, 4, 1), Z('IND', -868, 476, 12, 14)], services: [], lines: [],
       next: 'Hai raggiunto la milestone 2 (Small Village).' },
 
     { m: 2, title: 'La scuola elementare',
       why: 'Ora ci sono bambini. La scuola è profonda 8 celle, più di un lotto: le serve un isolato suo. Attorno arrivano le prime palazzine.',
-      roads: [V('Via Scuola', -120, 304, 520, 'small'), V('Via Ponente', -232, 304, 520, 'small'), H('Traversa Ovest', 520, -232, 0, 'small')],
-      zones: [Z('MED', -112, 316, 6, 12), Z('ROW', -112, 412, 6, 12), Z('COM', -64, 316, 6, 12), Z('PARK', -224, 316, 4, 24)],
-      services: [S('EDU1', -192, 316, true)], lines: [],
+      roads: [H('Traversa Scuole', 520, -236, 0, 'medium'), V('Via Licei', -236, 304, 520, 'small'), V('Via Scuola', -124, 304, 520, 'small')],
+      zones: [Z('MED', -116, 316, 6, 12), Z('ROW', -116, 412, 6, 12), Z('COM', -64, 316, 6, 12), Z('PARK', -228, 316, 4, 24)],
+      services: [S('EDU1', -196, 316, true)], lines: [],
       tip: 'Il verde accanto alla scuola resta libero per le sue estensioni.',
       next: 'L\'elementare ha studenti e c\'è domanda di istruzione superiore.' },
 
     { m: 2, title: 'La scuola superiore',
       why: 'È un edificio da 22 × 16 celle: occupa due isolati, quindi qui la strada in mezzo non si costruisce. Costa molto: aspetta che servano davvero i posti.',
-      roads: [V('Via Ovest', -464, 304, 520, 'medium'), H('Traversa Ovest', 520, -464, -232, 'small'),
-        V('Via Officine', -768, 600, 888, 'small'), V('Via Magazzini', -880, 600, 888, 'small'), H('Traversa Nord', 888, -880, -768, 'small')],
-      zones: [Z('MED', -448, 464, 26, 6), Z('IND', -872, 608, 12, 34)],
-      services: [S('EDU2', -416, 316)], lines: [],
+      roads: [V('Via Ospedale', -464, 304, 520, 'medium'), H('Traversa Scuole', 520, -464, -236, 'medium'),
+        V('Via Magazzini', -876, 596, 884, 'small'), H('Traversa Fonderie', 884, -876, -764, 'small'), V('Via Officine', -764, 596, 884, 'small')],
+      zones: [Z('MED', -452, 460, 26, 6), Z('IND', -868, 604, 12, 34)],
+      services: [S('EDU2', -420, 316)], lines: [],
       next: 'Hai raggiunto la milestone 3 (Large Village).' },
 
     { m: 3, title: 'Pompieri e polizia',
       why: 'Le caserme mandano veicoli, quindi stanno sul Viale: da qui raggiungono ogni quartiere senza passare dalle strade interne.',
-      roads: [V('Via Scuola', -120, 520, 736, 'small'), V('Via Ponente', -232, 520, 736, 'small'), V('Via Quattro', -344, 520, 736, 'small'),
-        V('Via Ovest', -464, 520, 736, 'medium'), H('Corso Secondo', 736, -464, 0, 'medium')],
-      zones: [Z('ROW', -112, 528, 5, 24), lot('ROW', -1, 1, 1, 'main'), lot('COM', -1, 1, 1, 'front'), lot('ROW', -1, 2, 1, 'main'), lot('COM', -1, 2, 1, 'front'), lot('LOW', -1, 3, 1)],
-      services: [S('POL', -72, 528, true), S('FIRE', -56, 632, true)], lines: [],
+      roads: [H('Corso Secondo', 736, -464, 0, 'medium'), V('Via Ospedale', -464, 520, 736, 'medium'),
+        V('Via Scuola', -124, 520, 736, 'small'), V('Via Licei', -236, 520, 736, 'small'), V('Via Mulino', -348, 520, 736, 'small')],
+      zones: [Z('ROW', -116, 532, 5, 24), lot('ROW', -1, 1, 1, 'main'), lot('COM', -1, 1, 1, 'front'), lot('ROW', -1, 2, 1, 'main'), lot('COM', -1, 2, 1, 'front'), lot('LOW', -1, 3, 1)],
+      services: [S('POL', -72, 532, true), S('FIRE', -56, 636, true)], lines: [],
       next: 'Hai raggiunto la milestone 4 (Grand Village).' },
 
     { m: 4, title: 'Autobus, uffici e terzo quartiere',
       why: 'La città è abbastanza grande per il primo autobus: collega case, scuole e industria. Gli uffici riempiono i lotti lasciati liberi sul Viale.',
-      roads: [V('Viale', 0, 736, 952, 'large', { viale: true }), V('Via Uno', 120, 736, 952, 'small'), V('Via Due', 232, 736, 952, 'small'),
-        V('Via Tre', 344, 736, 952, 'small'), V('Via Est', 464, 736, 952, 'medium'), H('Traversa Nord', 952, 0, 464, 'small')],
-      zones: [Z('OFF', -64, 412, 6, 12), lot('OFF', 1, 'V', 1), lot('MED', 1, 'I', 2), lot('MED', 1, 1, 2, 'main'), lot('COM', 1, 1, 2, 'front'), lot('LOWR', 1, 2, 2, 'main'), lot('COM', 1, 2, 2, 'front'), lot('PARK', 1, 3, 2)],
-      services: [S('BUSD', -720, 220)],
-      lines: [{ n: 'Bus 1', t: 'bus', p: [[-880, 304], [0, 304], [0, 736], [464, 736], [464, 304], [0, 304]], s: [[-824, 304], [-344, 304], [0, 420], [0, 640], [232, 736], [464, 520], [232, 304]] }],
+      roads: [V('Viale', 0, 736, 952, 'large', { viale: true }), H('Traversa Parco', 952, 0, 576, 'medium'), V('Via Parco', 576, 736, 952, 'medium'),
+        V('Via Uno', 124, 736, 952, 'small'), V('Via Due', 236, 736, 952, 'small'), V('Via Tre', 348, 736, 952, 'small'), V('Via Quattro', 460, 736, 952, 'small')],
+      zones: [Z('OFF', -64, 412, 6, 12), lot('OFF', 1, 'V', 1), lot('MED', 1, 'I', 2), lot('MED', 1, 1, 2, 'main'), lot('COM', 1, 1, 2, 'front'), lot('LOWR', 1, 2, 2, 'main'), lot('COM', 1, 2, 2, 'front'), lot('ROW', 1, 3, 2), lot('PARK', 1, 4, 2)],
+      services: [S('BUSD', -716, 220)],
+      lines: [{ n: 'Bus 1', t: 'bus', p: [[-876, 304], [0, 304], [0, 736], [576, 736], [576, 304], [0, 304]], s: [[-824, 304], [-344, 304], [0, 420], [0, 640], [292, 736], [576, 520], [292, 304]] }],
       todo: ['Crea un distretto per ogni quartiere: servirà per tasse e policy'],
       next: 'Hai raggiunto la milestone 5 (Tiny Town).' },
 
     { m: 5, title: 'La via mista',
       why: 'Le zone miste mettono i negozi sotto le case. Lungo il Viale, vicino alle fermate, la gente può fare la spesa a piedi.',
-      roads: [V('Viale', 0, 952, 1168, 'large', { viale: true }), V('Via Uno', 120, 952, 1168, 'small'), V('Via Due', 232, 952, 1168, 'small'),
-        V('Via Tre', 344, 952, 1168, 'small'), V('Via Est', 464, 952, 1168, 'medium'), H('Corso Terzo', 1168, 0, 464, 'medium')],
-      zones: [lot('MIX', 1, 'V', 2), lot('MIX', 1, 'V', 3), lot('MED', 1, 'I', 3), lot('MED', 1, 1, 3, 'main'), lot('COM', 1, 1, 3, 'front'), lot('OFF', 1, 2, 3), Z('MED', 352, 1040, 12, 14)],
-      services: [S('POST', 388, 960, true)], lines: [],
+      roads: [V('Viale', 0, 952, 1168, 'large', { viale: true }), H('Corso Terzo', 1168, 0, 576, 'medium'), V('Via Parco', 576, 952, 1168, 'medium'),
+        V('Via Uno', 124, 952, 1168, 'small'), V('Via Due', 236, 952, 1168, 'small'), V('Via Tre', 348, 952, 1168, 'small'), V('Via Quattro', 460, 952, 1168, 'small')],
+      zones: [lot('MIX', 1, 'V', 2), lot('MIX', 1, 'V', 3), lot('MED', 1, 'I', 3), lot('MED', 1, 1, 3, 'main'), lot('COM', 1, 1, 3, 'front'), lot('OFF', 1, 2, 3), lot('MED', 1, 3, 3), Z('MED', 468, 1052, 12, 13)],
+      services: [S('POST', 500, 964, true)], lines: [],
       next: 'I camion passano in città, oppure hai raggiunto la milestone 6 (Boom Town).' },
 
     { m: 6, title: 'Lo svincolo dei camion',
       why: 'L\'industria riceve il suo svincolo e si allarga. Le merci entrano ed escono senza attraversare i quartieri.',
-      roads: [V('Raccordo industriale', -880, 0, 304, 'medium', { ramp: true }), V('Via Depositi', -992, 600, 888, 'small'),
-        H('Traversa Depositi', 600, -992, -880, 'small'), H('Traversa Nord', 888, -992, -880, 'small')],
-      zones: [Z('IND', -984, 608, 12, 34)], services: [], lines: [],
+      roads: [V('Raccordo industriale', -876, 0, 304, 'medium', { ramp: true }), H('Traversa Depositi', 596, -988, -876, 'small'),
+        V('Via Depositi', -988, 596, 884, 'small'), H('Traversa Fonderie', 884, -988, -876, 'small')],
+      zones: [Z('IND', -980, 604, 12, 34)], services: [], lines: [],
       todo: ['Attiva il divieto di traffico pesante nei distretti residenziali'],
       next: 'Hai raggiunto la milestone 8 (Big Town). Nella 7 non serve costruire: sistema traffico e bilancio.' },
 
     { m: 8, title: 'Il centro',
       why: 'Le torri vanno su terreno nuovo, accanto al Viale e agli autobus. I quartieri vecchi restano come sono: cambiare zona farebbe ripartire gli edifici dal livello 1.',
-      roads: [V('Via Scuola', -120, 736, 1168, 'small'), V('Via Ponente', -232, 736, 1168, 'small'), V('Via Quattro', -344, 736, 1168, 'small'),
-        V('Via Ovest', -464, 736, 1168, 'medium'), H('Traversa Centro', 952, -464, 0, 'small'), H('Corso Terzo', 1168, -464, 0, 'medium')],
+      roads: [H('Corso Terzo', 1168, -464, 0, 'medium'), V('Via Ospedale', -464, 736, 1168, 'medium'), H('Traversa Centro', 952, -464, 0, 'medium'),
+        V('Via Scuola', -124, 736, 1168, 'small'), V('Via Licei', -236, 736, 1168, 'small'), V('Via Mulino', -348, 736, 1168, 'small')],
       zones: [lot('OFF', -1, 'V', 2), lot('OFF', -1, 'V', 3), lot('HIGH', -1, 'I', 2), lot('HIGH', -1, 1, 2), lot('OFF', -1, 2, 2), lot('MIX', -1, 'I', 3), lot('HIGH', -1, 1, 3), lot('OFF', -1, 2, 3), lot('MED', -1, 3, 3)],
-      services: [S('HOSP', -452, 752, true)],
+      services: [S('HOSP', -452, 748, true)],
       lines: [{ n: 'Tram', t: 'tram', p: [[0, 304], [0, 1168]], s: [[0, 304], [0, 520], [0, 736], [0, 952], [0, 1168]] }],
       todo: ['Tram sul Viale, se lo hai già sbloccato: altrimenti una seconda linea di autobus'],
       next: 'Hai raggiunto la milestone 10 (Small City).' },
 
     { m: 10, title: 'Uffici e negozi in altezza',
       why: 'Il centro si allunga sul Viale con le densità più alte. I posti di lavoro arrivano dove passa già il tram.',
-      roads: [V('Viale', 0, 1168, 1384, 'large', { viale: true }), V('Via Uno', 120, 1168, 1384, 'small'), V('Via Due', 232, 1168, 1384, 'small'),
-        V('Via Scuola', -120, 1168, 1384, 'small'), V('Via Ponente', -232, 1168, 1384, 'small'), H('Traversa Alta', 1384, -232, 232, 'small')],
+      roads: [V('Viale', 0, 1168, 1384, 'large', { viale: true }), H('Traversa Alta', 1384, -236, 236, 'medium'),
+        V('Via Due', 236, 1168, 1384, 'small'), V('Via Licei', -236, 1168, 1384, 'small'), V('Via Uno', 124, 1168, 1384, 'small'), V('Via Scuola', -124, 1168, 1384, 'small')],
       zones: [lot('OFFH', 1, 'V', 4), lot('OFFH', -1, 'V', 4), lot('COMH', 1, 'I', 4), lot('COMH', -1, 'I', 4), lot('HIGH', 1, 1, 4), lot('HIGH', -1, 1, 4)],
       services: [], lines: [{ n: 'Tram', t: 'tram', p: [[0, 1168], [0, 1384]], s: [[0, 1384]] }],
       next: 'L\'area iniziale è quasi piena e hai permessi di espansione da spendere.' },
 
-    { m: 11, title: 'Un quartiere oltre Via Est', tiles: true,
-      why: 'Si comprano caselle e si ripete lo stesso schema oltre Via Est. L\'università ha bisogno di 40 × 28 celle: meglio darle un quartiere intero.',
-      roads: [H('Corso Primo, prolungamento', 304, 464, 928, 'medium'), V('Via Cinque', 584, 304, 736, 'small'), V('Via Sei', 696, 304, 736, 'small'),
-        V('Via Sette', 808, 304, 736, 'small'), V('Via Levante', 928, 304, 1168, 'medium'), H('Traversa Levante', 520, 464, 928, 'small'),
-        H('Corso Secondo, prolungamento', 736, 464, 928, 'medium'), H('Corso Terzo, prolungamento', 1168, 464, 928, 'medium')],
-      zones: [Z('ROW', 480, 316, 12, 24), Z('ROW', 592, 316, 12, 24), Z('MED', 704, 316, 12, 24), Z('LOW', 816, 316, 12, 24),
-        Z('MED', 480, 528, 12, 24), Z('MIX', 592, 528, 12, 24), Z('OFFH', 704, 528, 12, 24), Z('LOW', 816, 528, 12, 24)],
-      services: [S('UNI', 536, 748)],
-      lines: [{ n: 'Metro', t: 'metro', p: [[0, 1184], [696, 1184], [696, 736]], s: [[0, 1184], [696, 1184], [696, 736]] }],
+    { m: 11, title: 'Un quartiere oltre Via Parco', tiles: true,
+      why: 'Si comprano caselle e si ripete lo stesso schema oltre Via Parco. L\'università ha bisogno di 40 × 28 celle: meglio darle un quartiere intero.',
+      roads: [H('Corso Primo, prolungamento', 304, 576, 1032, 'medium'), H('Corso Secondo, prolungamento', 736, 576, 1032, 'medium'), H('Corso Terzo, prolungamento', 1168, 576, 1032, 'medium'),
+        V('Via Ateneo', 1032, 304, 1168, 'medium'), H('Traversa Ateneo', 520, 576, 1032, 'medium'),
+        V('Via Cinque', 692, 304, 736, 'small'), V('Via Sei', 804, 304, 736, 'small'), V('Via Sette', 916, 304, 736, 'small')],
+      zones: [Z('ROW', 588, 316, 12, 24), Z('ROW', 700, 316, 12, 24), Z('MED', 812, 316, 12, 24), Z('LOW', 924, 316, 12, 24),
+        Z('MED', 588, 532, 12, 24), Z('MIX', 700, 532, 12, 24), Z('OFFH', 812, 532, 12, 24), Z('LOW', 924, 532, 12, 24)],
+      services: [S('UNI', 644, 748)],
+      lines: [{ n: 'Metro', t: 'metro', p: [[0, 1184], [804, 1184], [804, 736]], s: [[0, 1184], [804, 1184], [804, 736]] }],
       todo: ['Metro tra centro e università, se l\'hai sbloccata: scegli tu la profondità'],
-      next: 'Da qui ripeti lo schema: corsi ogni 432 m, strade interne a 112 m, servizi sul Viale.' }
+      next: 'Da qui ripeti lo schema: prima il perimetro, corsi ogni 432 m, strade interne a 112 m, servizi sul Viale.' }
   ];
 
   // ---- stato cumulato al passo i
@@ -1218,14 +1221,14 @@ const GUIDE = (function () {
   const NEW = '#e8c26a';
 
   // ---- stato, salvato nel browser quando è permesso
-  let S = { step: 0, view: 'zone', side: 0, flip: 0, unit: 'm', done: {} };
+  let S = { v: 2, step: 0, view: 'zone', side: 0, flip: 0, unit: 'm', done: {} };
   try {
     const o = JSON.parse(localStorage.getItem(KEY)) || {};
     if (Number.isInteger(o.step)) S.step = Math.min(LAST, Math.max(0, o.step));
     if (['zone', 'strade', 'servizi', 'trasporti'].includes(o.view)) S.view = o.view;
     if ([0, 1, 2, 3].includes(o.side)) S.side = o.side;
     S.flip = o.flip ? 1 : 0; S.unit = o.unit === 'c' ? 'c' : 'm';
-    if (o.done && typeof o.done === 'object') S.done = o.done;
+    if (o.v === 2 && o.done && typeof o.done === 'object') S.done = o.done;   // le spunte valgono solo per questa versione dei passi
   } catch (e) { /* memoria del browser non disponibile: la guida funziona lo stesso */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* idem */ } };
 
@@ -1236,7 +1239,7 @@ const GUIDE = (function () {
     for (let k = 0; k < S.side; k++) q = [-q[1], q[0]];
     return q;
   }
-  const len = m => S.unit === 'c' ? m / 8 + ' c' : m + ' m';
+  const len = m => S.unit === 'c' ? (m / 8).toLocaleString('it-IT') + ' c' : m + ' m';
   const el = (t, a, parent, txt) => {
     const e = document.createElementNS(NS, t);
     Object.keys(a).forEach(k => e.setAttribute(k, a[k]));
@@ -1299,7 +1302,7 @@ const GUIDE = (function () {
       const n = s.step === cur || s.up === cur;
       const col = v === 'strade' ? RCOL[s.t] : n && v === 'zone' ? '#a79a72' : '#565f64';
       tip(line(s.a, s.b, { stroke: col, 'stroke-width': WIDTH[s.t], 'stroke-linecap': 'square', opacity: v === 'strade' && !n ? 0.65 : 1 }),
-        s.name + ' · ' + RNAME[s.t] + ' · ' + s.len + ' m (' + s.len / 8 + ' celle)');
+        s.name + ' · ' + RNAME[s.t] + ' · ' + s.len + ' m (' + (s.len / 8).toLocaleString('it-IT') + ' celle)');
     });
     [[0, 0]].concat(st.roads.filter(r => r.ramp).map(r => r.a)).forEach(p => {
       const q = P(p[0], p[1]); tip(el('circle', { cx: q[0], cy: q[1], r: 30, fill: '#0b0d0e', stroke: '#8d979c', 'stroke-width': 8 }), 'Svincolo');
@@ -1386,7 +1389,7 @@ const GUIDE = (function () {
     const i = S.step, s = STEPS[i], c = $('gCard'), t = GUIDE.totals(i);
     const mk = (tag, cls, txt, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; (parent || c).appendChild(e); return e; };
     c.textContent = ''; c.scrollTop = 0;
-    mk('div', 'g-meta', 'Passo ' + (i + 1) + ' di ' + (LAST + 1) + ' · milestone ' + s.m + (s.tiles ? ' · compra prima le caselle oltre Via Est' : ''));
+    mk('div', 'g-meta', 'Passo ' + (i + 1) + ' di ' + (LAST + 1) + ' · milestone ' + s.m + (s.tiles ? ' · compra prima le caselle oltre Via Parco' : ''));
     mk('h3', '', s.title); mk('p', '', s.why);
     items(i).forEach(g => {
       mk('h4', '', g[0]);

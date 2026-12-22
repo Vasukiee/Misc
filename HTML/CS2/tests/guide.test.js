@@ -25,10 +25,27 @@ test('ogni passo ha perché, segnale per proseguire e qualcosa da fare', () => G
   assert(s.title && s.why && s.next, s.title);
   assert(s.roads.length + s.zones.length + s.services.length > 0, s.title);
 }));
-test('strade dritte, ogni tratto tra due incroci è un multiplo di 8 m', () => all((st, i) => {
+// larghezza con cui la strada nasce: il Viale parte medio, le celle si contano da lì
+const born = r => r.viale ? 12 : HALF[r.t];
+test('tra due strade parallele c\'è un numero intero di celle, contate dal bordo', () => all((st, i) => {
   st.roads.forEach(r => assert(r.a[0] === r.b[0] || r.a[1] === r.b[1], show(r)));
-  G.segments(i).forEach(s => assert(s.len > 0 && s.len % 8 === 0, i + ' ' + show(s)));
+  G.segments(i).forEach(s => {
+    const ax = s.a[0] === s.b[0] ? 1 : 0;
+    const half = p => Math.max(...st.roads.filter(r => !r.ramp && (r.a[0] === r.b[0] ? 1 : 0) !== ax && r.a[ax] === p[ax] && p[1 - ax] >= Math.min(r.a[1 - ax], r.b[1 - ax]) && p[1 - ax] <= Math.max(r.a[1 - ax], r.b[1 - ax])).map(born));
+    const ends = [s.a, s.b];
+    if (ends.some(p => p[1] === 0)) return assert(s.len % 8 === 0, show(s));      // tratto dallo svincolo
+    assert.strictEqual((s.len - half(s.a) - half(s.b)) % 8, 0, i + ' ' + show(s));
+  });
 }));
+test('misure viste nel gioco: 124 dal Viale, 112 tra le interne, 116 alla strada media, 216 tra le traverse', () => {
+  const L = n => G.segments(2).filter(s => s.name.startsWith(n) && s.a[0] >= 0).map(s => s.len);
+  assert.deepStrictEqual([...L('Corso Primo')].sort(), [112, 112, 112, 116, 124]);
+  assert.deepStrictEqual([...new Set(L('Via Tre'))], [216]);
+});
+test('nel perimetro del passo 3 ci sono tre isolati pieni', () => {
+  const z = G.STEPS[2].zones.filter(q => q.z === 'LOW');
+  assert.strictEqual(z.length, 3); z.forEach(q => assert(q.w === 12 && q.h === 24));
+});
 test('nessun tratto sotto i 100 m', () => all((st, i) => G.segments(i).forEach(s => assert(s.len >= 100, i + ' ' + show(s)))));
 test('zone ed edifici a celle intere', () => all(st => st.zones.concat(st.services).forEach(q =>
   assert(Number.isInteger(q.w) && Number.isInteger(q.h) && q.w > 0 && q.h > 0, show(q)))));
