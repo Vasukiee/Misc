@@ -20,7 +20,7 @@
     --warn: #c8904a;
     --bad:  #c85050;
 
-    /* Zone (stessi colori usati nel pianificatore) */
+    /* Zone (schemi delle sezioni sotto) */
     --zone-com: #34506b;
     --zone-off: #4a3a5c;
     --zone-mix: #2f5a5a;
@@ -34,10 +34,9 @@
 
     --srv-edu: #5c6b54;
     --srv-fire: #8c5a45;
-    --srv-pol: #455a6b;
     --srv-med: #7a6368;
     --srv-post: #7a7452;
-    --srv-death: #8a8f91;
+
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,8 +48,8 @@
     font-family: 'Space Mono', monospace;
     font-size: 14px;
     line-height: 1.6;
-    padding: 24px 16px;
-    max-width: 1200px;
+    padding: 16px;
+    max-width: 1320px;
     margin: 0 auto;
   }
 
@@ -59,12 +58,12 @@
   .header {
     border-left: 8px solid var(--accent2);
     border-bottom: 1px solid var(--border);
-    padding: 16px 20px;
-    margin-bottom: 32px;
+    padding: 10px 20px;
+    margin-bottom: 16px;
     background: linear-gradient(90deg, rgba(148,139,118,0.05) 0%, transparent 100%);
   }
-  .header h1 { font-size: 2.8rem; font-weight: 800; letter-spacing: 0.1em; color: var(--accent3); text-transform: uppercase; }
-  .header p  { color: var(--accent); font-size: 0.9rem; margin-top: 8px; letter-spacing: 0.05em; }
+  .header h1 { font-size: 2rem; line-height: 1.3; font-weight: 800; letter-spacing: 0.1em; color: var(--accent3); text-transform: uppercase; }
+  .header p  { color: var(--accent); font-size: 0.8rem; margin-top: 2px; }
   .header span { color: var(--accent2); }
 
   .section {
@@ -160,48 +159,25 @@
   .btn.active { background: var(--border); color: var(--accent3) !important; border-color: var(--accent); }
   .btn.primary { border-color: var(--accent2); color: var(--accent2); }
 
-  .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 20px; }
-  .sl { display: flex; flex-direction: column; gap: 2px; font-size: 0.78rem; }
-  .sl .sl-top { display: flex; justify-content: space-between; color: var(--muted); }
-  .sl .sl-top b { color: var(--accent3); }
   input[type=range] { width: 100%; -webkit-appearance: none; appearance: none; background: transparent; }
   input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 18px; width: 8px; background: var(--accent2); cursor: pointer; margin-top: -7px; border: 1px solid #000; }
   input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: var(--muted); }
   input[type=range]::-moz-range-thumb { height: 18px; width: 8px; background: var(--accent2); border: 1px solid #000; border-radius: 0; }
   input[type=range]::-moz-range-track { height: 4px; background: var(--muted); }
 
-  .seed-box { display: flex; gap: 6px; align-items: center; font-size: 0.78rem; color: var(--muted); }
-  .seed-box input {
-    width: 90px; background: #0d0e10; border: 1px solid var(--muted); color: var(--accent3);
-    font-family: 'Space Mono', monospace; padding: 4px 6px; font-size: 0.8rem;
-  }
   select {
     background: #0d0e10; border: 1px solid var(--muted); color: var(--accent3);
     font-family: 'Space Mono', monospace; padding: 4px 6px; font-size: 0.8rem;
   }
 
   .map-wrap { position: relative; width: 100%; border: 1px solid var(--border); box-shadow: 4px 4px 0px rgba(0,0,0,0.5); background: #090a0b; }
-  .map-wrap canvas { display: block; width: 100%; touch-action: none; cursor: grab; }
-  .map-wrap canvas.dragging { cursor: grabbing; }
-  .seg-tip { position: absolute; pointer-events: none; background: rgba(9,10,11,0.92); border: 1px solid #c8904a; color: #e8e2cc; font: 11px 'Space Mono', monospace; padding: 4px 7px; white-space: nowrap; display: none; z-index: 3; }
+  .map-wrap canvas { display: block; width: 100%; }
   .map-tools { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
   .map-tools .btn { padding: 2px 8px; font-size: 0.9rem; background: rgba(13,14,16,0.85); }
-  .map-hint { position: absolute; left: 8px; bottom: 6px; font-size: 0.68rem; color: var(--muted); pointer-events: none; }
 
-  .plan-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
-  .info-panel { background: #090a0b; border: 1px solid var(--border); padding: 14px; font-size: 0.8rem; display: flex; flex-direction: column; gap: 10px; }
-  .info-panel h4 { font-size: 0.95rem; color: var(--accent3); border-bottom: 1px dashed var(--muted); padding-bottom: 4px; }
-  .kv { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--border); padding: 3px 0; }
-  .kv span:last-child { color: var(--accent3); font-weight: bold; text-align: right; }
-  .tips { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-  .tips li { padding-left: 12px; border-left: 2px solid var(--muted); }
-  .tips li.t-bad { border-left-color: var(--bad); }
-  .tips li.t-warn { border-left-color: var(--warn); }
-  .tips li.t-good { border-left-color: var(--good); }
 
   .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.75rem; background: #0c0d0f; padding: 12px; border: 1px solid var(--border); }
   .legend-item { display: flex; align-items: center; gap: 6px; color: #999; }
-  .legend-sep { width: 100%; height: 2px; }
   .sw { width: 12px; height: 12px; display: inline-block; }
   .sw-line { width: 18px; display: inline-block; }
 
@@ -213,7 +189,6 @@
 
   code { color: var(--accent3); }
 
-  @media (max-width: 900px) { .plan-layout { grid-template-columns: 1fr; } }
   @media (max-width: 600px) {
     .grid-zone { grid-template-columns: 1fr; }
     .header h1 { font-size: 1.9rem; }
@@ -221,6 +196,60 @@
     th { font-size: 0.75rem; letter-spacing: 0.04em; }
     table { word-break: break-word; }
     body { padding: 16px 12px; }
+  }
+
+  /* Guida passo per passo */
+  .g-body { gap: 12px; }
+  .g-bar { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; }
+  .g-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+  .g-steps button {
+    width: 34px; height: 34px; font: bold 0.8rem 'Space Mono', monospace; cursor: pointer;
+    background: #0d0e10; color: var(--text); border: 1px solid var(--border);
+  }
+  .g-steps button.done { background: #22261f; color: #b9c4ae; }
+  .g-steps button[aria-current] { background: var(--accent2); color: #0a0b0c; border-color: var(--accent2); }
+  .g-views { display: flex; flex-wrap: wrap; gap: 4px; }
+  .g-views .btn, .g-nav .btn, .g-adv .btn { color: var(--text); padding: 8px 12px; }
+  .g-main { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 12px; height: max(480px, calc(100vh - 280px)); }
+  .g-map { border: 1px solid var(--border); background: #0b0d0e; min-height: 0; display: flex; flex-direction: column; }
+  .g-canvas { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  .g-canvas svg { position: absolute; inset: 0; }
+  .g-map svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .g-map svg text { font-family: 'Space Mono', monospace; pointer-events: none; }
+  .g-map .map-tools .btn { color: var(--accent3); min-width: 34px; min-height: 34px; }
+  .g-key { border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 6px 10px; font-size: 0.72rem; }
+  .g-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .g-key i { width: 12px; height: 12px; display: inline-block; }
+  .g-card { border: 1px solid var(--border); background: #0c0d0f; display: flex; flex-direction: column; min-height: 0; }
+  .g-scroll { overflow-y: auto; padding: 14px 16px; flex: 1; font-size: 0.82rem; }
+  .g-scroll h3 { font-size: 1.25rem; line-height: 1.3; color: #e2ddcc; margin: 2px 0 8px; }
+  .g-scroll h4 { font-size: 0.9rem; color: var(--accent2); margin: 14px 0 4px; }
+  .g-meta { color: var(--accent2); font-size: 0.75rem; }
+  .g-scroll ul { list-style: none; }
+  .g-scroll li label { display: flex; gap: 8px; padding: 5px 0; cursor: pointer; border-bottom: 1px dashed var(--border); }
+  .g-scroll li label { align-items: flex-start; }
+  .g-scroll li input { margin-top: 4px; accent-color: var(--accent2); flex: none; }
+  .g-scroll li b { color: #d5d8d8; }
+  .g-scroll li small { display: block; font-size: 0.75rem; }
+  .g-scroll li:has(input:checked) label { opacity: 0.55; }
+  .g-tip { margin-top: 12px; padding: 8px 10px; background: #15171a; }
+  .g-next { margin-top: 12px; padding: 10px; border: 1px solid var(--accent2); color: #d8d3c2; }
+  .g-next b { display: block; color: var(--accent2); }
+  .g-sum { margin-top: 12px; font-size: 0.75rem; }
+  .g-nav { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--border); }
+  .g-nav .primary { flex: 1; color: #0a0b0c; background: var(--accent2); }
+  .g-nav .primary:hover { color: #0a0b0c; background: #b3a98f; }
+  .g-nav .btn:disabled { opacity: 0.35; cursor: default; }
+  .g-adv { font-size: 0.8rem; }
+  .g-adv summary { cursor: pointer; color: var(--accent3); padding: 4px 0; }
+  .g-adv p { margin-top: 8px; max-width: 80ch; }
+  .g-opts { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 8px; }
+  #guida :focus-visible { outline: 2px solid #e8c26a; outline-offset: 2px; }
+  @media (max-width: 900px) {
+    .g-main { grid-template-columns: minmax(0, 1fr); height: auto; }
+    .g-map { height: 62vh; min-height: 340px; }
+    .g-scroll { overflow: visible; }
+    .g-steps button { width: 32px; height: 32px; }
   }
 </style>
 </head>
@@ -232,132 +261,55 @@
 </div>
 
 <!-- ============================================================ -->
-<!-- I. PIANIFICATORE A MODULI                                     -->
+<!-- I. GUIDA PASSO PER PASSO                                      -->
 <!-- ============================================================ -->
-<div class="section">
+<div class="section" id="guida">
   <div class="section-header">
     <span class="section-num">I</span>
-    <span class="section-title">Pianificatore a Moduli — Espansione, Reti &amp; Servizi</span>
+    <span class="section-title">Guida passo per passo</span>
   </div>
-  <div class="section-body">
-    <div class="note">
-      <strong>Non un quadrato, ma tanti moduli.</strong> La città è una <strong>maglia di arterie</strong> (anche storta, che segue il terreno). Ogni maglia è un <strong>modulo-quartiere</strong> con la <em>sua</em> griglia locale, il suo orientamento, i suoi servizi e la sua linea bus. Le griglie <strong>non si toccano mai direttamente</strong>: si incontrano solo su un'arteria (la <em>cucitura</em>). I triangoli che avanzano dove due orientamenti si incontrano diventano servizi, parcheggi e parchi. Così puoi aggiungere moduli all'infinito senza che si facciano la guerra.
-    </div>
-
-    <div class="control-group">
-      <span class="ctrl-label">Fase:</span>
-      <button class="btn" data-phase="1" title="Milestone 0–1">1. BORGO · M0–1</button>
-      <button class="btn" data-phase="2" title="Milestone 2–4">2. ESPANSIONE · M2–4</button>
-      <button class="btn" data-phase="3" title="Milestone 5–8">3. CENTRO CITTÀ · M5–8</button>
-      <button class="btn" data-phase="4" title="Milestone 9–11">4. METROPOLI · M9–11</button>
-      <button class="btn" data-phase="5" title="Milestone 12+">5. HUB GLOBALE · M12+</button>
-    </div>
-
-    <div class="control-group">
-      <span class="ctrl-label">Layer:</span>
-      <button class="btn active" data-layer="zones">ZONE</button>
-      <button class="btn active" data-layer="roads">STRADE</button>
-      <button class="btn" data-layer="typeColor">COLORA PER TIPO</button>
-      <button class="btn" data-layer="seams">CUCITURE</button>
-      <button class="btn active" data-layer="services">SERVIZI</button>
-      <button class="btn active" data-layer="bus">BUS</button>
-      <button class="btn active" data-layer="tram">TRAM</button>
-      <button class="btn active" data-layer="metro">METRO / TRENO</button>
-      <button class="btn active" data-layer="park">PARCHEGGI</button>
-      <button class="btn active" data-layer="bike">BICI</button>
-      <button class="btn active" data-layer="busLane">CORSIE BUS</button>
-      <button class="btn active" data-layer="oneway">SENSO UNICO</button>
-      <button class="btn active" data-layer="ped">PEDONALI</button>
-      <button class="btn" data-layer="paid" title="Sosta a pagamento in centro e nei quartieri urbani">SOSTA A PAGAMENTO</button>
-      <button class="btn active" data-layer="traffic" title="Arterie colorate per carico/capacità nell'ora di punta">TRAFFICO</button>
-      <button class="btn active" data-layer="labels">NOMI</button>
-      <button class="btn active" data-layer="dims">QUOTE</button>
-      <button class="btn active" data-layer="len" title="Lunghezza di ogni tratto di strada tra due incroci (avvicina la vista; passa col mouse su una strada per il valore esatto)">LUNGHEZZE</button>
-      <button class="btn primary" id="btn-unit" style="margin-left:auto;">UNITÀ: METRI</button>
-    </div>
-
-    <div class="control-group" style="flex-direction:column; align-items:stretch; gap:12px;">
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <span class="ctrl-label">Città:</span>
-        <button class="btn primary" id="btn-new">⟳ NUOVA CITTÀ</button>
-        <span class="seed-box">SEED <input type="number" id="seedInput" value="1729"></span>
-        <span class="ctrl-label" style="margin-left:8px;">Mappa:</span>
-        <button class="btn" id="btn-hw" title="Lato della mappa dove passa l'autostrada: il borgo nasce lì e la città cresce verso il lato opposto">AUTOSTRADA: SUD</button>
-        <button class="btn" id="btn-wind" title="Lato sottovento: lì va il ramo industriale">INDUSTRIA: OVEST</button>
-        <button class="btn" id="btn-terrain" title="Clicca un modulo per escluderlo (acqua, pendenza) o riattivarlo; trascina un incrocio per seguire il terreno">✎ TERRENO</button>
-        <button class="btn" id="btn-borgo" title="Clicca un modulo lungo l'autostrada per farci nascere il borgo">⌂ SPOSTA BORGO</button>
-        <button class="btn" id="btn-reset" title="Annulla esclusioni, spostamenti e posizione del borgo">RIPRISTINA</button>
-        <button class="btn" id="btn-align" title="Se due moduli vicini hanno quasi lo stesso orientamento, il secondo eredita la griglia del primo (continuità tra quartieri, ma il fronte non è più parallelo)">ALLINEA MODULI: OFF</button>
-      </div>
-      <div id="editHint" style="display:none;font-size:0.8rem;color:var(--accent,#c8904a);"></div>
-      <div class="sliders">
-        <label class="sl"><span class="sl-top">Estensione (moduli per lato) <b id="v-n"></b></span><input type="range" id="sl-n" min="3" max="7" step="1" value="5"></label>
-        <label class="sl"><span class="sl-top">Passo maglia arterie <b id="v-S"></b></span><input type="range" id="sl-S" min="504" max="1000" step="8" value="704"></label>
-        <label class="sl"><span class="sl-top">Organicità (terreno, curve) <b id="v-org"></b></span><input type="range" id="sl-org" min="0" max="100" step="5" value="40"></label>
-        <label class="sl"><span class="sl-top">Tolleranza allineamento <b id="v-tol"></b></span><input type="range" id="sl-tol" min="0" max="20" step="1" value="6"></label>
+  <div class="section-body g-body">
+    <div class="g-bar">
+      <ol class="g-steps" id="gSteps" aria-label="Passi della guida"></ol>
+      <div class="g-views" id="gViews" role="group" aria-label="Cosa mostra la mappa">
+        <button class="btn" data-view="zone">Zone</button>
+        <button class="btn" data-view="strade">Strade</button>
+        <button class="btn" data-view="servizi">Servizi</button>
+        <button class="btn" data-view="trasporti">Trasporti</button>
       </div>
     </div>
-
-    <div class="plan-layout">
-      <div>
-        <div class="map-wrap">
-          <canvas id="planMap" width="800" height="800"></canvas>
-          <div class="seg-tip" id="segTip"></div>
-          <div class="map-tools">
-            <button class="btn" id="z-in" title="Zoom +">+</button>
-            <button class="btn" id="z-out" title="Zoom −">−</button>
-            <button class="btn" id="z-fit" title="Inquadra tutto">⤢</button>
-          </div>
-          <div class="map-hint">trascina = sposta · rotella = zoom · click = seleziona quartiere · mouse su una strada = lunghezza</div>
+    <div class="g-main">
+      <div class="g-map">
+        <div class="g-canvas">
+        <svg id="gMap" role="img" aria-label="Mappa della città al passo corrente"></svg>
+        <div class="map-tools">
+          <button class="btn" id="gIn" aria-label="Ingrandisci">+</button>
+          <button class="btn" id="gOut" aria-label="Riduci">−</button>
+          <button class="btn" id="gFit" aria-label="Inquadra la città" title="Inquadra la città">⤢</button>
+        </div>
+        </div>
+        <div class="g-key" id="gKey"></div>
+      </div>
+      <div class="g-card">
+        <div class="g-scroll" id="gCard" aria-live="polite"></div>
+        <div class="g-nav">
+          <button class="btn" id="gPrev">← Indietro</button>
+          <button class="btn primary" id="gNext">Passo successivo →</button>
         </div>
       </div>
-      <div class="info-panel">
-        <div id="cityInfo"></div>
-        <div id="districtInfo"></div>
+    </div>
+    <details class="g-adv">
+      <summary>Avanzate: adatta alla tua mappa</summary>
+      <div class="g-opts">
+        <label>Autostrada a <select id="gSide"><option value="0">Sud</option><option value="1">Ovest</option><option value="2">Nord</option><option value="3">Est</option></select></label>
+        <label>Industria <select id="gFlip"><option value="0">a sinistra del Viale</option><option value="1">a destra del Viale</option></select></label>
+        <label>Misure in <select id="gUnit"><option value="m">metri</option><option value="c">celle</option></select></label>
+        <button class="btn" id="gReset">Ricomincia da capo</button>
       </div>
-    </div>
-
-    <div class="legend">
-      <div class="legend-item"><span class="sw" style="background:var(--zone-res)"></span>Bassa densità</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-row)"></span>Case a schiera (M1)</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-lowrent)"></span>Low Rent (M4)</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-med)"></span>Media densità (M2)</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-high)"></span>Alta densità (M8)</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-mix)"></span>Misto (M5)</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-com)"></span>Commercio (alta densità M9)</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-off)"></span>Uffici (M4, alta densità M10)</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-ind)"></span>Industria</div>
-      <div class="legend-item"><span class="sw" style="background:var(--zone-park)"></span>Residuo → parco / piazza</div>
-      <div class="legend-item"><span class="sw" style="background:rgba(125,154,106,0.35);outline:1px dashed #7d9a6a"></span>Industria specializzata</div>
-      <div class="legend-item"><span class="sw" style="background:#16181a;outline:1.5px solid #7a6368"></span>Edificio di servizio, ingombro reale in celle</div>
-      <div class="legend-sep"></div>
-      <div class="legend-item"><span class="sw-line" style="height:5px;background:#3a3f44"></span>Grande 6c (32 m)</div>
-      <div class="legend-item"><span class="sw-line" style="height:4px;background:#2c3034"></span>Media 4c (24 m)</div>
-      <div class="legend-item"><span class="sw-line" style="height:2px;background:#24272a"></span>Piccola 2c (16 m)</div>
-      <div class="legend-item"><span class="sw-line" style="height:3px;border-top:3px dashed #7a6368"></span>Tram</div>
-      <div class="legend-item"><span class="sw-line" style="height:2px;border-top:2px dashed #948b76"></span>Bus</div>
-      <div class="legend-item"><span class="sw-line" style="height:3px;background:#526b6b"></span>Metro</div>
-      <div class="legend-item"><span class="sw-line" style="height:3px;border-top:3px dotted #8a7366"></span>Ferrovia</div>
-      <div class="legend-item"><span class="sw-line" style="height:2px;border-top:2px dashed #6db36d"></span>Corsia ciclabile (al posto della sosta)</div>
-      <div class="legend-item"><span class="sw-line" style="height:3px;background:#6db36d"></span>Pista ciclabile autonoma</div>
-      <div class="legend-item"><span class="sw-line" style="height:4px;background:#c85050"></span>Corsia preferenziale bus</div>
-      <div class="legend-item"><span style="color:#a3a8a8">›››</span>Senso unico</div>
-      <div class="legend-item"><span class="sw-line" style="height:3px;border-top:3px dotted #d6cfae"></span>Strada pedonale</div>
-      <div class="legend-sep"></div>
-      <div class="legend-item"><span class="sw-line" style="height:5px;background:rgba(109,179,109,0.6)"></span>Arteria scorrevole</div>
-      <div class="legend-item"><span class="sw-line" style="height:5px;background:rgba(200,144,74,0.8)"></span>Carica (60–90%)</div>
-      <div class="legend-item"><span class="sw-line" style="height:5px;background:rgba(200,80,80,0.9)"></span>Congestionata (&gt;90%)</div>
-      <div class="legend-item"><span class="sw-line" style="height:2px;border-top:2px dashed #c9a85a"></span>Bus tra moduli (B1…)</div>
-      <div class="legend-item"><span class="sw-line" style="height:3px;border-top:3px dashed #b86a6a"></span>Tram (T1…)</div>
-      <div class="legend-sep"></div>
-      <div class="legend-item"><span class="sw-line" style="height:4px;background:var(--good)"></span>Cucitura continua</div>
-      <div class="legend-item"><span class="sw-line" style="height:4px;background:var(--bad)"></span>Cucitura in conflitto (pochi gradi)</div>
-      <div class="legend-item"><span class="sw-line" style="height:4px;background:var(--warn)"></span>Transizione voluta (angolo netto)</div>
-    </div>
-
-    <div class="note check">
-      <strong>Nota sulle stime:</strong> abitanti, posti di lavoro, ripartizione modale, traffico e numero di veicoli sono <em>stime da urbanista</em>, non valori estratti dal gioco. Usali per confrontare scelte (accendi e spegni BICI, CORSIE BUS, PEDONALI, SOSTA A PAGAMENTO), poi regola i veicoli in gioco guardando l'occupazione reale.
-    </div>
+      <p>Destra e sinistra guardando la città dall'autostrada. Metti l'industria dal lato verso cui soffia il vento.</p>
+      <p>È una città tipo su terreno piano. Se un fiume o una collina taglia un isolato, salta quell'isolato intero: le misure degli altri restano valide.</p>
+      <p>Abitanti e posti di lavoro sono ordini di grandezza ricavati dalle celle zonizzate con densità ipotizzate, non valori del gioco. Per decidere quando andare avanti guarda le barre della domanda e la milestone.</p>
+    </details>
   </div>
 </div>
 
@@ -378,7 +330,7 @@
       <div class="rule-block">
         <div class="rule-title">Le 6 regole del modulo</div>
         <ol>
-          <li><strong>Prima le arterie, poi i quartieri.</strong> Traccia la maglia di strade grandi/medie (504–1000 m, sempre a multipli di 8 m: una cella) seguendo terreno, fiumi e coste. Ogni maglia chiusa è un modulo. Nel pianificatore: AUTOSTRADA e INDUSTRIA orientano il piano sulla tua mappa, ✎ TERRENO esclude i moduli su acqua o pendenze e sposta gli incroci, ⌂ SPOSTA BORGO sceglie dove nasce la città lungo l'autostrada. LUNGHEZZE scrive la lunghezza di ogni tratto tra due incroci; col mouse sopra una strada leggi il valore al centimetro e in celle.</li>
+          <li><strong>Prima le arterie, poi i quartieri.</strong> Traccia la maglia di strade grandi/medie (504–1000 m, sempre a multipli di 8 m: una cella) seguendo terreno, fiumi e coste. Ogni maglia chiusa è un modulo. Nella guida (sezione I) i moduli sono 464 × 432 m, dritti: comincia così e curva le arterie solo dove il terreno lo impone.</li>
           <li><strong>1 modulo = 1 orientamento.</strong> La griglia locale si allinea al lato più importante del modulo (il "fronte"), di solito l'arteria da cui arriva il traffico.</li>
           <li><strong>Le strade locali non attraversano mai una cucitura.</strong> Finiscono a T sull'arteria. Solo i collettori passano da un modulo all'altro.</li>
           <li><strong>Prima strada locale = CtC esatto dal fronte</strong> (96 m + metà larghezze, vedi sezione III). Così la prima fila di lotti è piena.</li>
@@ -387,14 +339,14 @@
         </ol>
       </div>
       <div class="rule-block">
-        <div class="rule-title">Leggere le cuciture (layer CUCITURE)</div>
-        <div style="margin-bottom:8px;">Ogni arteria viene colorata in base all'angolo che forma con la griglia dei moduli ai suoi lati (si conta il lato peggiore). È qui che le griglie "si fanno la guerra": le celle dell'arteria e quelle delle strade locali si sovrappongono.</div>
+        <div class="rule-title">Leggere le cuciture</div>
+        <div style="margin-bottom:8px;">Guarda l'angolo che ogni arteria forma con la griglia dei moduli ai suoi lati (conta il lato peggiore). È qui che le griglie "si fanno la guerra": le celle dell'arteria e quelle delle strade locali si sovrappongono.</div>
         <ul>
           <li><span class="good">■ Continua (&lt;1°)</span>: arteria parallela o perpendicolare alla griglia. Lotti pieni fino al bordo.</li>
           <li><span class="badc">■ Conflitto (1–12°)</span>: il caso peggiore. Strisce lunghe e sottili lungo tutta l'arteria, lotti quasi rettangolari che non crescono. Raddrizza l'arteria.</li>
           <li><span class="warnc">■ Transizione (&gt;12°)</span>: angolo netto. Avanzano triangoli compatti e utilizzabili, ottimi per scuole, pompieri, parcheggi e piazze.</li>
         </ul>
-        <div style="margin-top:10px; color:var(--muted);">Le soglie (1° / 12°) sono una regola pratica, non un valore del gioco. <strong>ALLINEA MODULI</strong> fa ereditare a un modulo la griglia del vicino quando la differenza è sotto la tolleranza: le strade proseguono parallele oltre l'arteria, ma il fronte del modulo diventa leggermente storto. Prova ON/OFF con le cuciture accese per vedere il compromesso.</div>
+        <div style="margin-top:10px; color:var(--muted);">Le soglie (1° / 12°) sono una regola pratica, non un valore del gioco.</div>
       </div>
     </div>
 
@@ -407,7 +359,7 @@
         <div class="line"><span>Suburbio</span><span>Isolati lunghi 256 m, bassa densità</span></div>
         <div class="line"><span>Industria</span><span>Isolati 288 m, sottovento, vicino all'autostrada</span></div>
         <div class="line"><span>Parco</span><span>Grande verde + servizi di città</span></div>
-        <div class="desc">Il tipo dipende dalla distanza dal centro. La densità viene <strong>limitata dalla fase in cui il modulo viene costruito</strong>: il borgo iniziale resta a bassa densità per sempre (crescita additiva, niente demolizioni).</div>
+        <div class="desc">Il tipo dipende dalla distanza dal centro. La densità viene <strong>limitata dalla milestone in cui il modulo viene costruito</strong>: il primo quartiere resta a bassa densità per sempre (crescita additiva, niente demolizioni).</div>
       </div>
       <div class="zone-card">
         <div class="zone-card-title">Ossatura di ogni modulo</div>
@@ -448,11 +400,11 @@
       <tr><td>Piccola a senso unico</td><td class="val">16 m</td><td>2</td><td>Coppie di sensi unici nel centro: meno svolte a sinistra agli incroci</td></tr>
       <tr><td>Media 4 corsie</td><td class="val">24 m</td><td>3</td><td>Collettori, spine di quartiere, bus</td></tr>
       <tr><td>Media 4 corsie a senso unico</td><td class="val">24 m</td><td>3</td><td>Coppie sulle direttrici del centro (dalla M1)</td></tr>
-      <tr><td>Grande 6 corsie</td><td class="val">32 m</td><td>4</td><td>Arterie della maglia, tram. <span class="warnc">Non c'è all'inizio:</span> si compra nell'albero Strade (2 punti sviluppo), quindi dalla fase 2</td></tr>
+      <tr><td>Grande 6 corsie</td><td class="val">32 m</td><td>4</td><td>Arterie della maglia, tram. <span class="warnc">Non c'è all'inizio:</span> si compra nell'albero Strade (2 punti sviluppo), quindi dalla milestone 1</td></tr>
       <tr><td>Viale 8 corsie</td><td class="val">40 m</td><td>5</td><td>Grandi assi, raccordi con l'autostrada (stesso nodo dell'albero Strade)</td></tr>
     </table>
     <div class="note warn">
-      <strong>Arterie in fase 1:</strong> all'inizio hai al massimo la strada media (24 m). Traccia le arterie della maglia come medie ma con la geometria finale: la prima strada locale va al CtC della strada grande (120 m dalla piccola, non 116). Restano 4 m liberi per lato, meno di una cella, che nessuno zonizza. Quando compri le strade grandi fai l'<em>upgrade</em> sul posto: la carreggiata si allarga di quei 4 m per lato e non demolisci nessun lotto.
+      <strong>Allargare un'arteria:</strong> all'inizio la strada più larga utile è la media (24 m). Traccia l'arteria come media ma metti la prima strada locale alla distanza della strada grande: 120 m, non 116. Gli edifici nascono a filo della carreggiata, e la strada grande occupa 4 m in più per lato: se hai già zonizzato lungo l'arteria, allargandola rischi di demolire quella fila. <strong>Lascia vuote le 6 celle sull'arteria finché non l'hai allargata</strong>, poi zonizzale.
     </div>
     <div class="note check">
       <strong>Da verificare in gioco:</strong> le larghezze valgono per le strade base. Vicoli, sterrate e strada pedonale piccola sono "larghe una cella" secondo le note della patch (dic 2024); le altre varianti a senso unico hanno la stessa classe di larghezza della strada a doppio senso corrispondente. Varianti con spartitraffico, alberi, tram o asset di mod possono essere più larghe: controlla la misura nel tooltip dello strumento strade e inseriscila nel calcolatore.
@@ -507,7 +459,7 @@
         <div class="line"><span>Strade</span><span>Piccole 2c dentro, medie ai bordi</span></div>
         <div class="line"><span>Isolato</span><span>12 celle × 30–36 celle</span></div>
         <div class="line"><span>CtC</span><span>112 m (piccola + piccola)</span></div>
-        <div class="desc">Isolati lunghi = meno incroci per i camion. Ogni isolato deve uscire su un collettore in meno di 2 incroci. Si zonizza dalla fondazione (M0), ma <strong>non in città</strong>: nel pianificatore è un ramo a parte, sottovento, oltre una fascia libera di circa 352 m, con il suo raccordo autostradale. Primo modulo in fase 1 (con discarica e deposito bus), secondo in fase 3.</div>
+        <div class="desc">Isolati lunghi = meno incroci per i camion. Ogni isolato deve uscire su un collettore in meno di 2 incroci. Si zonizza dalla fondazione (M0), ma <strong>non in città</strong>: nella guida sta sottovento, oltre una fascia libera di circa 300 m. Si riempie poco alla volta, insieme alle case, e dalla milestone 6 ha il suo svincolo.</div>
       </div>
       <div class="zone-card">
         <div class="zone-card-title" style="color:#7d9a6a">2. Industria specializzata</div>
@@ -515,7 +467,7 @@
         <div class="line"><span>Come</span><span>Area disegnata sopra la risorsa</span></div>
         <div class="line"><span>Forma</span><span>Libera: segue la risorsa, non la griglia</span></div>
         <div class="line"><span>Sblocco</span><span>M3 allevamento, cave · M4 cereali, foreste · M5 ortaggi, carbone · M6 fibre · M7 minerali · M8 petrolio</span></div>
-        <div class="desc">Prima attiva la vista risorse naturali e trova dove sono. L'edificio principale va su una strada, poi disegni l'area di lavoro sopra la risorsa. È il caso tipico di modulo "storto": nel pianificatore è l'area verde tratteggiata fuori dalla griglia, sottovento.</div>
+        <div class="desc">Prima attiva la vista risorse naturali e trova dove sono. L'edificio principale va su una strada, poi disegni l'area di lavoro sopra la risorsa. È il caso tipico di modulo "storto": tienilo fuori dalla griglia, sottovento.</div>
       </div>
       <div class="zone-card">
         <div class="zone-card-title" style="color:var(--accent3)">3. Logistica (piazzabili)</div>
@@ -541,7 +493,7 @@
 <div class="section">
   <div class="section-header">
     <span class="section-num">V</span>
-    <span class="section-title">Vista Macro Regionale — Svincoli e Hub Globale (Fase 5)</span>
+    <span class="section-title">Vista Macro Regionale — Svincoli e Hub Globale</span>
   </div>
   <div class="section-body">
     <div class="note">
@@ -571,15 +523,19 @@
   </div>
   <div class="section-body">
     <div class="note">
-      <strong>Livelli degli edifici:</strong> cambiare la zona di un lotto sostituisce l'edificio, e il nuovo riparte dal livello 1. <span class="ok">Per questo si cresce in modo ADDITIVO: nuovi moduli ai margini invece di demolire quelli vecchi.</span> Il borgo iniziale resta il "centro storico" a bassa densità.
+      <strong>Livelli degli edifici:</strong> cambiare la zona di un lotto sostituisce l'edificio, e il nuovo riparte dal livello 1. <span class="ok">Per questo si cresce in modo ADDITIVO: nuovi moduli ai margini invece di demolire quelli vecchi.</span> Il primo quartiere resta il "centro storico" a bassa densità.
     </div>
     <table>
-      <tr><th>Fase</th><th>Milestone</th><th>Dove</th><th>Cosa zonizzare e costruire</th></tr>
-      <tr><td><span class="tag tag-ok">1. BORGO</span></td><td class="val">0–1</td><td>Modulo vicino allo svincolo + ramo industriale sottovento</td><td>Bassa densità, commercio a bassa densità sul fronte; industria nel ramo separato, oltre una fascia libera, con il suo raccordo autostradale. Dalla M1 case a schiera. Strade: solo piccole e medie, arterie medie con la fascia riservata per la grande. Servizi: <strong>solo</strong> acqua, fogna, elettricità, poi (M1) clinica, cimitero e discarica. <span class="warnc">Niente scuole, polizia, pompieri, parchi o bus.</span></td></tr>
-      <tr><td><span class="tag" style="color:var(--accent3);">2. ESPANSIONE</span></td><td class="val">2–4</td><td>Moduli adiacenti</td><td>M2 media densità + scuola elementare e superiore. M3 pompieri e polizia (recupera il borgo). M4 Low Rent, uffici a bassa densità, parchi, deposito bus, distretti e policy.</td></tr>
-      <tr><td><span class="tag" style="color:var(--accent2);">3. CENTRO CITTÀ</span></td><td class="val">5–8</td><td>Modulo centro + tram</td><td>M5 <strong>zone miste</strong> e ufficio postale. M8 alta densità residenziale. Ospedale dall'albero Sanità.</td></tr>
-      <tr><td><span class="tag" style="color:var(--accent);">4. METROPOLI</span></td><td class="val">9–11</td><td>Anello esterno</td><td>M9 commercio ad alta densità, M10 uffici ad alta densità. Non demolire: aggiungi moduli collegati dalla metro.</td></tr>
-      <tr><td><span class="tag" style="color:var(--muted);">5. HUB GLOBALE</span></td><td class="val">12+</td><td>Connessioni esterne</td><td>Stazione ferroviaria, terminal merci, metro verso aeroporto e stazione.</td></tr>
+      <tr><th>Passo</th><th>Milestone</th><th>Dove</th><th>Cosa zonizzare e costruire</th></tr>
+      <tr><td class="val">1–3</td><td class="val">0</td><td>Un quartiere a est del Viale, poche fabbriche sottovento</td><td>Bassa densità, un po' di commercio e industria, a pezzi. Acqua, fogna, elettricità.</td></tr>
+      <tr><td class="val">4–5</td><td class="val">1</td><td>Stesso quartiere, verso nord</td><td>Viale allargato, clinica, cimitero, discarica. Case a schiera. <span class="warnc">Ancora niente scuole, polizia, pompieri o bus.</span></td></tr>
+      <tr><td class="val">6–7</td><td class="val">2</td><td>Quartiere ovest</td><td>Elementare, poi superiori. Prime palazzine a media densità.</td></tr>
+      <tr><td class="val">8</td><td class="val">3</td><td>Quartiere ovest, completo</td><td>Pompieri e polizia sul Viale.</td></tr>
+      <tr><td class="val">9</td><td class="val">4</td><td>Quartiere nord-est</td><td>Autobus, uffici a bassa densità, Low Rent, parchi piccoli, distretti.</td></tr>
+      <tr><td class="val">10–11</td><td class="val">5–6</td><td>Quartiere nord-est e industria</td><td>Zone miste e ufficio postale. Svincolo dedicato ai camion.</td></tr>
+      <tr><td class="val">12</td><td class="val">8</td><td>Quartiere nord-ovest: il centro</td><td>Alta densità residenziale, uffici, ospedale (albero Sanità), tram.</td></tr>
+      <tr><td class="val">13</td><td class="val">9–10</td><td>Centro, verso nord</td><td>Commercio e uffici ad alta densità.</td></tr>
+      <tr><td class="val">14</td><td class="val">11+</td><td>Nuove caselle a est</td><td>Stesso schema, più università e metro.</td></tr>
     </table>
     <table>
       <tr><th>Milestone</th><th>Zone</th><th>Servizi e strumenti</th></tr>
@@ -617,15 +573,12 @@
       <strong>Obiettivo:</strong> l'auto non deve essere la scelta automatica. In CS2 i cittadini confrontano tempi e costi di ogni mezzo, parcheggio compreso: ogni minuto tolto a piedi, bici e mezzi pubblici, e ogni minuto aggiunto alla ricerca del parcheggio, sposta gente fuori dall'auto e libera le arterie.
     </div>
     <div class="rule-block">
-      <div class="rule-title">Come il pianificatore traccia le linee</div>
+      <div class="rule-title">In che ordine introdurli</div>
       <ol>
-        <li><strong>Domanda.</strong> Metà dei residenti di ogni modulo va al lavoro. Si distribuisce sui posti di lavoro di tutti i moduli costruiti (industria compresa), con un peso che cala con la distanza su strada (modello gravitazionale).</li>
-        <li><strong>Linee.</strong> I viaggi vengono caricati sui percorsi più brevi. Ogni linea parte dal collegamento più carico e si allunga dai due capi verso il vicino più carico, senza tornare indietro e senza riusare tratti di un'altra linea dello stesso tipo. Bus tra moduli dalla fase 2; tram solo sulle arterie grandi, per i viaggi da 1 a 6 km, dalla fase 3; metro per i viaggi oltre 2 km, quasi dritta, dalla fase 4.</li>
-        <li><strong>Scelta del mezzo.</strong> Per ogni coppia di moduli si confrontano i tempi: a piedi, in bici (percepita più lenta senza ciclabili), in TPL (accesso, attesa pari a metà frequenza, viaggio, cambi), in auto (traffico + ricerca del parcheggio + sosta a pagamento). Una scelta probabilistica (logit) ripartisce i viaggi; il 20% non ha l'auto.</li>
-        <li><strong>Traffico.</strong> Le auto vengono messe sulle arterie nell'ora di punta; più un'arteria è carica, più rallenta (formula BPR), e il calcolo si ripete finché si stabilizza. Il layer TRAFFICO colora le arterie per carico/capacità.</li>
-        <li><strong>Mezzi.</strong> Dal tratto più carico di ogni linea si ricavano frequenza e numero di veicoli.</li>
+        <li><strong>Autobus (milestone 4):</strong> una sola linea che tocca case, scuole e industria. Aggiungi la seconda quando la prima è piena.</li>
+        <li><strong>Tram:</strong> sul Viale, quando nasce il centro. Sostituisce l'autobus sul tratto più carico.</li>
+        <li><strong>Metro:</strong> quando i quartieri sono a più di 1–2 km dal centro.</li>
       </ol>
-      <div style="color:var(--muted); font-size:0.8rem; margin-top:6px;">BICI, CORSIE BUS, PEDONALI e SOSTA A PAGAMENTO cambiano il calcolo: accendili e spegnili e guarda la ripartizione nel pannello. Tutti i parametri sono stime da urbanista, non valori del gioco: servono a confrontare scelte, non a prevedere numeri.</div>
     </div>
     <div class="note">
       <strong>Assi e adduzione:</strong> ogni linea in CS2 è già un percorso chiuso. Il punto non è "fare anelli", ma <strong>dare a ogni mezzo il suo ruolo</strong>: il bus raccoglie dentro il modulo, il tram corre sulle arterie tra i moduli, la metro collega gli hub lontani. Gli interscambi stanno sul fronte di ogni modulo.
@@ -698,7 +651,7 @@
     <div class="grid-zone">
       <div class="zone-card">
         <div class="zone-card-title" style="color:var(--srv-med)">Sanità &amp; Funebri</div>
-        <div class="line"><span>Clinica</span><span>Una per modulo residenziale</span></div>
+        <div class="line"><span>Clinica</span><span>Una all'inizio, altre quando è piena</span></div>
         <div class="line"><span>Ospedale</span><span>Modulo centrale, su un'arteria</span></div>
         <div class="line"><span>Cimitero</span><span>Residuo grande, margine città</span></div>
         <div class="desc">Il cimitero non sostituisce un parco: mettilo in un residuo con accesso a un collettore, non dentro le strade locali.</div>
@@ -815,11 +768,6 @@ const ROAD = {
 };
 const CELL = 8;
 const ZONE_DEPTH = 6 * CELL;          // 48 m per lato
-const q8 = v => Math.round(v / CELL) * CELL;   // aggancio alla cella di 8 m
-// le strade grandi (6 corsie) non ci sono all'inizio: si comprano nell'albero Strade con i punti
-// sviluppo della M1. Fino ad allora l'arteria si costruisce media, con la larghezza finale riservata.
-const LARGE_PHASE = 2;
-const roadAt = (t, ph) => (t === 'large' || t === 'xl') && ph < LARGE_PHASE ? 'medium' : t;
 function ctcDist(a, b, depth) {
   const d = (depth === undefined ? 6 : depth) * CELL * 2;
   return d + ROAD[a].w / 2 + ROAD[b].w / 2;
@@ -981,7 +929,7 @@ function ctcDist(a, b, depth) {
   cx.fillStyle = 'rgba(94,52,52,0.6)'; cx.fillRect(cityX + 60, cityY + 80, cityW - 120, cityH - 160);
   cx.strokeStyle = '#2a2d30'; cx.strokeRect(cityX, cityY, cityW, cityH);
   cx.fillStyle = '#8c7b6c'; cx.font = "bold 14px 'Cinzel'"; cx.textAlign = 'center';
-  cx.fillText("METROPOLI (FASE 5)", cityX + cityW / 2, cityY - 15);
+  cx.fillText("METROPOLI", cityX + cityW / 2, cityY - 15);
 
   const hwX = W / 2;
   [-10, 10].forEach((o, k) => {
@@ -1040,1683 +988,465 @@ function ctcDist(a, b, depth) {
 })();
 </script>
 
-<!-- ==================== SCRIPT: PIANIFICATORE A MODULI ==================== -->
+<!-- ==================== SCRIPT: GUIDA, CITTÀ ==================== -->
+<script id="guide-model">
+// Città guida: coordinate in metri, x verso est, y verso nord. (0,0) = svincolo di partenza.
+// Assi delle strade sempre a multipli di 8 m. Isolato standard: 12 × 24 celle.
+const GUIDE = (function () {
+  'use strict';
+  const ZONES = {
+    LOW:  { label: 'Bassa densità',             color: '#4f8a59', m: 0,  hh: 1 / 20, job: 0 },
+    ROW:  { label: 'Case a schiera',            color: '#7fa04c', m: 1,  hh: 1 / 8,  job: 0 },
+    MED:  { label: 'Media densità',             color: '#93619b', m: 2,  hh: 1 / 2.5, job: 0 },
+    LOWR: { label: 'Low Rent',                  color: '#a47a45', m: 4,  hh: 1 / 1.5, job: 0 },
+    MIX:  { label: 'Misto',                     color: '#4b9490', m: 5,  hh: 1 / 4,  job: 0.6 },
+    HIGH: { label: 'Alta densità',              color: '#b35454', m: 8,  hh: 1 / 0.8, job: 0 },
+    COM:  { label: 'Commercio',                 color: '#4c80b5', m: 0,  hh: 0, job: 0.2 },
+    COMH: { label: 'Commercio alta densità',    color: '#6ea6df', m: 9,  hh: 0, job: 1.2 },
+    IND:  { label: 'Industria',                 color: '#b39343', m: 0,  hh: 0, job: 0.2 },
+    OFF:  { label: 'Uffici bassa densità',      color: '#7463a8', m: 4,  hh: 0, job: 1.2 },
+    OFFH: { label: 'Uffici alta densità',       color: '#9a86d8', m: 10, hh: 0, job: 3.5 },
+    PARK: { label: 'Verde e parchi piccoli',    color: '#2f5a3c', m: 0,  hh: 0, job: 0 }
+  };
+  // ingombri in celle: larghezza sul lato strada × profondità
+  const SERVICES = {
+    CLIN:  { label: 'Clinica',        name: 'Medical Clinic',    w: 11, d: 6,  m: 1, s: 'CL' },
+    LAND:  { label: 'Discarica',      name: 'Landfill',          w: 17, d: 15, m: 1, s: 'DI' },
+    CEM:   { label: 'Cimitero',       name: 'Cemetery',          w: 16, d: 25, m: 1, s: 'CI' },
+    EDU1:  { label: 'Elementare',     name: 'Elementary School', w: 18, d: 8,  m: 2, s: 'EL' },
+    EDU2:  { label: 'Superiori',      name: 'High School',       w: 22, d: 16, m: 2, s: 'SU' },
+    POL:   { label: 'Polizia',        name: 'Police Station',    w: 12, d: 7,  m: 3, s: 'PO' },
+    FIRE:  { label: 'Pompieri',       name: 'Fire House',        w: 5,  d: 5,  m: 3, s: 'VF' },
+    BUSD:  { label: 'Deposito bus',   name: 'Bus Depot',         w: 18, d: 9,  m: 4, s: 'BU' },
+    POST:  { label: 'Ufficio postale', name: 'Post Office',      w: 10, d: 8,  m: 5, s: 'PT' },
+    HOSP:  { label: 'Ospedale',       name: 'Hospital',          w: 23, d: 10, m: 1, s: 'OS', tree: 'Sanità' },
+    UNI:   { label: 'Università',     name: 'University',        w: 40, d: 28, m: 2, s: 'UN', tree: 'Istruzione' }
+  };
+  const START = [-1160, -100, 640, 1700];     // 9 caselle: circa 1,8 km di lato
+
+  // ---- elementi
+  const H = (name, y, x1, x2, t, o) => Object.assign({ name, a: [x1, y], b: [x2, y], t }, o);
+  const V = (name, x, y1, y2, t, o) => Object.assign({ name, a: [x, y1], b: [x, y2], t }, o);
+  const Z = (z, x, y, w, h) => ({ z, x, y, w, h });
+  // rot = il lato lungo la strada è quello nord-sud
+  const S = (k, x, y, rot) => ({ k, x, y, w: rot ? SERVICES[k].d : SERVICES[k].w, h: rot ? SERVICES[k].w : SERVICES[k].d });
+
+  // Isolati di un quartiere. side: 1 est del viale, -1 ovest. c = colonna 0..3, k = fila (0 da y=304).
+  // La colonna 0 è divisa: 6 celle verso il viale ('V'), 6 verso la strada interna ('I').
+  const COLS = { V: [16, 6], I: [64, 6], 1: [128, 12], 2: [240, 12], 3: [352, 12] };
+  const rowLo = k => 304 + 432 * Math.floor(k / 2) + (k % 2 ? 224 : 12);
+  // part: 'all' 24 celle · 'main' 18 celle · 'front' 6 celle sul corso (sotto nelle file pari, sopra nelle dispari)
+  function lot(z, side, c, k, part) {
+    const x0 = COLS[c][0], w = COLS[c][1], x = side > 0 ? x0 : -x0 - w * 8, y = rowLo(k), odd = k % 2;
+    if (part === 'front') return Z(z, x, odd ? y + 148 : y, w, 6);
+    if (part === 'main') return Z(z, x, odd ? y : y + 48, w, 18);
+    return Z(z, x, y, w, 24);
+  }
+
+  const STEPS = [
+    { m: 0, title: 'Il primo incrocio',
+      why: 'Si parte piccoli: una strada dallo svincolo e due file di case. Il primo incrocio sta a 304 m dall\'autostrada, così le code dello svincolo non arrivano in città.',
+      roads: [V('Viale', 0, 0, 520, 'medium', { viale: true }), H('Corso Primo', 304, 0, 232, 'medium'),
+        V('Via Uno', 120, 304, 520, 'small'), V('Via Due', 232, 304, 520, 'small'), H('Traversa', 520, 0, 232, 'small')],
+      zones: [lot('LOW', 1, 'I', 0), lot('LOW', 1, 1, 0, 'main'), lot('COM', 1, 1, 0, 'front')], services: [], lines: [],
+      todo: ['Elettricità: una turbina eolica o la piccola centrale a carbone, sottovento', 'Acqua: pompa a monte o su falda. Scarico fognario a valle, lontano dalla presa'],
+      tip: 'Lascia vuote le 6 celle lungo il Viale: gli edifici nascono a filo strada e tra poco il Viale si allarga.',
+      next: 'Le prime case sono abitate e la domanda industriale (barra gialla) è alta.' },
+
+    { m: 0, title: 'I primi posti di lavoro',
+      why: 'Chi arriva cerca lavoro. L\'industria va sottovento e a circa 300 m dalle case future, ma se ne zonizza solo un pezzo: troppi posti vuoti non aiutano.',
+      roads: [H('Corso Primo, lato industria', 304, -880, 0, 'medium'), V('Via Officine', -768, 304, 600, 'small'),
+        V('Via Magazzini', -880, 304, 600, 'small'), H('Traversa Officine', 600, -880, -768, 'small')],
+      zones: [Z('IND', -872, 316, 12, 8)], services: [], lines: [],
+      tip: 'Controlla la freccia del vento nel gioco: se soffia dall\'altra parte, inverti il lato nelle opzioni avanzate.',
+      next: 'Le fabbriche hanno assunto e torna alta la domanda residenziale (barra verde).' },
+
+    { m: 0, title: 'Completa il primo quartiere',
+      why: 'Si riempie questo lato del Corso prima di aprire altre zone: strade corte e servizi vicini costano meno.',
+      roads: [H('Corso Primo, prolungamento', 304, 232, 464, 'medium'), V('Via Tre', 344, 304, 520, 'small'),
+        V('Via Est', 464, 304, 520, 'medium'), H('Traversa', 520, 232, 464, 'small')],
+      zones: [lot('LOW', 1, 2, 0), lot('LOW', 1, 3, 0), Z('IND', -872, 380, 12, 12)], services: [], lines: [],
+      next: 'Hai raggiunto la milestone 1 (Tiny Village).' },
+
+    { m: 1, title: 'Primi servizi e Viale largo',
+      why: 'Con la milestone 1 arrivano sanità e rifiuti. Con i primi punti sviluppo compra le strade grandi e allarga subito il Viale, finché lungo i bordi non c\'è nulla.',
+      roads: [], upgrade: { viale: 'large' },
+      zones: [Z('COM', 16, 404, 6, 13)],
+      services: [S('CLIN', 16, 316, true), S('LAND', -1008, 320, true), S('CEM', -704, 316)], lines: [],
+      todo: ['Disegna l\'area della discarica dal lato opposto alle case'],
+      tip: 'Il cimitero sta nella fascia libera tra case e industria: lì l\'inquinamento non dà fastidio a nessuno.',
+      next: 'La domanda residenziale è di nuovo alta e il bilancio regge i nuovi servizi.' },
+
+    { m: 1, title: 'Case a schiera',
+      why: 'Più famiglie sullo stesso terreno. Il quartiere si chiude con un secondo Corso, da cui la città crescerà allontanandosi dall\'autostrada.',
+      roads: [V('Viale', 0, 520, 736, 'large', { viale: true }), V('Via Uno', 120, 520, 736, 'small'), V('Via Due', 232, 520, 736, 'small'),
+        V('Via Tre', 344, 520, 736, 'small'), V('Via Est', 464, 520, 736, 'medium'), H('Corso Secondo', 736, 0, 464, 'medium')],
+      zones: [lot('ROW', 1, 'I', 1), lot('ROW', 1, 1, 1, 'main'), lot('COM', 1, 1, 1, 'front'), lot('ROW', 1, 2, 1), lot('LOW', 1, 3, 1), Z('IND', -872, 476, 12, 14)], services: [], lines: [],
+      next: 'Hai raggiunto la milestone 2 (Small Village).' },
+
+    { m: 2, title: 'La scuola elementare',
+      why: 'Ora ci sono bambini. La scuola è profonda 8 celle, più di un lotto: le serve un isolato suo. Attorno arrivano le prime palazzine.',
+      roads: [V('Via Scuola', -120, 304, 520, 'small'), V('Via Ponente', -232, 304, 520, 'small'), H('Traversa Ovest', 520, -232, 0, 'small')],
+      zones: [Z('MED', -112, 316, 6, 12), Z('ROW', -112, 412, 6, 12), Z('COM', -64, 316, 6, 12), Z('PARK', -224, 316, 4, 24)],
+      services: [S('EDU1', -192, 316, true)], lines: [],
+      tip: 'Il verde accanto alla scuola resta libero per le sue estensioni.',
+      next: 'L\'elementare ha studenti e c\'è domanda di istruzione superiore.' },
+
+    { m: 2, title: 'La scuola superiore',
+      why: 'È un edificio da 22 × 16 celle: occupa due isolati, quindi qui la strada in mezzo non si costruisce. Costa molto: aspetta che servano davvero i posti.',
+      roads: [V('Via Ovest', -464, 304, 520, 'medium'), H('Traversa Ovest', 520, -464, -232, 'small'),
+        V('Via Officine', -768, 600, 888, 'small'), V('Via Magazzini', -880, 600, 888, 'small'), H('Traversa Nord', 888, -880, -768, 'small')],
+      zones: [Z('MED', -448, 464, 26, 6), Z('IND', -872, 608, 12, 34)],
+      services: [S('EDU2', -416, 316)], lines: [],
+      next: 'Hai raggiunto la milestone 3 (Large Village).' },
+
+    { m: 3, title: 'Pompieri e polizia',
+      why: 'Le caserme mandano veicoli, quindi stanno sul Viale: da qui raggiungono ogni quartiere senza passare dalle strade interne.',
+      roads: [V('Via Scuola', -120, 520, 736, 'small'), V('Via Ponente', -232, 520, 736, 'small'), V('Via Quattro', -344, 520, 736, 'small'),
+        V('Via Ovest', -464, 520, 736, 'medium'), H('Corso Secondo', 736, -464, 0, 'medium')],
+      zones: [Z('ROW', -112, 528, 5, 24), lot('ROW', -1, 1, 1, 'main'), lot('COM', -1, 1, 1, 'front'), lot('ROW', -1, 2, 1, 'main'), lot('COM', -1, 2, 1, 'front'), lot('LOW', -1, 3, 1)],
+      services: [S('POL', -72, 528, true), S('FIRE', -56, 632, true)], lines: [],
+      next: 'Hai raggiunto la milestone 4 (Grand Village).' },
+
+    { m: 4, title: 'Autobus, uffici e terzo quartiere',
+      why: 'La città è abbastanza grande per il primo autobus: collega case, scuole e industria. Gli uffici riempiono i lotti lasciati liberi sul Viale.',
+      roads: [V('Viale', 0, 736, 952, 'large', { viale: true }), V('Via Uno', 120, 736, 952, 'small'), V('Via Due', 232, 736, 952, 'small'),
+        V('Via Tre', 344, 736, 952, 'small'), V('Via Est', 464, 736, 952, 'medium'), H('Traversa Nord', 952, 0, 464, 'small')],
+      zones: [Z('OFF', -64, 412, 6, 12), lot('OFF', 1, 'V', 1), lot('MED', 1, 'I', 2), lot('MED', 1, 1, 2, 'main'), lot('COM', 1, 1, 2, 'front'), lot('LOWR', 1, 2, 2, 'main'), lot('COM', 1, 2, 2, 'front'), lot('PARK', 1, 3, 2)],
+      services: [S('BUSD', -720, 220)],
+      lines: [{ n: 'Bus 1', t: 'bus', p: [[-880, 304], [0, 304], [0, 736], [464, 736], [464, 304], [0, 304]], s: [[-824, 304], [-344, 304], [0, 420], [0, 640], [232, 736], [464, 520], [232, 304]] }],
+      todo: ['Crea un distretto per ogni quartiere: servirà per tasse e policy'],
+      next: 'Hai raggiunto la milestone 5 (Tiny Town).' },
+
+    { m: 5, title: 'La via mista',
+      why: 'Le zone miste mettono i negozi sotto le case. Lungo il Viale, vicino alle fermate, la gente può fare la spesa a piedi.',
+      roads: [V('Viale', 0, 952, 1168, 'large', { viale: true }), V('Via Uno', 120, 952, 1168, 'small'), V('Via Due', 232, 952, 1168, 'small'),
+        V('Via Tre', 344, 952, 1168, 'small'), V('Via Est', 464, 952, 1168, 'medium'), H('Corso Terzo', 1168, 0, 464, 'medium')],
+      zones: [lot('MIX', 1, 'V', 2), lot('MIX', 1, 'V', 3), lot('MED', 1, 'I', 3), lot('MED', 1, 1, 3, 'main'), lot('COM', 1, 1, 3, 'front'), lot('OFF', 1, 2, 3), Z('MED', 352, 1040, 12, 14)],
+      services: [S('POST', 388, 960, true)], lines: [],
+      next: 'I camion passano in città, oppure hai raggiunto la milestone 6 (Boom Town).' },
+
+    { m: 6, title: 'Lo svincolo dei camion',
+      why: 'L\'industria riceve il suo svincolo e si allarga. Le merci entrano ed escono senza attraversare i quartieri.',
+      roads: [V('Raccordo industriale', -880, 0, 304, 'medium', { ramp: true }), V('Via Depositi', -992, 600, 888, 'small'),
+        H('Traversa Depositi', 600, -992, -880, 'small'), H('Traversa Nord', 888, -992, -880, 'small')],
+      zones: [Z('IND', -984, 608, 12, 34)], services: [], lines: [],
+      todo: ['Attiva il divieto di traffico pesante nei distretti residenziali'],
+      next: 'Hai raggiunto la milestone 8 (Big Town). Nella 7 non serve costruire: sistema traffico e bilancio.' },
+
+    { m: 8, title: 'Il centro',
+      why: 'Le torri vanno su terreno nuovo, accanto al Viale e agli autobus. I quartieri vecchi restano come sono: cambiare zona farebbe ripartire gli edifici dal livello 1.',
+      roads: [V('Via Scuola', -120, 736, 1168, 'small'), V('Via Ponente', -232, 736, 1168, 'small'), V('Via Quattro', -344, 736, 1168, 'small'),
+        V('Via Ovest', -464, 736, 1168, 'medium'), H('Traversa Centro', 952, -464, 0, 'small'), H('Corso Terzo', 1168, -464, 0, 'medium')],
+      zones: [lot('OFF', -1, 'V', 2), lot('OFF', -1, 'V', 3), lot('HIGH', -1, 'I', 2), lot('HIGH', -1, 1, 2), lot('OFF', -1, 2, 2), lot('MIX', -1, 'I', 3), lot('HIGH', -1, 1, 3), lot('OFF', -1, 2, 3), lot('MED', -1, 3, 3)],
+      services: [S('HOSP', -452, 752, true)],
+      lines: [{ n: 'Tram', t: 'tram', p: [[0, 304], [0, 1168]], s: [[0, 304], [0, 520], [0, 736], [0, 952], [0, 1168]] }],
+      todo: ['Tram sul Viale, se lo hai già sbloccato: altrimenti una seconda linea di autobus'],
+      next: 'Hai raggiunto la milestone 10 (Small City).' },
+
+    { m: 10, title: 'Uffici e negozi in altezza',
+      why: 'Il centro si allunga sul Viale con le densità più alte. I posti di lavoro arrivano dove passa già il tram.',
+      roads: [V('Viale', 0, 1168, 1384, 'large', { viale: true }), V('Via Uno', 120, 1168, 1384, 'small'), V('Via Due', 232, 1168, 1384, 'small'),
+        V('Via Scuola', -120, 1168, 1384, 'small'), V('Via Ponente', -232, 1168, 1384, 'small'), H('Traversa Alta', 1384, -232, 232, 'small')],
+      zones: [lot('OFFH', 1, 'V', 4), lot('OFFH', -1, 'V', 4), lot('COMH', 1, 'I', 4), lot('COMH', -1, 'I', 4), lot('HIGH', 1, 1, 4), lot('HIGH', -1, 1, 4)],
+      services: [], lines: [{ n: 'Tram', t: 'tram', p: [[0, 1168], [0, 1384]], s: [[0, 1384]] }],
+      next: 'L\'area iniziale è quasi piena e hai permessi di espansione da spendere.' },
+
+    { m: 11, title: 'Un quartiere oltre Via Est', tiles: true,
+      why: 'Si comprano caselle e si ripete lo stesso schema oltre Via Est. L\'università ha bisogno di 40 × 28 celle: meglio darle un quartiere intero.',
+      roads: [H('Corso Primo, prolungamento', 304, 464, 928, 'medium'), V('Via Cinque', 584, 304, 736, 'small'), V('Via Sei', 696, 304, 736, 'small'),
+        V('Via Sette', 808, 304, 736, 'small'), V('Via Levante', 928, 304, 1168, 'medium'), H('Traversa Levante', 520, 464, 928, 'small'),
+        H('Corso Secondo, prolungamento', 736, 464, 928, 'medium'), H('Corso Terzo, prolungamento', 1168, 464, 928, 'medium')],
+      zones: [Z('ROW', 480, 316, 12, 24), Z('ROW', 592, 316, 12, 24), Z('MED', 704, 316, 12, 24), Z('LOW', 816, 316, 12, 24),
+        Z('MED', 480, 528, 12, 24), Z('MIX', 592, 528, 12, 24), Z('OFFH', 704, 528, 12, 24), Z('LOW', 816, 528, 12, 24)],
+      services: [S('UNI', 536, 748)],
+      lines: [{ n: 'Metro', t: 'metro', p: [[0, 1184], [696, 1184], [696, 736]], s: [[0, 1184], [696, 1184], [696, 736]] }],
+      todo: ['Metro tra centro e università, se l\'hai sbloccata: scegli tu la profondità'],
+      next: 'Da qui ripeti lo schema: corsi ogni 432 m, strade interne a 112 m, servizi sul Viale.' }
+  ];
+
+  // ---- stato cumulato al passo i
+  function stateAt(i) {
+    const st = { roads: [], zones: [], services: [], lines: [] };
+    for (let k = 0; k <= i; k++) {
+      const s = STEPS[k];
+      if (s.upgrade) st.roads.forEach(r => { if (r.viale) { r.t = s.upgrade.viale; r.up = k; } });
+      s.roads.forEach((r, n) => st.roads.push(Object.assign({}, r, { step: k, n: n + 1 })));
+      ['zones', 'services', 'lines'].forEach(c => s[c].forEach(o => st[c].push(Object.assign({}, o, { step: k }))));
+    }
+    return st;
+  }
+  // tratti tra due incroci, come li conta il gioco
+  function segments(i) {
+    const R = stateAt(i).roads, out = [];
+    R.forEach(r => {
+      const ax = r.a[0] === r.b[0] ? 1 : 0, fix = r.a[1 - ax], lo = Math.min(r.a[ax], r.b[ax]), hi = Math.max(r.a[ax], r.b[ax]), cut = new Set([lo, hi]);
+      R.forEach(q => {
+        const bx = q.a[0] === q.b[0] ? 1 : 0;
+        if (bx === ax) return;
+        const at = q.a[ax], q0 = Math.min(q.a[1 - ax], q.b[1 - ax]), q1 = Math.max(q.a[1 - ax], q.b[1 - ax]);
+        if (at > lo && at < hi && fix >= q0 && fix <= q1) cut.add(at);
+      });
+      const c = [...cut].sort((p, q) => p - q);
+      for (let k = 1; k < c.length; k++) out.push({
+        a: ax ? [fix, c[k - 1]] : [c[k - 1], fix], b: ax ? [fix, c[k]] : [c[k], fix], len: c[k] - c[k - 1], t: r.t, step: r.step, n: r.n, name: r.name, up: r.up });
+    });
+    return out;
+  }
+  // stime di ordine di grandezza, non valori del gioco (2,5 persone per famiglia)
+  function totals(i) {
+    const t = { cells: 0, res: 0, jobs: 0, by: {} };
+    stateAt(i).zones.forEach(z => {
+      const n = z.w * z.h, d = ZONES[z.z];
+      if (z.z !== 'PARK') t.cells += n;
+      t.by[z.z] = (t.by[z.z] || 0) + n; t.res += n * d.hh * 2.5; t.jobs += n * d.job;
+    });
+    return t;
+  }
+  return { ZONES, SERVICES, START, STEPS, stateAt, segments, totals };
+})();
+</script>
+<!-- ==================== SCRIPT: GUIDA, SCHERMATA ==================== -->
 <script>
 (function () {
   'use strict';
+  const $ = id => document.getElementById(id), svg = $('gMap'), NS = 'http://www.w3.org/2000/svg';
+  const { STEPS, ZONES, SERVICES, START } = GUIDE, LAST = STEPS.length - 1, KEY = 'cs2-guida';
+  const WIDTH = { small: 16, medium: 24, large: 32 };
+  const RNAME = { small: 'piccola, 2 corsie', medium: 'media, 4 corsie', large: 'grande, 6 corsie' };
+  const RCOL = { small: '#8d979c', medium: '#6fa3c4', large: '#e0a458' };
+  const NEW = '#e8c26a';
 
-  // ---------------------------------------------------------------- utils
-  function mulberry32(a) {
-    return function () {
-      a |= 0; a = a + 0x6D2B79F5 | 0;
-      let t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  const V = (x, y) => ({ x, y });
-  const add = (a, b) => V(a.x + b.x, a.y + b.y);
-  const sub = (a, b) => V(a.x - b.x, a.y - b.y);
-  const mul = (a, k) => V(a.x * k, a.y * k);
-  const dot = (a, b) => a.x * b.x + a.y * b.y;
-  const crs = (a, b) => a.x * b.y - a.y * b.x;
-  const vlen = a => Math.hypot(a.x, a.y);
-  const norm = a => { const l = vlen(a) || 1; return V(a.x / l, a.y / l); };
-  const lerp = (a, b, t) => V(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+  // ---- stato, salvato nel browser quando è permesso
+  let S = { step: 0, view: 'zone', side: 0, flip: 0, unit: 'm', done: {} };
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY)) || {};
+    if (Number.isInteger(o.step)) S.step = Math.min(LAST, Math.max(0, o.step));
+    if (['zone', 'strade', 'servizi', 'trasporti'].includes(o.view)) S.view = o.view;
+    if ([0, 1, 2, 3].includes(o.side)) S.side = o.side;
+    S.flip = o.flip ? 1 : 0; S.unit = o.unit === 'c' ? 'c' : 'm';
+    if (o.done && typeof o.done === 'object') S.done = o.done;
+  } catch (e) { /* memoria del browser non disponibile: la guida funziona lo stesso */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* idem */ } };
 
-  function polyArea(p) { let s = 0; for (let i = 0; i < p.length; i++) s += crs(p[i], p[(i + 1) % p.length]); return s / 2; }
-  function centroid(p) {
-    let a = 0, cx = 0, cy = 0;
-    for (let i = 0; i < p.length; i++) {
-      const q = p[i], r = p[(i + 1) % p.length], c = crs(q, r);
-      a += c; cx += (q.x + r.x) * c; cy += (q.y + r.y) * c;
-    }
-    if (Math.abs(a) < 1e-9) return p[0];
-    return V(cx / (3 * a), cy / (3 * a));
+  // ---- coordinate: città (y verso nord) → schermo, con lato autostrada e specchio
+  function P(x, y) {
+    if (S.flip) x = -x;
+    let q = [x, -y];
+    for (let k = 0; k < S.side; k++) q = [-q[1], q[0]];
+    return q;
   }
-  function isConvex(p) {
-    let sign = 0;
-    for (let i = 0; i < p.length; i++) {
-      const c = crs(sub(p[(i + 1) % p.length], p[i]), sub(p[(i + 2) % p.length], p[(i + 1) % p.length]));
-      if (Math.abs(c) < 1e-9) continue;
-      const s = Math.sign(c);
-      if (sign === 0) sign = s; else if (s !== sign) return false;
-    }
-    return true;
-  }
-  function lineX(p, d, q, e) {
-    const den = crs(d, e);
-    if (Math.abs(den) < 1e-9) return p;
-    return add(p, mul(d, crs(sub(q, p), e) / den));
-  }
-  // inset di un poligono convesso: ogni lato i spostato verso l'interno di ws[i]
-  function insetPoly(p, ws) {
-    const s = Math.sign(polyArea(p)) || 1, n = p.length, L = [];
-    for (let i = 0; i < n; i++) {
-      const d = norm(sub(p[(i + 1) % n], p[i]));
-      const nin = mul(V(-d.y, d.x), s);
-      L.push({ p: add(p[i], mul(nin, ws[i])), d });
-    }
-    const out = [];
-    for (let i = 0; i < n; i++) { const a = L[(i - 1 + n) % n], b = L[i]; out.push(lineX(a.p, a.d, b.p, b.d)); }
-    return out;
-  }
-  // Sutherland–Hodgman con poligono di taglio convesso
-  function clipPoly(subj, clip) {
-    const s = Math.sign(polyArea(clip)) || 1;
-    let out = subj;
-    for (let i = 0; i < clip.length && out.length; i++) {
-      const a = clip[i], b = clip[(i + 1) % clip.length], e = sub(b, a);
-      const inside = q => s * crs(e, sub(q, a)) >= -1e-7;
-      const inp = out; out = [];
-      for (let k = 0; k < inp.length; k++) {
-        const P = inp[k], Q = inp[(k + 1) % inp.length];
-        const pi = inside(P), qi = inside(Q);
-        if (pi) out.push(P);
-        if (pi !== qi) out.push(lineX(P, sub(Q, P), a, e));
-      }
-    }
-    return out;
-  }
-  // Cyrus–Beck: segmento ∩ poligono convesso
-  // tratti di strada tra due incroci, come li conta il gioco: ogni strada si spezza dove
-  // un'altra la incrocia o ci si innesta
-  function splitAt(a, b, pts) {
-    const d = sub(b, a), L = vlen(d), u = mul(d, 1 / (L || 1)), ts = [0, L];
-    pts.forEach(q => {
-      const w = sub(q, a), t = dot(w, u), off = Math.abs(w.x * u.y - w.y * u.x);
-      if (off < 0.6 && t > 1 && t < L - 1) ts.push(t);
-    });
-    ts.sort((x, y) => x - y);
-    const out = [];
-    for (let i = 0; i < ts.length - 1; i++) if (ts[i + 1] - ts[i] > 0.5) out.push([add(a, mul(u, ts[i])), add(a, mul(u, ts[i + 1]))]);
-    return out;
-  }
-  function crossPt(a, b, c, d) {
-    const r = sub(b, a), s2 = sub(d, c), den = r.x * s2.y - r.y * s2.x;
-    if (Math.abs(den) < 1e-9) return null;
-    const w = sub(c, a), t = (w.x * s2.y - w.y * s2.x) / den, v = (w.x * r.y - w.y * r.x) / den;
-    return t > -1e-6 && t < 1 + 1e-6 && v > -1e-6 && v < 1 + 1e-6 ? add(a, mul(r, t)) : null;
-  }
-  function buildSegments(faces, edges, extra) {
-    const segs = [], ends = new Map();
-    faces.forEach(f => {
-      if (f.off || !f.roads) return;
-      const R = f.roads, pts = [];
-      R.forEach(r => pts.push(r.a, r.b));
-      for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) { const x = crossPt(R[i].a, R[i].b, R[j].a, R[j].b); if (x) pts.push(x); }
-      ends.set(f.id, pts);
-      R.forEach(r => splitAt(r.a, r.b, pts).forEach(([a, b]) => segs.push({ a, b, type: r.type, phase: f.phase, face: f.id, what: r.spine ? 'Spina del modulo' : r.type === 'medium' ? 'Collettore' : 'Strada locale' })));
-    });
-    Object.values(edges).forEach(e => {
-      const pts = [];
-      e.faces.forEach(id => (ends.get(id) || []).forEach(q => pts.push(q)));
-      splitAt(e.a, e.b, pts).forEach(([a, b]) => segs.push({ a, b, type: e.type, phase: e.phase, art: true, what: 'Arteria' }));
-    });
-    extra.forEach(x => segs.push(Object.assign({}, x, { art: true })));
-    segs.forEach(g => { g.L = vlen(sub(g.b, g.a)); });
-    return segs;
-  }
-  function clipSeg(a, b, poly) {
-    const s = Math.sign(polyArea(poly)) || 1, d = sub(b, a);
-    let t0 = 0, t1 = 1;
-    for (let i = 0; i < poly.length; i++) {
-      const e0 = poly[i], ed = sub(poly[(i + 1) % poly.length], e0);
-      const nin = mul(V(-ed.y, ed.x), s);
-      const den = dot(nin, d), num = dot(nin, sub(a, e0));
-      if (Math.abs(den) < 1e-12) { if (num < 0) return null; continue; }
-      const t = -num / den;
-      if (den > 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
-      if (t0 > t1) return null;
-    }
-    return [add(a, mul(d, t0)), add(a, mul(d, t1))];
-  }
-  function inConvex(q, poly) {
-    const s = Math.sign(polyArea(poly)) || 1;
-    for (let i = 0; i < poly.length; i++) {
-      const a = poly[i], b = poly[(i + 1) % poly.length];
-      if (s * crs(sub(b, a), sub(q, a)) < 0) return false;
-    }
-    return true;
-  }
-  // differenza angolare modulo 90° in [-45°, 45°]
-  function angDiff90(a, b) {
-    const q = Math.PI / 2;
-    let d = (a - b) % q; if (d > q / 2) d -= q; if (d < -q / 2) d += q;
-    return d;
-  }
-  const deg = r => r * 180 / Math.PI;
-  const fmtInt = x => Math.round(x).toLocaleString('it-IT');
-
-  // ---------------------------------------------------------------- modello
-  const DTYPE = {
-    centro:    { label: 'Centro',    L: 160, color: '#5e3434' },
-    urbano:    { label: 'Urbano',    L: 208, color: '#563a5a' },
-    quartiere: { label: 'Quartiere', L: 208, color: '#35503a' },
-    suburbio:  { label: 'Suburbio',  L: 256, color: '#35503a' },
-    industria: { label: 'Industria', L: 288, color: '#5e4f2a' },
-    parco:     { label: 'Parco',     L: 256, color: '#1f3326' }
+  const len = m => S.unit === 'c' ? m / 8 + ' c' : m + ' m';
+  const el = (t, a, parent, txt) => {
+    const e = document.createElementNS(NS, t);
+    Object.keys(a).forEach(k => e.setAttribute(k, a[k]));
+    if (txt !== undefined) e.textContent = txt;
+    (parent || svg).appendChild(e); return e;
   };
-  const ZCOL = {
-    LOW: '#35503a', ROW: '#4a5f3a', LOW_R: '#5a4630', MED: '#563a5a', HIGH: '#5e3434', MIX: '#2f5a5a',
-    COM: '#34506b', OFF: '#4a3a5c', IND: '#5e4f2a', PARK: '#1f3326'
-  };
-  const ZNAME = { LOW: 'Bassa densità', ROW: 'Case a schiera', LOW_R: 'Low Rent', MED: 'Media densità', HIGH: 'Alta densità', MIX: 'Misto', COM: 'Commercio', OFF: 'Uffici', IND: 'Industria', PARK: 'Parco' };
-  // stime indicative (per ettaro di isolato)
-  const RES_HA = { LOW: 40, ROW: 90, LOW_R: 170, MED: 180, HIGH: 450, MIX: 110 };
-  const JOB_HA = { COM: 80, MIX: 45, OFF: 320, IND: 60 };
-  // zone sbloccate nella fase in cui il modulo viene costruito (milestone del gioco base)
-  // F1 = M0–1, F2 = M2–4, F3 = M5–8 (misto M5, alta densità M8), F4+ = alta densità commercio/uffici
-  const ALLOWED = [null,
-    ['LOW', 'ROW', 'COM', 'IND', 'PARK'],
-    ['LOW', 'ROW', 'COM', 'IND', 'PARK', 'MED', 'LOW_R', 'OFF'],
-    ['LOW', 'ROW', 'COM', 'IND', 'PARK', 'MED', 'LOW_R', 'OFF', 'MIX', 'HIGH']];
-  const FALLBACK = { HIGH: ['HIGH', 'MED', 'ROW', 'LOW'], OFF: ['OFF', 'COM'], MIX: ['MIX', 'COM'], MED: ['MED', 'ROW', 'LOW'], LOW_R: ['LOW_R', 'LOW'] };
-  function capZone(z, ph) {
-    const al = ALLOWED[Math.min(ph, 3)];
-    for (const c of (FALLBACK[z] || [z])) if (al.includes(c)) return c;
-    return 'LOW';
+  const tip = (e, t) => { el('title', {}, e, t); return e; };
+  function rect(x0, y0, x1, y1, a, parent) {
+    const p = P(x0, y0), q = P(x1, y1);
+    return el('rect', Object.assign({ x: Math.min(p[0], q[0]), y: Math.min(p[1], q[1]), width: Math.abs(p[0] - q[0]), height: Math.abs(p[1] - q[1]) }, a), parent);
   }
-  // edifici di servizio del gioco base: ingombro in celle (larghezza sul lato strada × profondità)
-  const SRV = {
-    CLIN:  { icon: '🏥', label: 'Clinica',          name: 'Medical Clinic',         w: 11, d: 6,  unlock: 'M1',               color: '#7a6368' },
-    CEM:   { icon: '⚰️', label: 'Cimitero',         name: 'Cemetery',               w: 16, d: 25, unlock: 'M1',               color: '#8a8f91' },
-    LAND:  { icon: '🗑️', label: 'Discarica',        name: 'Landfill',               w: 17, d: 15, unlock: 'M1',               color: '#7a7452' },
-    EDU1:  { icon: '📚', label: 'Elementare',       name: 'Elementary School',      w: 18, d: 8,  unlock: 'M2',               color: '#5c6b54' },
-    EDU2:  { icon: '🎓', label: 'Superiore',        name: 'High School',            w: 22, d: 16, unlock: 'M2',               color: '#5c6b54' },
-    FIRE:  { icon: '🚒', label: 'Pompieri',         name: 'Fire House',             w: 5,  d: 5,  unlock: 'M3',               color: '#8c5a45' },
-    POL:   { icon: '🚓', label: 'Polizia',          name: 'Police Station',         w: 12, d: 7,  unlock: 'M3',               color: '#455a6b' },
-    BUSD:  { icon: '🚌', label: 'Deposito bus',     name: 'Bus Depot',              w: 18, d: 9,  unlock: 'M4',               color: '#948b76' },
-    POST:  { icon: '📦', label: 'Poste',            name: 'Post Office',            w: 10, d: 8,  unlock: 'M5',               color: '#7a7452' },
-    HOSP:  { icon: '🏥', label: 'Ospedale',         name: 'Hospital',               w: 23, d: 10, unlock: 'albero Sanità',    color: '#a07880' },
-    UNI:   { icon: '🏛️', label: 'Università',       name: 'University',             w: 40, d: 28, unlock: 'albero Istruzione', color: '#7d8f72' },
-    CARGO: { icon: '🚂', label: 'Terminal merci',   name: 'Cargo Train Terminal',   w: 38, d: 17, unlock: 'treno',            color: '#8a7366' },
-    PR:    { icon: 'P',  label: 'Park & Ride',      name: 'Large Parking Lot',      w: 10, d: 8,  unlock: '',                 color: '#948b76', park: true },
-    PARKM: { icon: 'P',  label: 'Multipiano',       name: 'Overground Parking',     w: 12, d: 14, unlock: '',                 color: '#948b76', park: true },
-    PARKL: { icon: '🌳', label: 'Parco di città',   name: 'Large City Park',        w: 10, d: 8,  unlock: 'albero Parchi',    color: '#4f7a5a' }
-  };
-  const NAMES = ['Borgo Vecchio', 'San Rocco', 'Le Fornaci', 'Porta Nuova', 'Belvedere', 'Il Molino', 'Santa Chiara', 'Le Vigne',
-    'Ponte Alto', 'Campo Lungo', 'La Pieve', 'Torre Bianca', 'I Gelsi', 'Prato Grande', 'Le Cave', 'San Biagio', 'La Fontana',
-    'Castellaccio', 'Valle Oscura', 'Le Mura', 'Collina Sud', 'San Lorenzo', 'I Navigli', 'La Ferriera', 'Monte Ripa', 'Il Lago',
-    'Canneto', 'Poggio Verde', 'Le Rose', 'Sant\'Anna', 'Fossombrone', 'Gli Olmi', 'Il Porto', 'La Rotonda', 'Cascina Nuova',
-    'Rio Secco', 'Le Logge', 'Madonna del Piano', 'San Vito', 'Quercianella', 'Il Ghetto', 'Campo dei Fiori', 'La Darsena',
-    'Pietralunga', 'San Felice', 'Ca\' Rossa', 'Le Serre', 'Ponte Rotto', 'Villa Bassa', 'Le Fonderie', 'Il Gasometro', 'Le Officine', 'Campo Ferro', 'La Fornace Nuova', 'I Magazzini'];
-  const BUS_COL = ['#948b76', '#a8995e', '#8a7a52', '#b09a70', '#7d7458', '#a38c64'];
+  function line(a, b, at, parent) { const p = P(a[0], a[1]), q = P(b[0], b[1]); return el('line', Object.assign({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] }, at), parent); }
 
-  function phaseFromHop(h) { return h === 0 ? 1 : h === 1 ? 2 : h === 2 ? 3 : h <= 4 ? 4 : 5; }
-
-  function generate(P) {
-    const rnd = mulberry32(P.seed);
-    const n = P.n, S = P.S, org = P.org;
-
-    // 1) maglia di arterie deformata (terreno) + verifica convessità
-    const ph1 = rnd() * 6.283, ph2 = rnd() * 6.283, ph3 = rnd() * 6.283;
-    const jit = [];
-    for (let j = 0; j <= n; j++) { jit[j] = []; for (let i = 0; i <= n; i++) jit[j][i] = V(rnd() - 0.5, rnd() - 0.5); }
-    const iB = P.i0 != null && P.i0 < n ? P.i0 : Math.floor((n - 1) / 2);   // colonna del borgo
-    let k = 1, nodes;
-    for (let attempt = 0; attempt < 12; attempt++) {
-      nodes = [];
-      for (let j = 0; j <= n; j++) {
-        nodes[j] = [];
-        for (let i = 0; i <= n; i++) {
-          const x = i * S, y = j * S;
-          const wx = Math.sin(y / (S * 1.5) + ph1) * 0.30 + Math.sin((x + y) / (S * 2.4) + ph3) * 0.12;
-          const wy = Math.sin(x / (S * 1.7) + ph2) * 0.30;
-          // in CS2 le strade si costruiscono a passi di una cella (8 m): nodi sulla griglia di 8 m
-          nodes[j][i] = V(q8(x + (wx + jit[j][i].x * 0.32) * S * org * k), q8(y + (wy + jit[j][i].y * 0.32) * S * org * k));
-        }
-      }
-      // incroci spostati a mano (terreno): spostamenti già a multipli di 8
-      if (P.moves) Object.keys(P.moves).forEach(key => {
-        const [j, i] = key.split('_').map(Number), d = P.moves[key];
-        if (j <= n && i <= n) nodes[j][i] = V(nodes[j][i].x + d.x, nodes[j][i].y + d.y);
-      });
-      // fronte del borgo (lato sud): punto medio su una cella intera, così il raccordo è un multiplo di 8
-      if ((nodes[n][iB].y + nodes[n][iB + 1].y) % 16 !== 0) nodes[n][iB + 1].y += 8;
-      let ok = true;
-      for (let j = 0; j < n && ok; j++) for (let i = 0; i < n && ok; i++) {
-        const q = [nodes[j][i], nodes[j][i + 1], nodes[j + 1][i + 1], nodes[j + 1][i]];
-        if (!isConvex(q)) ok = false;
-      }
-      if (ok) break;
-      k *= 0.8;
-    }
-
-    // 2) moduli, adiacenze, fasi
-    const i0 = iB, j0 = n - 1;                               // borgo: sud, vicino allo svincolo
-    const faces = [];
-    const fid = (i, j) => (i < 0 || j < 0 || i >= n || j >= n) ? -1 : j * n + i;
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      faces.push({
-        id: fid(i, j), i, j,
-        poly: [nodes[j][i], nodes[j][i + 1], nodes[j + 1][i + 1], nodes[j + 1][i]],
-        ekeys: ['h' + j + '_' + i, 'v' + j + '_' + (i + 1), 'h' + (j + 1) + '_' + i, 'v' + j + '_' + i],
-        nb: [fid(i, j - 1), fid(i + 1, j), fid(i, j + 1), fid(i - 1, j)]
-      });
-    }
-    const origin = faces[fid(i0, j0)];
-    // moduli esclusi dal terreno (acqua, rilievi): non si costruiscono e la crescita li aggira
-    faces.forEach(f => { f.off = f !== origin && !!(P.excl && P.excl[f.i + '_' + f.j]); });
-    // BFS dal borgo
-    faces.forEach(f => f.hop = Infinity);
-    origin.hop = 0;
-    const q = [origin];
-    while (q.length) { const f = q.shift(); f.nb.forEach(id => { if (id >= 0 && !faces[id].off && faces[id].hop === Infinity) { faces[id].hop = f.hop + 1; q.push(faces[id]); } }); }
-    faces.forEach(f => { if (f.hop === Infinity) f.off = true; });
-    // centro: due moduli più a nord del borgo; se lì c'è un ostacolo, il modulo libero più vicino
-    const icW = i0, jcW = Math.max(0, n - 3);
-    let core = faces[fid(icW, jcW)];
-    if (core.off) core = faces.filter(f => !f.off && f !== origin).sort((a, b) => (Math.abs(a.i - icW) + Math.abs(a.j - jcW)) - (Math.abs(b.i - icW) + Math.abs(b.j - jcW)) || a.hop - b.hop)[0] || origin;
-    const ic = core.i, jc = core.j;
-    faces.forEach(f => { f.phase = f.off ? 99 : phaseFromHop(f.hop); f.d = Math.max(Math.abs(f.i - ic), Math.abs(f.j - jc)); });
-
-    // tipo di modulo
-    faces.forEach(f => {
-      if (f === core) f.type = 'centro';
-      else if (f.d === 1) f.type = 'urbano';
-      else if (f.d === 2) f.type = 'quartiere';
-      else f.type = 'suburbio';
-    });
-    // ramo industriale: fuori dalla griglia urbana, sottovento (ovest), separato dalle case da una
-    // fascia libera e collegato direttamente all'autostrada. Modulo A in fase 1 (l'industria serve
-    // dalla fondazione, M0), modulo B in fase 3 a nord di A.
-    const GAP = 352, NG = (n + 1) * (n + 1);
-    let gx0 = Infinity, gy1 = -Infinity;
-    nodes.forEach(r => r.forEach(q => { gx0 = Math.min(gx0, q.x); gy1 = Math.max(gy1, q.y); }));
-    const ix1 = gx0 - GAP, ix0 = ix1 - S, iy1 = nodes[n][0].y - 24, iy0 = iy1 - S, iyB = iy0 - S;
-    const xnodes = [V(ix0, iy0), V(ix1, iy0), V(ix1, iy1), V(ix0, iy1), V(ix0 + 32, iyB), V(ix1 - 32, iyB)];
-    const indA = { id: faces.length, i: -9, j: -9, poly: [xnodes[0], xnodes[1], xnodes[2], xnodes[3]], ekeys: ['xAB', 'xAr', 'xAb', 'xAl'], nb: [-1, -1, -1, -1], corners: [NG, NG + 1, NG + 2, NG + 3] };
-    faces.push(indA);
-    const indB = { id: faces.length, i: -9, j: -9, poly: [xnodes[4], xnodes[5], xnodes[1], xnodes[0]], ekeys: ['xBt', 'xBr', 'xAB', 'xBl'], nb: [-1, -1, indA.id, -1], corners: [NG + 4, NG + 5, NG + 1, NG] };
-    faces.push(indB);
-    indA.nb[0] = indB.id;
-    indA.type = 'industria'; indA.phase = 1; indA.hop = 1; indA.d = 9; indA.ind0 = true;
-    indB.type = 'industria'; indB.phase = 3; indB.hop = 2; indB.d = 9;
-    const edgeNodes = { xAB: [NG, NG + 1], xAr: [NG + 1, NG + 2], xAb: [NG + 3, NG + 2], xAl: [NG, NG + 3], xBt: [NG + 4, NG + 5], xBr: [NG + 5, NG + 1], xBl: [NG + 4, NG], xC: [NG + 2, n * (n + 1)] };
-    if (n >= 5) {
-      const pc = faces.filter(f => f.d === 2 && f.type === 'quartiere' && f !== origin && !f.off);
-      if (pc.length) pc[Math.floor(rnd() * pc.length)].type = 'parco';
-    }
-    // nomi
-    const names = NAMES.slice();
-    for (let a = names.length - 1; a > 0; a--) { const b = Math.floor(rnd() * (a + 1)); [names[a], names[b]] = [names[b], names[a]]; }
-    origin.name = 'Borgo Vecchio';
-    let ni = 0;
-    faces.forEach(f => { if (f !== origin) { if (names[ni] === 'Borgo Vecchio') ni++; f.name = names[ni++ % names.length]; } });
-
-    // 3) arterie: tipo e linee tram
-    const edges = {};
-    function edge(key, a, b) { if (!edges[key]) edges[key] = { key, a, b, faces: [], type: 'medium', tram: [] }; return edges[key]; }
-    faces.forEach(f => f.ekeys.forEach((kk, e) => { const ed = edge(kk, f.poly[e], f.poly[(e + 1) % 4]); ed.faces.push(f.id); }));
-    // T1: perimetro del centro
-    const T1 = core.ekeys.slice();
-    // T2: anello più largo attorno al centro
-    const ia = Math.max(0, ic - 1), ib = Math.min(n, ic + 2), ja = Math.max(0, jc - 1), jb = Math.min(n, jc + 2);
-    const T2 = [], T2nodes = [];
-    for (let i = ia; i < ib; i++) { T2.push('h' + ja + '_' + i); T2nodes.push(nodes[ja][i]); }
-    for (let j = ja; j < jb; j++) { T2.push('v' + j + '_' + ib); T2nodes.push(nodes[j][ib]); }
-    for (let i = ib; i > ia; i--) { T2.push('h' + jb + '_' + (i - 1)); T2nodes.push(nodes[jb][i]); }
-    for (let j = jb; j > ja; j--) { T2.push('v' + (j - 1) + '_' + ia); T2nodes.push(nodes[j][ia]); }
-    T1.forEach(kk => edges[kk].tram.push(1));
-    T2.forEach(kk => edges[kk] && edges[kk].tram.push(2));
-    Object.values(edges).forEach(e => {
-      if (e.tram.length) e.type = 'large';
-      if (e.key.startsWith('h' + n + '_')) e.type = 'large';                  // arteria commerciale sud
-      if (/^v\d+_/.test(e.key) && +e.key.split('_')[1] === i0) e.type = 'large'; // asse nord-sud
-      e.phase = Math.min.apply(null, e.faces.map(id => faces[id].phase));
-    });
-    // collegamento ramo industriale → città: attraversa la fascia libera, nessuna casa lungo
-    edges.xC = { key: 'xC', a: xnodes[2], b: nodes[n][0], faces: [], type: 'large', tram: [], phase: 1 };
-    edges.xAb.type = 'large';   // fronte del ramo industriale: verso l'autostrada
-    // l'arteria sud dal borgo al ramo industriale serve dalla fase 1 (pendolari e merci)
-    for (let i = 0; i < i0; i++) { const e = edges['h' + n + '_' + i]; if (e) { e.phase = 1; e.type = 'large'; } }
-    const tramLines = [
-      { id: 'T1', name: 'Tram T1 · anello centro', poly: core.poly.slice(), minPhase: 3, color: '#7a6368' },
-      { id: 'T2', name: 'Tram T2 · anello urbano', poly: T2nodes, minPhase: 4, color: '#8c5a45' }
-    ];
-    if (n === 3) tramLines.pop();
-
-    // 4) orientamento dei moduli (in ordine di costruzione)
-    const order = faces.slice().sort((a, b) => a.hop - b.hop || a.id - b.id);
-    const tol = P.tol * Math.PI / 180;
-    order.forEach(f => {
-      const C = centroid(f.poly);
-      let best = -1, bestScore = -Infinity;
-      for (let e = 0; e < 4; e++) {
-        const ed = edges[f.ekeys[e]];
-        const rank = ed.type === 'large' ? 2 : 1;
-        const nbid = f.nb[e];
-        const toward = nbid >= 0 && faces[nbid].hop < f.hop ? 1 : 0;
-        let sc = rank * 10 + toward * 3 + vlen(sub(ed.b, ed.a)) / S;
-        if (f === origin && e === 2) sc += 100;                                // il borgo guarda l'arteria sud
-        if (sc > bestScore) { bestScore = sc; best = e; }
-      }
-      const a = f.poly[best], b = f.poly[(best + 1) % 4];
-      f.front = best;
-      f.frontType = edges[f.ekeys[best]].type;
-      f.anchor = lerp(a, b, 0.5);
-      let th = Math.atan2(b.y - a.y, b.x - a.x);
-      f.theta0 = th; f.snapped = null; f.snapDelta = 0;
-      if (P.align) {
-        let bd = Infinity, bn = null;
-        f.nb.forEach(id => {
-          if (id < 0) return;
-          const g = faces[id];
-          if (g.theta === undefined) return;
-          const dd = angDiff90(th, g.theta);
-          if (Math.abs(dd) < Math.abs(bd)) { bd = dd; bn = g; }
-        });
-        if (bn && Math.abs(bd) <= tol && Math.abs(bd) > 1e-6) { th -= bd; f.snapped = bn.id; f.snapDelta = bd; }
-        else if (bn && Math.abs(bd) <= 1e-6) f.snapped = bn.id;
-      }
-      f.theta = th;
-      f.eU = V(Math.cos(th), Math.sin(th));
-      f.eV = V(-f.eU.y, f.eU.x);
-      if (dot(sub(C, f.anchor), f.eV) < 0) f.eV = mul(f.eV, -1);
-      buildModule(f, edges, rnd);
-    });
-
-    // 5) servizi
-    let cemDone = false, uniDone = false, hospDone = false, cargoDone = false, busDone = false, postDone = false;
-    order.forEach(f => {
-      const L = [];
-      const t = f.type;
-      // fase minima = fase in cui la milestone sblocca l'edificio (M1 → F1, M2–4 → F2, M5–8 → F3)
-      if (f === origin) L.push(['CLIN', 1], ['EDU1', 2], ['FIRE', 2], ['POL', 2]);
-      else if (f.ind0) { L.push(['LAND', 1], ['FIRE', 2]); if (!busDone) { L.push(['BUSD', 2]); busDone = true; } }
-      else if (t === 'centro') L.push(['POL', 2], ['EDU2', 2], ['POST', 3], ['PARKM', 3]);
-      else if (t === 'urbano') { L.push(['EDU1', 2], ['FIRE', 2], ['CLIN', 1]); if (!hospDone) { L.unshift(['HOSP', 3]); hospDone = true; } if (!postDone) { L.push(['POST', 3]); postDone = true; } }
-      else if (t === 'quartiere') L.push(['EDU1', 2], ['CLIN', 1], [f.hop % 2 ? 'FIRE' : 'POL', 2]);
-      else if (t === 'suburbio') { if (!cemDone) { L.push(['CEM', 1]); cemDone = true; } L.push(['EDU1', 2], [f.hop % 2 ? 'FIRE' : 'POL', 2]); }
-      else if (t === 'industria') { L.push(['FIRE', 3]); if (!cargoDone) { L.push(['CARGO', 5]); cargoDone = true; } }
-      else if (t === 'parco') { L.push(['PARKL', 2]); if (!uniDone) { L.push(['UNI', 4]); uniDone = true; } }
-      if (t === 'urbano' && !uniDone && f.d === 1 && f.phase >= 3) { L.push(['UNI', 4]); uniDone = true; }
-      f.serviceReq = L;
-    });
-
-    // 6) trasporto pubblico: linee generate dalla domanda, fase per fase
-    faces.forEach(f => { if (!f.corners) f.corners = [f.j * (n + 1) + f.i, f.j * (n + 1) + f.i + 1, (f.j + 1) * (n + 1) + f.i + 1, (f.j + 1) * (n + 1) + f.i]; });
-    const cT = { n, S, nodes, edges, faces, xnodes, edgeNodes, modLinks: [[indA.id, fid(0, n - 1), lerp(xnodes[2], nodes[n][0], 0.5)]] };
-    const transit = [null];
-    for (let Pp = 1; Pp <= 5; Pp++) transit.push(buildTransit(cT, Pp));
-    // stazioni metro: P&R nei quartieri, dalla fase in cui la stazione apre
-    const stPh = {};
-    transit.forEach(tr => tr && tr.lines.forEach(l => { if (l.type === 'metro') l.stops.forEach(st => { const f = tr.mods[st.k]; if (stPh[f.id] === undefined) stPh[f.id] = tr.P; }); }));
-    Object.keys(stPh).forEach(id => { const f = faces[id]; f.station = stPh[id]; if (f.type === 'suburbio' || f.type === 'quartiere') f.serviceReq.push(['PR', stPh[id]]); });
-
-    order.forEach(f => { if (f.off) f.services = []; else assignServices(f); });
-    order.forEach(f => buildMobility(f));
-
-    // 7) elementi esterni
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    nodes.forEach(r => r.forEach(p => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }));
-    const gridMinX = minX;
-    xnodes.forEach(p => { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); });
-    const hwY = q8(maxY + 296);
-    const indLink = { a: lerp(xnodes[3], xnodes[2], 0.5), b: V((xnodes[3].x + xnodes[2].x) / 2, hwY) };
-    const interchange = V(origin.anchor.x, hwY);
-    const railY = q8(minY - 320);
-    const railStation = V(nodes[0][ic].x + (nodes[0][ic + 1].x - nodes[0][ic].x) / 2, railY);
-    const airport = V(maxX + 650, (minY + maxY) / 2 + (jc - n / 2) * S * 0.5);
-    // industria specializzata: area libera sopra la risorsa, fuori dalla griglia e sottovento (ovest)
-    const spC = V(minX - 328, (iy0 + iy1) / 2 - 120), spPoly = [];
-    for (let k = 0; k < 9; k++) {
-      const a = k / 9 * Math.PI * 2, r = 230 * (0.75 + 0.45 * rnd());
-      spPoly.push(V(spC.x + Math.cos(a) * r * 0.8, spC.y + Math.sin(a) * r));
-    }
-    const spRoadEnd = V(ix0, spC.y);
-    const special = { poly: spPoly, c: spC, hq: V(spC.x + 110, spC.y), road: [V(spC.x + 152, spC.y), spRoadEnd], phase: 2 };
-    const bounds = { minX: minX - 720, maxX: maxX + 950, minY: minY - 520, maxY: maxY + 460 };
-
-    const segs = buildSegments(faces, edges, [
-      { a: lerp(origin.poly[2], origin.poly[3], 0.5), b: interchange, type: 'large', phase: 1, what: 'Raccordo autostrada' },
-      { a: indLink.a, b: indLink.b, type: 'large', phase: 1, what: 'Raccordo industria' },
-      { a: special.road[0], b: special.road[1], type: 'small', phase: special.phase, what: 'Accesso industria specializzata' }
-    ]);
-    return { P, n, S, nodes, faces, edges, origin, core, hwY, interchange, railY, railStation, airport, bounds, special, indLink, xnodes, edgeNodes, transit, gridMinX, segs };
-  }
-
-  // ---------------------------------------------------------------- modulo
-  function buildModule(f, edges, rnd) {
-    const toW = (u, v) => add(f.anchor, add(mul(f.eU, u), mul(f.eV, v)));
-    const toL = p => { const d = sub(p, f.anchor); return { u: dot(d, f.eU), v: dot(d, f.eV) }; };
-    f.toW = toW; f.toL = toL;
-    let umin = Infinity, umax = -Infinity, vmin = Infinity, vmax = -Infinity;
-    f.poly.forEach(p => { const l = toL(p); umin = Math.min(umin, l.u); umax = Math.max(umax, l.u); vmin = Math.min(vmin, l.v); vmax = Math.max(vmax, l.v); });
-    const W = t => ROAD[t].w;
-    const ewidths = f.ekeys.map(k => W(edges[k].type) / 2);
-    f.inset = insetPoly(f.poly, ewidths);
-
-    // linee parallele al fronte (v): CtC esatto dal fronte, collettore a metà
-    const first = ctcDist(f.frontType, 'small');
-    const tent = []; for (let p = first; p < vmax - 64; p += ctcDist('small', 'small')) tent.push(p);
-    const collIdx = tent.length >= 3 ? Math.floor(tent.length / 2) : -1;
-    const vl = [];
-    let cur = first, prevT = null;
-    for (let kk = 0; kk < tent.length; kk++) {
-      const t = kk === collIdx ? 'medium' : 'small';
-      if (kk > 0) cur += ctcDist(prevT, t);
-      if (cur >= vmax - 64) break;
-      vl.push({ pos: cur, type: t }); prevT = t;
-    }
-    for (let p = first - ctcDist('small', 'small'); p > vmin + 64; p -= ctcDist('small', 'small')) vl.unshift({ pos: p, type: 'small' });
-    // linee perpendicolari (u): spina al centro, isolati lunghi L
-    const L = DTYPE[f.type].L;
-    const spineType = (umax - umin) > 420 ? 'medium' : 'small';
-    const ul = [{ pos: 0, type: spineType, spine: true }];
-    const step0 = L + (W(spineType) - 16) / 2;
-    for (let p = step0; p < umax - 64; p += L) ul.push({ pos: p, type: 'small' });
-    for (let p = -step0; p > umin + 64; p -= L) ul.unshift({ pos: p, type: 'small' });
-    f.vLines = vl; f.uLines = ul; f.firstCtc = first;
-    f.collector = vl.find(l => l.type === 'medium') || null;
-
-    // segmenti stradali
-    f.roads = [];
-    vl.forEach(l => { const s = clipSeg(toW(umin - 50, l.pos), toW(umax + 50, l.pos), f.poly); if (s) f.roads.push({ a: s[0], b: s[1], type: l.type }); });
-    ul.forEach(l => { const s = clipSeg(toW(l.pos, vmin - 50), toW(l.pos, vmax + 50), f.poly); if (s) f.roads.push({ a: s[0], b: s[1], type: l.type, spine: !!l.spine }); });
-
-    // isolati
-    const vs = [{ pos: vmin - 80, type: 'none' }].concat(vl, [{ pos: vmax + 80, type: 'none' }]);
-    const us = [{ pos: umin - 80, type: 'none' }].concat(ul, [{ pos: umax + 80, type: 'none' }]);
-    f.blocks = [];
-    for (let r = 0; r < vs.length - 1; r++) for (let c = 0; c < us.length - 1; c++) {
-      const v0 = vs[r].pos + W(vs[r].type) / 2, v1 = vs[r + 1].pos - W(vs[r + 1].type) / 2;
-      const u0 = us[c].pos + W(us[c].type) / 2, u1 = us[c + 1].pos - W(us[c + 1].type) / 2;
-      if (v1 - v0 < 4 || u1 - u0 < 4) continue;
-      const rect = [toW(u0, v0), toW(u1, v0), toW(u1, v1), toW(u0, v1)];
-      const cp = clipPoly(rect, f.inset);
-      if (cp.length < 3) continue;
-      const A = Math.abs(polyArea(cp));
-      let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
-      cp.forEach(p => { const l = toL(p); a0 = Math.min(a0, l.u); a1 = Math.max(a1, l.u); b0 = Math.min(b0, l.v); b1 = Math.max(b1, l.v); });
-      const depth = b1 - b0, len = a1 - a0, fill = A / Math.max(1, depth * len);
-      let cls;
-      if (A < 2500 || depth < 36 || len < 36) cls = 'scarto';
-      else if (depth > 112) cls = 'profondo';
-      else if (fill < 0.82) cls = 'residuo';
-      else cls = 'pieno';
-      const touchColl = vs[r].type === 'medium' || vs[r + 1].type === 'medium' || us[c].type === 'medium' || us[c + 1].type === 'medium';
-      const touchArt = r === 0 || r === vs.length - 2 || c === 0 || c === us.length - 2;
-      const sideMed = [vs[r].type === 'medium', vs[r + 1].type === 'medium', us[c].type === 'medium', us[c + 1].type === 'medium'];
-      f.blocks.push({ poly: cp, area: A, cls, depth, len, touchColl, touchArt, h: rnd(), zone: null, service: null, c: centroid(cp), lr: { u0: a0, u1: a1, v0: b0, v1: b1 }, sideMed });
-    }
-
-    // zonizzazione (limitata dalla fase di costruzione)
-    f.blocks.forEach(b => {
-      if (b.cls !== 'pieno') return;
-      const h = b.h; let z;
-      switch (f.type) {
-        case 'centro':    z = b.touchColl ? (h < .4 ? 'COM' : 'MIX') : b.touchArt ? (h < .6 ? 'OFF' : 'HIGH') : (h < .55 ? 'HIGH' : h < .8 ? 'OFF' : 'MIX'); break;
-        case 'urbano':    z = b.touchColl ? (h < .45 ? 'MIX' : 'MED') : b.touchArt ? (h < .35 ? 'COM' : h < .6 ? 'OFF' : 'MED') : (h < .7 ? 'MED' : 'LOW_R'); break;
-        case 'quartiere': z = b.touchColl ? (h < .3 ? 'COM' : h < .5 ? 'MIX' : 'ROW') : b.touchArt ? (h < .4 ? 'MED' : 'ROW') : (h < .72 ? 'LOW' : 'LOW_R'); break;
-        case 'suburbio':  z = b.touchColl && h < .2 ? 'COM' : 'LOW'; break;
-        case 'industria': z = 'IND'; break;
-        case 'parco':     z = b.touchColl && h < .4 ? 'COM' : 'PARK'; break;
-      }
-      if (f.hop === 0) z = b.touchColl ? (h < .3 ? 'COM' : h < .6 ? 'ROW' : 'LOW') : 'LOW';
-      b.zone = capZone(z, f.phase);
-    });
-
-    // linea bus: anello interno che tocca il fronte
-    f.bus = null;
-    const si = ul.findIndex(l => l.spine);
-    const posV = vl.filter(l => l.pos > 0);
-    if (posV.length >= 2 && si >= 0) {
-      for (let kk = 2; kk >= 1 && !f.bus; kk--) {
-        const kl = Math.min(kk, si), kr = Math.min(kk, ul.length - 1 - si);
-        if (kl < 1 || kr < 1) continue;
-        const u1 = ul[si - kl].pos, u2 = ul[si + kr].pos;
-        const vA = posV[0].pos;
-        const cands = (f.collector && f.collector.pos > vA) ? [f.collector.pos, posV[posV.length - 1].pos] : [posV[posV.length - 1].pos];
-        for (const vB of cands) {
-          const pts = [toW(u1, vA), toW(u2, vA), toW(u2, vB), toW(u1, vB)];
-          if (pts.every(p => inConvex(p, f.inset))) {
-            const sp = clipSeg(toW(0, vmin - 50), toW(0, vA), f.poly);
-            const F = sp ? sp[0] : toW(0, 0);
-            f.bus = { pts: [F, toW(0, vA), toW(u2, vA), toW(u2, vB), toW(u1, vB), toW(u1, vA), toW(0, vA)], len: 0 };
-            let Lb = 0; const pp = f.bus.pts; for (let z = 0; z < pp.length; z++) Lb += vlen(sub(pp[(z + 1) % pp.length], pp[z]));
-            f.bus.len = Lb;
-            break;
-          }
-        }
-      }
-    }
-    // stazione/hub: incrocio spina × collettore
-    f.hub = f.collector ? toW(0, f.collector.pos) : centroid(f.poly);
-
-    computeStats(f);
-  }
-
-  function computeStats(f) {
-    f.stats = { pieno: 0, residuo: 0, profondo: 0, scarto: 0, servizio: 0, zoneArea: {}, res: 0, jobs: 0 };
-    f.blocks.forEach(b => {
-      f.stats[b.cls]++;
-      if (b.zone) {
-        f.stats.zoneArea[b.zone] = (f.stats.zoneArea[b.zone] || 0) + b.area;
-        const ha = b.area / 10000;
-        f.stats.res += (RES_HA[b.zone] || 0) * ha;
-        f.stats.jobs += (JOB_HA[b.zone] || 0) * ha;
-      }
-    });
-  }
-
-  // cerca dove far entrare un edificio di W×D celle dentro l'isolato b, appoggiato a un lato
-  // (preferisce i lati sul collettore). Ritorna il rettangolo in coordinate mondo o null.
-  function fitFootprint(f, b, w, d) {
-    const W = w * 8, D = d * 8, lr = b.lr, eps = 0.5;
-    const sides = [0, 1, 2, 3].sort((x, y) => (b.sideMed[y] ? 1 : 0) - (b.sideMed[x] ? 1 : 0));
-    const inside = (u0, v0, su, sv) => [[u0 + eps, v0 + eps], [u0 + su - eps, v0 + eps], [u0 + su - eps, v0 + sv - eps], [u0 + eps, v0 + sv - eps]]
-      .every(([u, v]) => inConvex(f.toW(u, v), b.poly));
-    for (const side of sides) {
-      // lati v (paralleli al fronte): larghezza lungo u; lati u: larghezza lungo v
-      const su = side < 2 ? W : D, sv = side < 2 ? D : W;
-      if (su > lr.u1 - lr.u0 + 1e-6 || sv > lr.v1 - lr.v0 + 1e-6) continue;
-      const slides = [];
-      if (side < 2) {
-        const v0 = side === 0 ? lr.v0 : lr.v1 - sv, mid = (lr.u0 + lr.u1 - su) / 2;
-        for (let u = lr.u0; u <= lr.u1 - su + 1e-6; u += 8) slides.push([u, v0]);
-        slides.push([mid, v0]);
-        slides.sort((p, q) => Math.abs(p[0] - mid) - Math.abs(q[0] - mid));
-      } else {
-        const u0 = side === 2 ? lr.u0 : lr.u1 - su, mid = (lr.v0 + lr.v1 - sv) / 2;
-        for (let v = lr.v0; v <= lr.v1 - sv + 1e-6; v += 8) slides.push([u0, v]);
-        slides.push([u0, mid]);
-        slides.sort((p, q) => Math.abs(p[1] - mid) - Math.abs(q[1] - mid));
-      }
-      for (const [u0, v0] of slides) {
-        if (!inside(u0, v0, su, sv)) continue;
-        const poly = [f.toW(u0, v0), f.toW(u0 + su, v0), f.toW(u0 + su, v0 + sv), f.toW(u0, v0 + sv)];
-        return { poly, c: f.toW(u0 + su / 2, v0 + sv / 2) };
-      }
-    }
-    return null;
-  }
-
-  // lotto dedicato per gli edifici più grandi di un isolato: appoggiato a una strada parallela
-  // al fronte, toglie le strade locali (piccole) che lo attraversano, mai collettore o spina.
-  function dedicatedLot(f, w, d) {
-    const W = w * 8, D = d * 8, RW = t => ROAD[t].w;
-    const lines = f.vLines.slice().sort((a, b) => (b.type === 'medium') - (a.type === 'medium'));
-    const big = f.vLines.filter(l => l.type !== 'small').map(l => ({ ax: 'v', pos: l.pos, w: RW(l.type) }))
-      .concat(f.uLines.filter(l => l.type !== 'small').map(l => ({ ax: 'u', pos: l.pos, w: RW(l.type) })));
-    const us = f.inset.map(q => f.toL(q).u), umin = Math.min.apply(null, us), umax = Math.max.apply(null, us);
-    for (const [su, sv] of [[W, D], [D, W]]) {
-      for (const L of lines) {
-        for (const dir of [1, -1]) {
-          const v0 = dir > 0 ? L.pos + RW(L.type) / 2 : L.pos - RW(L.type) / 2 - sv, v1 = v0 + sv;
-          const cand = [];
-          for (let u = umin; u <= umax - su; u += 8) cand.push(u);
-          cand.sort((a, b) => Math.abs(a + su / 2) - Math.abs(b + su / 2));
-          for (const u0 of cand) {
-            const u1 = u0 + su;
-            if (big.some(l => l.ax === 'v' ? (l.pos + l.w / 2 > v0 + 0.5 && l.pos - l.w / 2 < v1 - 0.5) : (l.pos + l.w / 2 > u0 + 0.5 && l.pos - l.w / 2 < u1 - 0.5))) continue;
-            const corners = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
-            if (!corners.every(([u, v]) => inConvex(f.toW(u, v), f.inset))) continue;
-            return { u0, u1, v0, v1, poly: corners.map(([u, v]) => f.toW(u, v)), c: f.toW((u0 + u1) / 2, (v0 + v1) / 2) };
-          }
-        }
-      }
-    }
-    return null;
-  }
-  // toglie dal modulo isolati e strade locali coperti dal lotto dedicato
-  function claimLot(f, lot, kind) {
-    const inR = (u, v) => u > lot.u0 + 0.5 && u < lot.u1 - 0.5 && v > lot.v0 + 0.5 && v < lot.v1 - 0.5;
-    f.blocks.forEach(b => { const l = f.toL(b.c); if (!b.service && inR(l.u, l.v)) { b.service = kind; b.zone = null; b.cls = 'servizio'; } });
-    const out = [];
-    f.roads.forEach(r => {
-      if (r.type !== 'small') { out.push(r); return; }
-      const a = f.toL(r.a), b = f.toL(r.b);
-      const alongU = Math.abs(a.v - b.v) < 1e-3;
-      const fixed = alongU ? a.v : a.u, lo = alongU ? [lot.v0, lot.v1] : [lot.u0, lot.u1];
-      if (fixed <= lo[0] || fixed >= lo[1]) { out.push(r); return; }
-      const t0 = alongU ? a.u : a.v, t1 = alongU ? b.u : b.v, c0 = alongU ? lot.u0 : lot.v0, c1 = alongU ? lot.u1 : lot.v1;
-      const s0 = Math.min(t0, t1), s1 = Math.max(t0, t1);
-      const P = t => alongU ? f.toW(t, fixed) : f.toW(fixed, t);
-      if (s1 <= c0 || s0 >= c1) { out.push(r); return; }
-      if (s0 < c0 - 1) out.push({ a: P(s0), b: P(c0), type: r.type });
-      if (s1 > c1 + 1) out.push({ a: P(c1), b: P(s1), type: r.type });
-    });
-    f.roads = out;
-  }
-
-  // ciclabili, corsie bus, sensi unici e pedonali del modulo (dopo i lotti dedicati, che tolgono strade)
-  function buildMobility(f) {
-    const m = { bike: [], bikePath: [], busLane: [], oneway: [], ped: [] };
-    const L = p => f.toL(p);
-    const si = f.uLines.findIndex(l => l.spine);
-    const spineU = si >= 0 ? f.uLines[si].pos : 0;
-    const collV = f.collector ? f.collector.pos : null;
-    // corsie ciclabili: strade medie interne (spina e collettore), al posto della sosta
-    f.roads.forEach(r => { if (r.type === 'medium') m.bike.push(r); });
-    // corsia bus: tratto di spina percorso dal bus (dal fronte all'anello); nel centro anche il collettore
-    if (f.bus && f.type !== 'parco') {
-      const a = f.bus.pts[0], b = f.bus.pts[1];
-      if (f.uLines[si] && f.uLines[si].type === 'medium') m.busLane.push({ a, b });
-      if (f.type === 'centro' && f.collector) f.roads.forEach(r => { if (r.type === 'medium' && Math.abs(L(r.a).v - collV) < 1 && Math.abs(L(r.b).v - collV) < 1) m.busLane.push(r); });
-    }
-    if (f.type === 'centro') {
-      // pedonali: le due locali accanto alla spina, tra il fronte e il collettore (verso l'hub)
-      const pedU = [f.uLines[si - 1], f.uLines[si + 1]].filter(l => l && l.type === 'small').map(l => l.pos);
-      const vTop = collV !== null ? collV : Infinity;
-      f.roads.forEach(r => {
-        if (r.type !== 'small') return;
-        const a = L(r.a), b = L(r.b);
-        if (Math.abs(a.u - b.u) < 1e-3 && pedU.some(u => Math.abs(u - a.u) < 1)) {
-          const v0 = Math.max(0, Math.min(a.v, b.v)), v1 = Math.min(vTop, Math.max(a.v, b.v));
-          if (v1 - v0 > 20) m.ped.push({ a: f.toW(a.u, v0), b: f.toW(a.u, v1) });
-        }
-      });
-      // sensi unici: le locali parallele al fronte, a coppie con verso alternato
-      const vs = f.vLines.filter(l => l.type === 'small').map(l => l.pos).sort((x, y) => x - y);
-      f.roads.forEach(r => {
-        if (r.type !== 'small') return;
-        const a = L(r.a), b = L(r.b);
-        if (Math.abs(a.v - b.v) > 1e-3) return;
-        const k = vs.findIndex(v => Math.abs(v - a.v) < 1);
-        if (k < 0) return;
-        const fwd = k % 2 === 0;
-        const lo = a.u < b.u ? r.a : r.b, hi = a.u < b.u ? r.b : r.a;
-        m.oneway.push(fwd ? { a: lo, b: hi } : { a: hi, b: lo });
-      });
-    }
-    // pista ciclabile autonoma: attraversa i moduli parco da un angolo all'altro
-    if (f.type === 'parco') m.bikePath.push({ a: lerp(f.inset[0], f.inset[2], 0.04), b: lerp(f.inset[0], f.inset[2], 0.96) }, { a: lerp(f.inset[1], f.inset[3], 0.04), b: lerp(f.inset[1], f.inset[3], 0.96) });
-    f.mob = m;
-  }
-
-  function assignServices(f) {
-    f.services = [];
-    const resid = f.blocks.filter(b => b.cls === 'residuo' || b.cls === 'profondo').sort((a, b) => b.area - a.area);
-    const coll = f.blocks.filter(b => b.cls === 'pieno' && b.touchColl).sort((a, b) => a.h - b.h);
-    const other = f.blocks.filter(b => b.cls === 'pieno' && !b.touchColl).sort((a, b) => a.h - b.h);
-    const pool = resid.concat(coll, other);
-    f.serviceReq.forEach(([kind, minP]) => {
-      const def = SRV[kind];
-      let cands = pool.filter(x => !x.service);
-      // P&R e multipiano: il più vicino possibile all'hub
-      if (def.park) cands.sort((x, y) => vlen(sub(x.c, f.hub)) - vlen(sub(y.c, f.hub)));
-      let b = null, fp = null;
-      for (const x of cands) { const r = fitFootprint(f, x, def.w, def.d); if (r) { b = x; fp = r; break; } }
-      if (b) b.service = kind;
-      else {
-        const lot = dedicatedLot(f, def.w, def.d);
-        if (lot) { claimLot(f, lot, kind); fp = { poly: lot.poly, c: lot.c, dedicated: true }; }
-      }
-      f.services.push({ kind, minPhase: Math.max(minP, f.phase), block: b, fp });
-    });
-    computeStats(f);
-  }
-
-  // ---------------------------------------------------------------- trasporti
-  // Modello da urbanista (non quello del gioco): domanda casa-lavoro con modello gravitazionale,
-  // linee tracciate dove la domanda è più alta, scelta del mezzo con un logit sui tempi
-  // generalizzati, auto assegnate alle arterie con rallentamento da congestione (BPR).
-  // Serve a confrontare scelte, non a prevedere numeri esatti.
-  const TP = {
-    workShare: 0.5, decay: 4000, peak: 0.35, occ: 1.2,
-    speed: { walk: 4.8, bike: 15, car: 30, bus: 16, busLane: 22, tram: 20, metro: 38 },
-    headway: { bus: 12, tram: 8, metro: 5 },
-    vcap: { bus: 70, tram: 180, metro: 800 },
-    // capacità all'ora nei due sensi, limitata dagli incroci (non dalla corsia libera)
-    roadCap: { medium: 900, large: 1500, xl: 2000 }, otherPeak: 0.5,
-    parkSearch: { centro: 6, urbano: 4, quartiere: 2, suburbio: 1, industria: 1, parco: 2 },
-    parkPaid: { centro: 12, urbano: 6 },
-    carOwn: 0.8, ascCar: 6, ascBike: 8, ptAccess: 6, beta: 0.1
-  };
-  const LINE_COL = { bus: ['#c9a85a', '#b07d4a', '#a8995e', '#d0b070', '#9c8a5a'], tram: ['#b86a6a', '#c07a50', '#a05a7a'], metro: ['#6f9fa0', '#8a90c8', '#9a80b0'] };
-
-  function artGraph(c, P) {
-    const N = (c.n + 1) * (c.n + 1) + c.xnodes.length, pos = [], adj = Array.from({ length: N }, () => []), list = [], eid = new Map();
-    for (let j = 0; j <= c.n; j++) for (let i = 0; i <= c.n; i++) pos[j * (c.n + 1) + i] = c.nodes[j][i];
-    c.xnodes.forEach((q, k) => { pos[(c.n + 1) * (c.n + 1) + k] = q; });
-    Object.values(c.edges).forEach(e => {
-      if (e.phase > P) return;
-      let a, b;
-      if (c.edgeNodes[e.key]) [a, b] = c.edgeNodes[e.key];
-      else { const m = /^([hv])(\d+)_(\d+)$/.exec(e.key), j = +m[2], i = +m[3]; a = j * (c.n + 1) + i; b = m[1] === 'h' ? a + 1 : a + (c.n + 1); }
-      const L = vlen(sub(pos[b], pos[a])), id = list.length;
-      list.push({ a, b, L, e }); eid.set(a * N + b, id); eid.set(b * N + a, id);
-      adj[a].push({ to: b, id, L }); adj[b].push({ to: a, id, L });
-    });
-    return { N, pos, adj, list, eid };
-  }
-  function floyd(G) {
-    const N = G.N, D = new Float64Array(N * N).fill(Infinity), nx = new Int32Array(N * N).fill(-1);
-    for (let a = 0; a < N; a++) { D[a * N + a] = 0; nx[a * N + a] = a; G.adj[a].forEach(x => { if (x.L < D[a * N + x.to]) { D[a * N + x.to] = x.L; nx[a * N + x.to] = x.to; } }); }
-    for (let k = 0; k < N; k++) for (let a = 0; a < N; a++) {
-      const dak = D[a * N + k]; if (dak === Infinity) continue;
-      for (let b = 0; b < N; b++) { const v = dak + D[k * N + b]; if (v < D[a * N + b]) { D[a * N + b] = v; nx[a * N + b] = nx[a * N + k]; } }
-    }
-    return { D, nx, N };
-  }
-  function edgePath(G, F, a, b) {
-    if (F.nx[a * F.N + b] < 0) return null;
-    const out = []; let u = a;
-    while (u !== b) { const v = F.nx[u * F.N + b]; out.push(G.eid.get(u * G.N + v)); u = v; }
-    return out;
-  }
-  // grafo dei moduli: due moduli costruiti sono collegati se condividono un'arteria
-  function modGraph(c, mods) {
-    const idx = new Map(mods.map((f, k) => [f.id, k])), adj = mods.map(() => []), list = [], eid = new Map(), N = mods.length;
-    mods.forEach((f, a) => f.nb.forEach((nid, e) => {
-      const b = idx.get(nid); if (b === undefined || b < a) return;
-      const ed = c.edges[f.ekeys[e]], mid = lerp(ed.a, ed.b, 0.5);
-      const L = vlen(sub(f.hub, mid)) + vlen(sub(mid, mods[b].hub)), id = list.length;
-      list.push({ a, b, L, mid }); eid.set(a * N + b, id); eid.set(b * N + a, id);
-      adj[a].push({ to: b, id, L }); adj[b].push({ to: a, id, L });
-    }));
-    (c.modLinks || []).forEach(([fa, fb, mid]) => {
-      const a = idx.get(fa), b = idx.get(fb); if (a === undefined || b === undefined) return;
-      const L = vlen(sub(mods[a].hub, mid)) + vlen(sub(mid, mods[b].hub)), id = list.length;
-      list.push({ a, b, L, mid }); eid.set(a * N + b, id); eid.set(b * N + a, id);
-      adj[a].push({ to: b, id, L }); adj[b].push({ to: a, id, L });
-    });
-    return { N, adj, list, eid, pos: mods.map(f => f.hub) };
-  }
-  // linee "golose": parte dal collegamento più carico e lo allunga dai due capi verso il vicino
-  // più carico, senza tornare indietro e senza riusare tratti di altre linee dello stesso tipo
-  function chains(G, load, o) {
-    const used = new Set(), out = [];
-    let max = 0; load.forEach(v => { if (v > max) max = v; });
-    const th = max * o.th;
-    for (let k = 0; k < o.K; k++) {
-      let best = -1, bv = th;
-      load.forEach((v, id) => { if (!used.has(id) && v > 0 && v >= bv) { bv = v; best = id; } });
-      if (best < 0) break;
-      const e0 = G.list[best], nodes = [e0.a, e0.b], eids = [best], inL = new Set(nodes);
-      const grow = atEnd => {
-        while (nodes.length < o.max) {
-          const end = atEnd ? nodes[nodes.length - 1] : nodes[0], prev = atEnd ? nodes[nodes.length - 2] : nodes[1];
-          const dIn = norm(sub(G.pos[end], G.pos[prev]));
-          let bx = null, bl = th * o.ext;
-          G.adj[end].forEach(x => {
-            if (inL.has(x.to) || used.has(x.id)) return;
-            if (dot(dIn, norm(sub(G.pos[x.to], G.pos[end]))) < (o.turn === undefined ? -0.2 : o.turn)) return;
-            if (load[x.id] > bl) { bl = load[x.id]; bx = x; }
-          });
-          if (!bx) return;
-          inL.add(bx.to);
-          if (atEnd) { nodes.push(bx.to); eids.push(bx.id); } else { nodes.unshift(bx.to); eids.unshift(bx.id); }
-        }
-      };
-      grow(true); grow(false);
-      eids.forEach(id => used.add(id));
-      if (nodes.length >= o.min) out.push({ nodes, eids, peak: bv });
-    }
-    return out;
-  }
-
-  function buildTransit(c, P) {
-    const mods = c.faces.filter(f => f.phase <= P && f.hub), K = mods.length;
-    const G = artGraph(c, P), F = floyd(G);
-    // distanze e percorsi in auto tra moduli (dal centro del modulo all'angolo migliore)
-    const d = new Float64Array(K * K), path = new Array(K * K);
-    mods.forEach((fi, a) => mods.forEach((fj, b) => {
-      if (a === b) { d[a * K + b] = c.S * 0.35; path[a * K + b] = null; return; }
-      let best = Infinity, bp = null;
-      fi.corners.forEach(ci => fj.corners.forEach(cj => {
-        const v = vlen(sub(fi.hub, G.pos[ci])) + F.D[ci * F.N + cj] + vlen(sub(G.pos[cj], fj.hub));
-        if (v < best) { best = v; bp = [ci, cj]; }
-      }));
-      d[a * K + b] = best; path[a * K + b] = bp && best < Infinity ? edgePath(G, F, bp[0], bp[1]) : null;
-    }));
-    // domanda casa-lavoro: chi lavora (metà dei residenti) va verso i posti di lavoro, pesati con la distanza
-    const T = new Float64Array(K * K);
-    mods.forEach((fi, a) => {
-      const O = fi.stats.res * TP.workShare; if (!O) return;
-      let sum = 0; const w = mods.map((fj, b) => { const v = fj.stats.jobs * Math.exp(-d[a * K + b] / TP.decay); sum += v; return v; });
-      if (sum > 0) w.forEach((v, b) => { T[a * K + b] = O * v / sum; });
-    });
-    const MG = modGraph(c, mods), MF = floyd(MG);
-    const modLoad = minD => {
-      const L = new Float64Array(MG.list.length);
-      for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
-        if (a === b || d[a * K + b] < minD) continue;
-        const ep = edgePath(MG, MF, a, b); if (ep) ep.forEach(id => { L[id] += T[a * K + b]; });
-      }
-      return L;
-    };
-    const lines = [];
-    const modLine = (type, ch, k) => {
-      const pts = [], stops = []; let s = 0;
-      ch.nodes.forEach((m, i) => {
-        if (i > 0) {
-          const ln = MG.list[ch.eids[i - 1]];
-          if (type === 'bus') { pts.push(ln.mid); s += ln.L; } else s += vlen(sub(mods[m].hub, mods[ch.nodes[i - 1]].hub));
-        }
-        pts.push(mods[m].hub); stops.push({ k: m, pos: s });
-      });
-      const name = (type === 'bus' ? 'Bus B' : 'Metro M') + (k + 1);
-      lines.push({ type, id: name.split(' ')[1], name, pts, stops, len: s, color: LINE_COL[type][k % LINE_COL[type].length] });
-    };
-    if (P >= 2 && K > 1) chains(MG, modLoad(0), { K: Math.min(8, Math.max(1, Math.round(K / 4))), th: 0.15, ext: 0.35, max: 5, min: 2 }).forEach((ch, k) => modLine('bus', ch, k));
-    if (P >= 3) {
-      // tram: solo sulle arterie grandi, carico = auto potenziali sui percorsi tra 1 e 6 km
-      const L = new Float64Array(G.list.length);
-      for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
-        const dd = d[a * K + b], pp = path[a * K + b];
-        if (a === b || dd < 1000 || dd > 6000 || !pp) continue;
-        pp.forEach(id => { L[id] += T[a * K + b]; });
-      }
-      G.list.forEach((g, id) => { if (g.e.type !== 'large' || g.e.key.startsWith('x')) L[id] = 0; });
-      chains(G, L, { K: c.n >= 5 ? 2 : 1, th: 0.3, ext: 0.35, max: 9, min: 3 }).forEach((ch, k) => {
-        const pts = ch.nodes.map(v => G.pos[v]), stops = [], seen = new Set(); let s = 0;
-        const idx = new Map(mods.map((f, q) => [f.id, q]));
-        ch.eids.forEach(id => {
-          const g = G.list[id];
-          g.e.faces.forEach(fid2 => { const q = idx.get(fid2); if (q !== undefined && !seen.has(q)) { seen.add(q); stops.push({ k: q, pos: s + g.L / 2 }); } });
-          s += g.L;
-        });
-        lines.push({ type: 'tram', id: 'T' + (k + 1), name: 'Tram T' + (k + 1), pts, stops, len: s, color: LINE_COL.tram[k % 3] });
-      });
-    }
-    if (P >= 4 && K >= 3) chains(MG, modLoad(2000), { K: c.n >= 6 ? 3 : c.n >= 4 ? 2 : 1, th: 0.3, ext: 0.3, max: 8, min: 3, turn: 0.5 }).forEach((ch, k) => modLine('metro', ch, k));
-    return { P, mods, K, G, d, path, T, lines, ev: {} };
-  }
-
-  // scelta del mezzo + congestione, per la fase e lo scenario (bici, corsie bus, pedonali, sosta a pagamento)
-  function evaluate(tr, sc) {
-    const key = [sc.bike, sc.busLane, sc.ped, sc.paid].map(Number).join('');
-    if (tr.ev[key]) return tr.ev[key];
-    const { mods, K, G, d, path, T, lines, P } = tr;
-    // grafo del trasporto pubblico: nodo modulo + nodo fermata per ogni linea
-    const nodes = []; mods.forEach(() => nodes.push([]));
-    const speedOf = t => t === 'bus' ? (sc.busLane ? TP.speed.busLane : TP.speed.bus) : TP.speed[t];
-    const ride = [];
-    lines.forEach((l, li) => {
-      const base = nodes.length;
-      l.stops.forEach((st, si) => {
-        nodes.push([]);
-        const me = base + si, wait = TP.headway[l.type] / 2 * 1.5 + 3;
-        nodes[st.k].push({ to: me, w: wait });
-        nodes[me].push({ to: st.k, w: 0 });
-        if (si > 0) {
-          const dt = Math.abs(st.pos - l.stops[si - 1].pos) / 1000 / speedOf(l.type) * 60;
-          const r = ride.length; ride.push({ li, a: si - 1, b: si });
-          nodes[me - 1].push({ to: me, w: dt, r }); nodes[me].push({ to: me - 1, w: dt, r });
-        }
-      });
-    });
-    const NN = nodes.length, pt = new Float64Array(K * K).fill(Infinity), prev = [];
-    for (let a = 0; a < K; a++) {
-      const dist = new Float64Array(NN).fill(Infinity), pr = new Int32Array(NN).fill(-1), prr = new Int32Array(NN).fill(-1), done = new Uint8Array(NN);
-      dist[a] = 0;
-      for (;;) {
-        let u = -1, bu = Infinity;
-        for (let v = 0; v < NN; v++) if (!done[v] && dist[v] < bu) { bu = dist[v]; u = v; }
-        if (u < 0) break; done[u] = 1;
-        nodes[u].forEach(x => { const v = dist[u] + x.w; if (v < dist[x.to]) { dist[x.to] = v; pr[x.to] = u; prr[x.to] = x.r === undefined ? -1 : x.r; } });
-      }
-      for (let b = 0; b < K; b++) pt[a * K + b] = a === b ? Infinity : dist[b] + TP.ptAccess - 3;
-      prev.push({ pr, prr });
-    }
-    const logit = U => { const m = Math.max.apply(null, U); const e = U.map(u => u === -Infinity ? 0 : Math.exp(u - m)); const s = e.reduce((x, y) => x + y, 0); return e.map(x => x / s); };
-    const cap = G.list.map(g => TP.roadCap[roadAt(g.e.type, P)] || 1600);
-    let flow = new Float64Array(G.list.length), share = new Float64Array(K * K * 4);
-    const ITER = 4;
-    for (let it = 1; it <= ITER; it++) {
-      const fac = G.list.map((g, id) => 1 + 0.15 * Math.pow(flow[id] / cap[id], 4));
-      const nf = new Float64Array(G.list.length);
-      for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
-        const t = T[a * K + b]; if (!(t > 0)) continue;
-        const fi = mods[a], fj = mods[b], dk = d[a * K + b] / 1000, pp = path[a * K + b];
-        let cong = 1;
-        if (pp && pp.length) { let sl = 0, sw = 0; pp.forEach(id => { sl += G.list[id].L; sw += G.list[id].L * fac[id]; }); cong = sw / sl; }
-        const centre = fi.type === 'centro' || fj.type === 'centro';
-        const gWalk = dk * (sc.ped && centre ? 0.85 : 0.95) / TP.speed.walk * 60 * 1.5;
-        const gBike = (dk * 0.95 / TP.speed.bike * 60 + 3) * (sc.bike ? 1.5 : 2.2) * (dk > 5 ? 1 + (dk - 5) * 0.3 : 1) + TP.ascBike;
-        let gPt = pt[a * K + b];
-        if (a === b) gPt = P >= 2 && fi.bus ? 6 + TP.headway.bus / 2 * 1.5 + dk / TP.speed.bus * 60 : Infinity;
-        const gCar = dk / TP.speed.car * 60 * cong + (TP.parkSearch[fj.type] || 1) + (sc.paid ? (TP.parkPaid[fj.type] || 0) : 0) + 2 - TP.ascCar;
-        const U = [gWalk, gBike, gPt, gCar].map(g => g === Infinity ? -Infinity : -TP.beta * g);
-        const withCar = logit(U), noCar = logit([U[0], U[1], U[2], -Infinity]);
-        const sh = [0, 1, 2, 3].map(m => TP.carOwn * withCar[m] + (1 - TP.carOwn) * noCar[m]);
-        sh.forEach((v, m) => { share[(a * K + b) * 4 + m] = v; });
-        if (pp) { const veh = t * sh[3] * TP.peak / TP.occ * (1 + TP.otherPeak); pp.forEach(id => { nf[id] += veh; }); }
-      }
-      flow = flow.map((v, id) => v + (nf[id] - v) / it);
-    }
-    // carichi sulle linee: ogni viaggio in TPL percorre il cammino minimo nel grafo delle linee
-    const rideLoad = new Float64Array(lines.reduce((s, l) => s + Math.max(0, l.stops.length - 1), 0) + 1);
-    const segLoad = lines.map(l => new Float64Array(Math.max(1, l.stops.length - 1)));
-    const rideRef = []; lines.forEach((l, li) => l.stops.forEach((st, si) => { if (si > 0) rideRef.push([li, si - 1]); }));
-    for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
-      if (a === b) continue;
-      const t = T[a * K + b] * share[(a * K + b) * 4 + 2]; if (!(t > 0)) continue;
-      const { pr, prr } = prev[a]; let v = b, guard = 0;
-      while (v !== a && v >= 0 && guard++ < 500) { const r = prr[v]; if (r >= 0) { const [li, si] = rideRef[r]; segLoad[li][si] += t; } v = pr[v]; }
-    }
-    const tot = [0, 0, 0, 0], byMod = mods.map(() => [0, 0, 0, 0]);
-    let trips = 0;
-    for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
-      const t = T[a * K + b]; if (!(t > 0)) continue; trips += t;
-      for (let m = 0; m < 4; m++) { const v = t * share[(a * K + b) * 4 + m]; tot[m] += v; byMod[a][m] += v; }
-    }
-    const lineStats = lines.map((l, li) => {
-      const peakPax = Math.max.apply(null, Array.from(segLoad[li])) * TP.peak;
-      const cycle = 2 * l.len / 1000 / speedOf(l.type) * 60 + 6;
-      const hw = Math.max(2, Math.min(TP.headway[l.type], peakPax > 0 ? TP.vcap[l.type] * 60 / peakPax : TP.headway[l.type]));
-      return { peakPax, headway: hw, veh: Math.max(2, Math.ceil(cycle / hw)) };
-    });
-    const vc = Array.from(flow).map((v, id) => v / cap[id]);
-    const res = { tot, trips, byMod, vc, flow, lineStats, modIdx: new Map(mods.map((f, k) => [f.id, k])) };
-    tr.ev[key] = res;
-    return res;
-  }
-
-  // ---------------------------------------------------------------- stato + vista
-  const canvas = document.getElementById('planMap');
-  const ctx = canvas.getContext('2d');
-  const P = { seed: 1729, n: 5, S: 704, org: 0.4, align: false, tol: 6 };
-  let city = null, phase = 1, selId = null, unit = 'm';
-  const layers = { len: true, zones: true, roads: true, typeColor: false, seams: false, services: true, bus: true, tram: true, metro: true, park: true, bike: true, busLane: true, oneway: true, ped: true, paid: false, traffic: true, labels: true, dims: true };
-  const scen = () => ({ bike: layers.bike, busLane: layers.busLane && phase >= 2, ped: layers.ped, paid: layers.paid });
-  let cam = { x: 0, y: 0, s: 0.1 }, Wc = 800, Hc = 800, dpr = 1;
-  // orientamento: il generatore lavora con autostrada a sud e industria a ovest; la vista ruota
-  // (rot × 90°) e specchia (flip) il piano per adattarlo alla mappa reale.
-  const view = { rot: 0, flip: false };
-  function vT(p) { let x = view.flip ? -p.x : p.x, y = p.y; for (let r = 0; r < view.rot; r++) { const t = x; x = -y; y = t; } return V(x, y); }
-  function vTi(x, y) { for (let r = 0; r < view.rot; r++) { const t = x; x = y; y = -t; } return V(view.flip ? -x : x, y); }
-  const DIRS = [[0, 1, 'SUD', '↓'], [-1, 0, 'OVEST', '←'], [0, -1, 'NORD', '↑'], [1, 0, 'EST', '→']];
-  const dirOf = p => { const v = vT(p); return DIRS.find(d => Math.round(v.x) === d[0] && Math.round(v.y) === d[1]); };
-
+  // ---- vista
+  let vb = null;
   function fit() {
-    const b = city.bounds;
-    const cs = [V(b.minX, b.minY), V(b.maxX, b.minY), V(b.maxX, b.maxY), V(b.minX, b.maxY)].map(vT);
-    const x0 = Math.min.apply(null, cs.map(q => q.x)), x1 = Math.max.apply(null, cs.map(q => q.x));
-    const y0 = Math.min.apply(null, cs.map(q => q.y)), y1 = Math.max.apply(null, cs.map(q => q.y));
-    cam.s = Math.min(Wc / (x1 - x0), Hc / (y1 - y0));
-    cam.x = (x0 + x1) / 2; cam.y = (y0 + y1) / 2;
+    const st = GUIDE.stateAt(S.step), xs = [], ys = [];
+    const put = (x, y) => { const p = P(x, y); xs.push(p[0]); ys.push(p[1]); };
+    st.roads.forEach(r => { put(r.a[0], r.a[1]); put(r.b[0], r.b[1]); });
+    st.zones.concat(st.services).forEach(q => { put(q.x, q.y); put(q.x + q.w * 8, q.y + q.h * 8); });
+    const pad = 70, x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+    vb = grow({ x: x0, y: y0, w: (x1 - x0) * 1.07, h: y1 - y0 });
+    draw();
   }
-  const sx = p => (vT(p).x - cam.x) * cam.s + Wc / 2;
-  const sy = p => (vT(p).y - cam.y) * cam.s + Hc / 2;
-  const toView = (X, Y) => V((X - Wc / 2) / cam.s + cam.x, (Y - Hc / 2) / cam.s + cam.y);
-  const toWorld = (X, Y) => { const v = toView(X, Y); return vTi(v.x, v.y); };
-
-  function resize() {
-    dpr = window.devicePixelRatio || 1;
-    const w = canvas.clientWidth || 800;
-    const oldW = Wc;
-    Wc = w; Hc = w;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(w * dpr);
-    canvas.style.height = w + 'px';
-    if (city) { if (oldW && oldW !== w) cam.s *= w / oldW; draw(); }
+  function grow(b) {
+    const W = svg.clientWidth || 700, H = svg.clientHeight || 560, k = Math.max(b.w / W, b.h / H);
+    return { x: b.x + b.w / 2 - k * W / 2, y: b.y + b.h / 2 - k * H / 2, w: k * W, h: k * H };
+  }
+  function zoom(f, cx, cy) {
+    const w = Math.min(6000, Math.max(250, vb.w * f)); f = w / vb.w;
+    if (cx === undefined) { cx = vb.x + vb.w / 2; cy = vb.y + vb.h / 2; }
+    vb = { x: cx - (cx - vb.x) * f, y: cy - (cy - vb.y) * f, w, h: vb.h * f }; draw();
   }
 
-  const built = f => f.phase <= phase;
-
-  // ---------------------------------------------------------------- disegno
-  function pathPoly(p) { ctx.beginPath(); p.forEach((q, i) => i ? ctx.lineTo(sx(q), sy(q)) : ctx.moveTo(sx(q), sy(q))); ctx.closePath(); }
-  function pathLine(p, closed) { ctx.beginPath(); p.forEach((q, i) => i ? ctx.lineTo(sx(q), sy(q)) : ctx.moveTo(sx(q), sy(q))); if (closed) ctx.closePath(); }
-  const ROADSTYLE = {
-    small:  { col: '#24272a', ov: 'rgba(80,255,120,0.55)', min: 1 },
-    medium: { col: '#2c3034', ov: 'rgba(0,200,255,0.6)', min: 1.8 },
-    large:  { col: '#3a3f44', ov: 'rgba(255,60,60,0.65)', min: 2.8 }
-  };
-  function strokeRoad(a, b, type) {
-    const st = ROADSTYLE[type];
-    ctx.strokeStyle = layers.typeColor ? st.ov : st.col;
-    ctx.lineWidth = Math.max(st.min, ROAD[type].w * cam.s);
-    ctx.beginPath(); ctx.moveTo(sx(a), sy(a)); ctx.lineTo(sx(b), sy(b)); ctx.stroke();
-  }
-  // angolo tra un'arteria e la griglia locale di un modulo (0° = parallela o perpendicolare)
-  function sideAngle(e, f) { return Math.abs(deg(angDiff90(Math.atan2(e.b.y - e.a.y, e.b.x - e.a.x), f.theta))); }
-  const angCls = d => d < 1 ? 'ok' : d < 12 ? 'bad' : 'warn';
-  function seamClass(e) {
-    const fs = e.faces.map(id => city.faces[id]).filter(built);
-    if (!fs.length) return null;
-    const d = Math.max.apply(null, fs.map(f => sideAngle(e, f)));
-    return { d, cls: angCls(d), fs };
-  }
-
+  // ---- mappa
   function draw() {
-    const c = city;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#090a0b'; ctx.fillRect(0, 0, Wc, Hc);
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const st = GUIDE.stateAt(S.step), segs = GUIDE.segments(S.step), v = S.view, cur = S.step;
+    const px = vb.w / (svg.clientWidth || 700);          // metri per pixel
+    svg.setAttribute('viewBox', [vb.x, vb.y, vb.w, vb.h].join(' '));
+    svg.textContent = '';
+    rect(START[0], START[1], START[2], START[3], { fill: '#101314', stroke: '#4a5256', 'stroke-width': px, 'stroke-dasharray': 6 * px + ' ' + 5 * px });
+    const c = P(START[0], START[3]), d = P(START[2], START[1]);
+    el('text', { x: Math.min(c[0], d[0]) + 8 * px, y: Math.min(c[1], d[1]) + 16 * px, fill: '#7d868a', 'font-size': 11 * px }, svg, 'area iniziale: 9 caselle, circa 1,8 km');
+    line([-6000, 0], [6000, 0], { stroke: '#3b4247', 'stroke-width': 40 });
+    line([-6000, 0], [6000, 0], { stroke: '#6b7479', 'stroke-width': 2, 'stroke-dasharray': '24 20' });
 
-    // griglia di sfondo 500 m
-    ctx.strokeStyle = 'rgba(255,255,255,0.025)'; ctx.lineWidth = 1;
-    const g0 = toView(0, 0), g1 = toView(Wc, Hc);
-    for (let x = Math.floor(g0.x / 500) * 500; x < g1.x; x += 500) { const X = (x - cam.x) * cam.s + Wc / 2; ctx.beginPath(); ctx.moveTo(X, 0); ctx.lineTo(X, Hc); ctx.stroke(); }
-    for (let y = Math.floor(g0.y / 500) * 500; y < g1.y; y += 500) { const Y = (y - cam.y) * cam.s + Hc / 2; ctx.beginPath(); ctx.moveTo(0, Y); ctx.lineTo(Wc, Y); ctx.stroke(); }
-
-    // moduli futuri
-    c.faces.forEach(f => {
-      if (!f.off) return;
-      pathPoly(f.poly); ctx.fillStyle = 'rgba(70,110,140,0.10)'; ctx.fill();
-      ctx.save(); pathPoly(f.poly); ctx.clip();
-      const C = centroid(f.poly), R = Math.max.apply(null, f.poly.map(q => vlen(sub(q, C)))) * cam.s, X = sx(C), Y = sy(C);
-      ctx.strokeStyle = 'rgba(110,150,180,0.22)'; ctx.lineWidth = 1;
-      for (let t = -R; t < R; t += 10) { ctx.beginPath(); ctx.moveTo(X + t - R, Y + R); ctx.lineTo(X + t + R, Y - R); ctx.stroke(); }
-      ctx.restore();
-      if (layers.labels) {
-        ctx.fillStyle = 'rgba(150,180,200,0.7)'; ctx.font = "10px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('ESCLUSO', X, Y - 6); ctx.font = "9px 'Space Mono', monospace"; ctx.fillText('terreno', X, Y + 7);
-      }
-    });
-    c.faces.forEach(f => {
-      if (built(f) || f.off) return;
-      pathPoly(f.poly); ctx.fillStyle = 'rgba(255,255,255,0.012)'; ctx.fill();
-      ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(160,160,160,0.15)'; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
-      if (layers.labels) {
-        const C = centroid(f.poly);
-        ctx.fillStyle = 'rgba(160,160,160,0.25)'; ctx.font = "10px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('FASE ' + f.phase, sx(C), sy(C));
+    const ghost = v === 'zone' ? 0.95 : v === 'servizi' ? 0.22 : 0.12;
+    st.zones.forEach(z => {
+      const n = z.step === cur && v === 'zone';
+      tip(rect(z.x, z.y, z.x + z.w * 8, z.y + z.h * 8, { fill: ZONES[z.z].color, opacity: v === 'zone' && !n ? 0.5 : ghost, stroke: n ? NEW : '#0b0d0e', 'stroke-width': (n ? 2 : 1) * px }),
+        ZONES[z.z].label + ': ' + z.w + ' × ' + z.h + ' celle');
+      if (v === 'zone' && n && px < 3) {                 // griglia delle celle solo da vicino
+        const g = { stroke: '#0b0d0e', 'stroke-width': 0.5 * px, opacity: 0.55 };
+        for (let i = 1; i < z.w; i++) line([z.x + i * 8, z.y], [z.x + i * 8, z.y + z.h * 8], g);
+        for (let j = 1; j < z.h; j++) line([z.x, z.y + j * 8], [z.x + z.w * 8, z.y + j * 8], g);
       }
     });
 
-    // industria specializzata
-    if (phase >= c.special.phase) {
-      const sp = c.special;
-      pathPoly(sp.poly); ctx.fillStyle = 'rgba(125,154,106,0.18)'; ctx.fill();
-      ctx.setLineDash([6, 4]); ctx.strokeStyle = '#7d9a6a'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
-      strokeRoad(sp.road[0], sp.road[1], 'small');
-      const r = Math.max(4, 40 * cam.s);
-      ctx.fillStyle = '#16181a'; ctx.fillRect(sx(sp.hq) - r / 2, sy(sp.hq) - r / 2, r, r); ctx.strokeStyle = '#7d9a6a'; ctx.strokeRect(sx(sp.hq) - r / 2, sy(sp.hq) - r / 2, r, r);
-      if (layers.labels) {
-        ctx.fillStyle = '#a8b89a'; ctx.font = "bold 9px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('IND. SPECIALIZZATA', sx(sp.c), sy(sp.c) - 10);
-        ctx.fillStyle = '#7d9a6a'; ctx.font = "9px 'Space Mono', monospace";
-        ctx.fillText('sulla risorsa · F2', sx(sp.c), sy(sp.c) + 4);
-      }
-    } else if (layers.labels) {
-      pathPoly(c.special.poly); ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(125,154,106,0.3)'; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
-    }
+    segs.forEach(s => {
+      const n = s.step === cur || s.up === cur;
+      const col = v === 'strade' ? RCOL[s.t] : n && v === 'zone' ? '#a79a72' : '#565f64';
+      tip(line(s.a, s.b, { stroke: col, 'stroke-width': WIDTH[s.t], 'stroke-linecap': 'square', opacity: v === 'strade' && !n ? 0.65 : 1 }),
+        s.name + ' · ' + RNAME[s.t] + ' · ' + s.len + ' m (' + s.len / 8 + ' celle)');
+    });
+    [[0, 0]].concat(st.roads.filter(r => r.ramp).map(r => r.a)).forEach(p => {
+      const q = P(p[0], p[1]); tip(el('circle', { cx: q[0], cy: q[1], r: 30, fill: '#0b0d0e', stroke: '#8d979c', 'stroke-width': 8 }), 'Svincolo');
+    });
 
-    // isolati
-    c.faces.forEach(f => {
-      if (!built(f)) return;
-      f.blocks.forEach(b => {
-        pathPoly(b.poly);
-        if (b.zone && layers.zones) { ctx.fillStyle = ZCOL[b.zone]; ctx.fill(); }
-        else if (!b.zone) {
-          ctx.fillStyle = b.cls === 'scarto' ? '#151f18' : '#1b2a20'; ctx.fill();
-          if (cam.s > 0.18 && b.cls !== 'scarto') { ctx.strokeStyle = 'rgba(109,179,109,0.18)'; ctx.lineWidth = 1; ctx.stroke(); }
-        } else { ctx.fillStyle = '#141618'; ctx.fill(); }
+    st.services.forEach(s => {
+      const D = SERVICES[s.k], n = s.step === cur, on = v === 'servizi' || n || v === 'zone', q = P(s.x + s.w * 4, s.y + s.h * 4);
+      const g = el('g', { opacity: on ? 1 : 0.3 });
+      tip(rect(s.x, s.y, s.x + s.w * 8, s.y + s.h * 8, { fill: '#d9d4c5', stroke: n ? NEW : '#0b0d0e', 'stroke-width': (n ? 3 : 1) * px }, g), D.label + ' (' + D.name + '): ' + D.w + ' × ' + D.d + ' celle');
+      const f = Math.min(12 * px, Math.min(s.w, s.h) * 8 * 0.62);
+      el('text', { x: q[0], y: q[1], fill: '#14171a', 'font-size': f, 'font-weight': 700, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g, D.s);
+    });
+
+    if (v === 'trasporti') st.lines.forEach(l => {
+      const col = { bus: '#e8c26a', tram: '#e07a6a', metro: '#6cc3cf' }[l.t], pts = l.p.map(p => P(p[0], p[1]).join()).join(' ');
+      tip(el('polyline', { points: pts, fill: 'none', stroke: col, 'stroke-width': Math.max(8, 4 * px), 'stroke-linejoin': 'round', 'stroke-dasharray': l.t === 'metro' ? 14 * px + ' ' + 6 * px : 'none' }), l.n);
+      l.s.forEach(p => { const q = P(p[0], p[1]); tip(el('circle', { cx: q[0], cy: q[1], r: Math.max(12, 5 * px), fill: '#0b0d0e', stroke: col, 'stroke-width': 3 * px }), 'Fermata ' + l.n); });
+    });
+
+    // misure: nella vista Strade tutte, nella vista Zone solo le strade nuove
+    if (v === 'strade' || v === 'zone') segs.forEach(s => {
+      if (v === 'zone' && s.step !== cur) return;
+      const t = len(s.len), f = 11 * px, w = (t.length * 0.62 + 0.7) * f;
+      if (s.len < w * 1.15) return;
+      const p = P((s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2), a = P(s.a[0], s.a[1]), b = P(s.b[0], s.b[1]), vert = Math.abs(a[0] - b[0]) < 1;
+      const g = el('g', { transform: 'translate(' + p.join(' ') + ')' + (vert ? ' rotate(-90)' : '') });
+      el('rect', { x: -w / 2, y: -0.72 * f, width: w, height: 1.44 * f, fill: '#0b0d0e', opacity: 0.88 }, g);
+      el('text', { fill: s.step === cur ? '#f0dca6' : '#c5cccf', 'font-size': f, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g, t);
+    });
+
+    // numero di ogni strada nuova, lo stesso dell'elenco
+    if (v === 'strade' || v === 'zone') STEPS[cur].roads.forEach((r, n) => {
+      const s = segs.filter(q => q.step === cur && q.n === n + 1).sort((a, b) => b.len - a.len)[0];
+      // accanto alla misura; al centro del tratto se la misura non ci sta
+      const w = (len(s.len).length * 0.62 + 0.7) * 11 * px, k = s.len < w * 1.15 ? 0.5 : Math.max(0.08, 0.5 - (w / 2 + 9 * px) / s.len);
+      const p = P(s.a[0] + (s.b[0] - s.a[0]) * k, s.a[1] + (s.b[1] - s.a[1]) * k);
+      el('circle', { cx: p[0], cy: p[1], r: 9 * px, fill: NEW, stroke: '#0b0d0e', 'stroke-width': px });
+      el('text', { x: p[0], y: p[1], fill: '#0b0d0e', 'font-size': 11 * px, 'font-weight': 700, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, svg, n + 1);
+    });
+
+    key(st);
+  }
+
+  function key(st) {
+    const v = S.view, k = $('gKey'), rows = [];
+    if (v === 'zone') Object.keys(ZONES).forEach(z => { if (st.zones.some(q => q.z === z)) rows.push([ZONES[z].color, ZONES[z].label]); });
+    if (v === 'strade') Object.keys(RCOL).forEach(t => { if (st.roads.some(r => r.t === t)) rows.push([RCOL[t], 'Strada ' + RNAME[t] + ' (' + WIDTH[t] + ' m)']); });
+    if (v === 'servizi') st.services.forEach(s => rows.push([null, SERVICES[s.k].s + ' ' + SERVICES[s.k].label]));
+    if (v === 'trasporti') [['bus', '#e8c26a', 'Autobus'], ['tram', '#e07a6a', 'Tram'], ['metro', '#6cc3cf', 'Metro']].forEach(t => { if (st.lines.some(l => l.t === t[0])) rows.push([t[1], t[2]]); });
+    if (!rows.length) rows.push([null, v === 'trasporti' ? 'I mezzi pubblici arrivano al passo ' + (STEPS.findIndex(s => s.lines.length) + 1) : 'I servizi arrivano al passo ' + (STEPS.findIndex(s => s.services.length) + 1)]);
+    k.textContent = '';
+    rows.forEach(r => { const s = document.createElement('span'); if (r[0]) { const i = document.createElement('i'); i.style.background = r[0]; s.appendChild(i); } s.appendChild(document.createTextNode(r[1])); k.appendChild(s); });
+  }
+
+  // ---- scheda del passo
+  const round = n => n < 100 ? Math.round(n / 10) * 10 : n < 1000 ? Math.round(n / 50) * 50 : Math.round(n / 100) * 100;
+  function compass(y1, y2, x1, x2) {
+    const a = P(x1, y1), b = P(x2, y2), dx = b[0] - a[0], dy = b[1] - a[1];
+    return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'est' : 'ovest') : (dy > 0 ? 'sud' : 'nord');
+  }
+  function items(i) {
+    const s = STEPS[i], segs = GUIDE.segments(i), out = [];
+    const roads = [];
+    if (s.upgrade) roads.push(['up', 'Viale: allarga a strada grande', '6 corsie, 32 m. Usa lo strumento di sostituzione su tutto il tratto.']);
+    s.roads.forEach((r, n) => {
+      const L = segs.filter(q => q.step === i && q.n === n + 1).map(q => q.len), tot = L.reduce((a, b) => a + b, 0);
+      // si parte sempre dal capo più vicino al Viale o al Corso già costruito
+      const back = r.b[0] === 0 && r.a[0] !== 0 || (r.a[0] < 0 && r.b[0] < 0 && r.a[0] < r.b[0]);
+      const a = back ? r.b : r.a, b = back ? r.a : r.b; if (back) L.reverse();
+      roads.push(['r' + n, (n + 1) + '. ' + r.name, RNAME[r.t] + ', verso ' + compass(a[1], b[1], a[0], b[0]) + ': ' + (L.length > 1 ? L.map(len).join(' + ') + ' = ' : '') + len(tot)]);
+    });
+    if (roads.length) out.push(['Strade, in quest\'ordine', roads]);
+    const by = {}; s.zones.forEach(z => { if (z.z !== 'PARK') by[z.z] = (by[z.z] || 0) + z.w * z.h; });
+    const zs = Object.keys(by).map(z => ['z' + z, ZONES[z].label, by[z] + ' celle', ZONES[z].color]);
+    if (s.zones.some(z => z.z === 'PARK')) zs.push(['zPARK', 'Lascia libero il verde', s.m >= 4 ? 'parchi piccoli e campi gioco' : 'per estensioni e, dalla milestone 4, parchi', ZONES.PARK.color]);
+    if (zs.length) out.push(['Zone', zs]);
+    const sv = s.services.map(q => { const D = SERVICES[q.k]; return ['s' + q.k, D.label, D.name + ', ' + D.w + ' × ' + D.d + ' celle' + (D.tree ? '. Si compra con i punti sviluppo, albero ' + D.tree : '')]; });
+    if (sv.length) out.push(['Servizi', sv]);
+    const td = (s.todo || []).map((t, n) => ['t' + n, t, '']);
+    if (td.length) out.push(['Da fare anche', td]);
+    return out;
+  }
+  function card() {
+    const i = S.step, s = STEPS[i], c = $('gCard'), t = GUIDE.totals(i);
+    const mk = (tag, cls, txt, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; (parent || c).appendChild(e); return e; };
+    c.textContent = ''; c.scrollTop = 0;
+    mk('div', 'g-meta', 'Passo ' + (i + 1) + ' di ' + (LAST + 1) + ' · milestone ' + s.m + (s.tiles ? ' · compra prima le caselle oltre Via Est' : ''));
+    mk('h3', '', s.title); mk('p', '', s.why);
+    items(i).forEach(g => {
+      mk('h4', '', g[0]);
+      const ul = mk('ul');
+      g[1].forEach(r => {
+        const lab = mk('label', '', '', mk('li', '', '', ul)), cb = mk('input', '', '', lab), id = i + ':' + r[0], box = mk('span', '', '', lab);
+        cb.type = 'checkbox'; cb.checked = !!S.done[id];
+        cb.addEventListener('change', () => { if (cb.checked) S.done[id] = 1; else delete S.done[id]; save(); });
+        const b = mk('b', '', r[1], box);
+        if (r[3]) { const sw = document.createElement('span'); sw.className = 'sw'; sw.style.cssText = 'background:' + r[3] + ';margin-right:6px'; b.prepend(sw); }
+        if (r[2]) mk('small', '', r[2], box);
       });
     });
-
-    // strade locali
-    if (layers.roads) {
-      c.faces.forEach(f => { if (built(f)) f.roads.forEach(r => strokeRoad(r.a, r.b, r.type)); });
-      Object.values(c.edges).forEach(e => { if (e.phase <= phase) strokeRoad(e.a, e.b, roadAt(e.type, phase)); });
-      // autostrada + raccordo con buffer
-      ctx.strokeStyle = '#2a3138'; ctx.lineWidth = Math.max(5, 46 * cam.s);
-      const hA = V(c.bounds.minX - 2000, c.hwY), hB = V(c.bounds.maxX + 2000, c.hwY);
-      ctx.beginPath(); ctx.moveTo(sx(hA), sy(hA)); ctx.lineTo(sx(hB), sy(hB)); ctx.stroke();
-      ctx.strokeStyle = '#52585b'; ctx.lineWidth = 1; ctx.setLineDash([8, 8]); ctx.stroke(); ctx.setLineDash([]);
-      const og = c.origin, fa = og.poly[2], fb = og.poly[3], mid = lerp(fa, fb, 0.5);
-      strokeRoad(mid, c.interchange, roadAt('large', phase));
-      // raccordo diretto ramo industriale ↔ autostrada (i camion non entrano in città)
-      strokeRoad(c.indLink.a, c.indLink.b, roadAt('large', phase));
-      ctx.strokeStyle = '#2a3138'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(sx(c.indLink.b), sy(c.indLink.b), Math.max(6, 70 * cam.s), 0, Math.PI * 2); ctx.stroke();
-      if (layers.dims && cam.s > 0.05) {
-        const y = c.xnodes[1].y + 40, p0 = V(c.xnodes[1].x, y), p1 = V(c.gridMinX, y);
-        ctx.strokeStyle = 'rgba(200,144,74,0.6)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
-        ctx.beginPath(); ctx.moveTo(sx(p0), sy(p0)); ctx.lineTo(sx(p1), sy(p1)); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = '#c8904a'; ctx.font = "9px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-        ctx.fillText('FASCIA LIBERA ' + Math.round(p1.x - p0.x) + ' m', sx(lerp(p0, p1, 0.5)), sy(p0) - 3);
-      }
-      ctx.strokeStyle = '#2a3138'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(sx(c.interchange), sy(c.interchange), Math.max(6, 70 * cam.s), 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#8b8c89'; ctx.font = "bold 10px 'Space Mono', monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      { const hl = V(c.interchange.x + 520, c.hwY); ctx.fillText('AUTOSTRADA', sx(hl) + 6, sy(hl) - Math.max(8, 30 * cam.s)); }
-      if (layers.dims) {
-        const t = Math.round(vlen(sub(c.interchange, mid)));
-        ctx.fillStyle = '#948b76'; ctx.font = "10px 'Space Mono', monospace";
-        ctx.fillText('BUFFER ' + (unit === 'm' ? t + ' m' : Math.round(t / 8) + 'c'), sx(lerp(mid, c.interchange, 0.5)) + 8, sy(lerp(mid, c.interchange, 0.5)));
-      }
-    }
-
-    // cuciture
-    if (layers.seams) {
-      Object.values(c.edges).forEach(e => {
-        const sc = seamClass(e); if (!sc) return;
-        ctx.strokeStyle = sc.cls === 'ok' ? 'rgba(109,179,109,0.85)' : sc.cls === 'bad' ? 'rgba(200,80,80,0.9)' : 'rgba(200,144,74,0.9)';
-        ctx.lineWidth = Math.max(4, 40 * cam.s);
-        ctx.beginPath(); ctx.moveTo(sx(e.a), sy(e.a)); ctx.lineTo(sx(e.b), sy(e.b)); ctx.stroke();
-        if (sc.cls === 'ok' || city.S * cam.s < 90) return;
-        const m = lerp(e.a, e.b, 0.5);
-        const txt = sc.d.toFixed(1) + '°';
-        ctx.font = "bold 10px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        const w = ctx.measureText(txt).width + 6;
-        ctx.fillStyle = 'rgba(9,10,11,0.85)'; ctx.fillRect(sx(m) - w / 2, sy(m) - 7, w, 14);
-        ctx.fillStyle = '#e0e0e0'; ctx.fillText(txt, sx(m), sy(m));
-      });
-    }
-
-    // traffico: carico/capacità delle arterie nell'ora di punta
-    const tr = c.transit[phase], ev = evaluate(tr, scen());
-    if (layers.traffic) tr.G.list.forEach((g, id) => {
-      const v = ev.vc[id]; if (!(v > 0.05)) return;
-      ctx.strokeStyle = v < 0.6 ? 'rgba(109,179,109,0.45)' : v < 0.9 ? 'rgba(200,144,74,0.75)' : 'rgba(200,80,80,0.9)';
-      ctx.lineWidth = Math.max(2, (g.e.type === 'large' ? 14 : 10) * cam.s);
-      ctx.beginPath(); ctx.moveTo(sx(tr.G.pos[g.a]), sy(tr.G.pos[g.a])); ctx.lineTo(sx(tr.G.pos[g.b]), sy(tr.G.pos[g.b])); ctx.stroke();
-    });
-
-    // linee generate: bus tra moduli, tram sulle arterie grandi
-    tr.lines.forEach((l, k) => {
-      if (l.type === 'metro' || !layers[l.type]) return;
-      const off = (k % 3 - 1) * 3;
-      ctx.save(); ctx.translate(off, off);
-      ctx.strokeStyle = l.color; ctx.lineWidth = l.type === 'tram' ? 3 : 2.5; ctx.setLineDash(l.type === 'tram' ? [10, 6] : [7, 4]);
-      pathLine(l.pts, false); ctx.stroke(); ctx.setLineDash([]);
-      if (l.type === 'tram') {
-        for (let i = 0; i < l.pts.length - 1; i++) {
-          const a = l.pts[i], b = l.pts[i + 1], ns = Math.max(1, Math.round(vlen(sub(b, a)) / 448));
-          for (let q = 0; q <= ns; q++) drawStop(lerp(a, b, q / ns), l.color, 4);
-        }
-      } else l.pts.forEach(p => drawStop(p, l.color, 3.5));
-      lineTag(l.pts[0], l.id, l.color);
-      ctx.restore();
-    });
-
-    // bus
-    if (layers.bus && phase >= 2) {
-      c.faces.forEach((f, k) => {
-        if (!built(f) || !f.bus || f.type === 'parco') return;
-        const col = BUS_COL[k % BUS_COL.length];
-        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
-        pathLine(f.bus.pts, true); ctx.stroke(); ctx.setLineDash([]);
-        f.bus.pts.forEach((p, i) => { if (i !== 6) drawStop(p, col, 3); });
-      });
-    }
-
-    // mobilità: ciclabili, corsie bus, sensi unici, pedonali
-    c.faces.forEach(f => {
-      if (!built(f) || !f.mob) return;
-      const m = f.mob;
-      const seg = (r, col, w, dash) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(sx(r.a), sy(r.a)); ctx.lineTo(sx(r.b), sy(r.b)); ctx.stroke(); ctx.setLineDash([]); };
-      if (layers.ped) m.ped.forEach(r => { seg(r, '#141618', Math.max(2, 14 * cam.s)); seg(r, '#d6cfae', Math.max(1.5, 3 * cam.s), [2, 4]); });
-      if (layers.busLane && phase >= 2) m.busLane.forEach(r => seg(r, 'rgba(200,80,80,0.85)', Math.max(2, 7 * cam.s)));
-      if (layers.bike) {
-        m.bike.forEach(r => seg(r, '#6db36d', Math.max(1, 2.5 * cam.s), [6, 4]));
-        m.bikePath.forEach(r => seg(r, '#6db36d', Math.max(1.5, 4 * cam.s)));
-      }
-      if (layers.oneway && cam.s > 0.12) m.oneway.forEach(r => {
-        const d = sub(r.b, r.a), Ls = vlen(d), u = mul(d, 1 / (Ls || 1)), n = V(-u.y, u.x), k = Math.max(3, 4 / cam.s);
-        ctx.strokeStyle = '#a3a8a8'; ctx.lineWidth = 1.2;
-        for (let t = 30; t < Ls - 10; t += 64) {
-          const p = add(r.a, mul(u, t)), q = sub(p, mul(u, k));
-          ctx.beginPath(); ctx.moveTo(sx(add(q, mul(n, k * 0.7))), sy(add(q, mul(n, k * 0.7)))); ctx.lineTo(sx(p), sy(p)); ctx.lineTo(sx(sub(q, mul(n, k * 0.7))), sy(sub(q, mul(n, k * 0.7)))); ctx.stroke();
-        }
-      });
-    });
-
-    // metro + treno
-    if (layers.metro) {
-      if (phase >= 5) {
-        ctx.strokeStyle = '#232629'; ctx.lineWidth = Math.max(4, 20 * cam.s);
-        const rA = V(c.bounds.minX - 2000, c.railY), rB = V(c.bounds.maxX + 2000, c.railY);
-        ctx.beginPath(); ctx.moveTo(sx(rA), sy(rA)); ctx.lineTo(sx(rB), sy(rB)); ctx.stroke();
-        ctx.strokeStyle = '#8a7366'; ctx.lineWidth = 2; ctx.setLineDash([3, 5]); ctx.stroke(); ctx.setLineDash([]);
-        // diramazione merci verso l'industria
-        c.faces.forEach(f => f.services.forEach(s => {
-          if (s.kind !== 'CARGO' || phase < s.minPhase || !s.fp) return;
-          ctx.strokeStyle = '#8a7366'; ctx.lineWidth = 2; ctx.setLineDash([3, 5]);
-          const r0 = V(s.fp.c.x - 300, c.railY), rc = V(s.fp.c.x, c.railY);
-          ctx.beginPath(); ctx.moveTo(sx(r0), sy(r0)); ctx.quadraticCurveTo(sx(rc), sy(rc), sx(s.fp.c), sy(s.fp.c)); ctx.stroke(); ctx.setLineDash([]);
-        }));
-      }
-      const ml = tr.lines.filter(l => l.type === 'metro');
-      const ext = [];
-      if (phase >= 5 && ml.length) {
-        // la linea con il capolinea più vicino alla stazione la raggiunge; un'altra (se c'è) va all'aeroporto
-        const near = (q, skip) => { let best = null; ml.forEach((l, k) => { if (k === skip) return; [0, l.pts.length - 1].forEach(e => { const dd = vlen(sub(l.pts[e], q)); if (!best || dd < best.dd) best = { k, e, dd, q }; }); }); return best; };
-        const r = near(c.railStation, -1); ext.push(r);
-        const a = near(c.airport, ml.length > 1 ? r.k : -1); if (a && !(a.k === r.k && a.e === r.e)) ext.push(a);
-      }
-      ml.forEach((m, k) => {
-        const pts = m.pts.slice();
-        ext.forEach(x => { if (x.k !== k) return; if (x.e === 0) pts.unshift(x.q); else pts.push(x.q); });
-        if (pts.length < 2) return;
-        ctx.strokeStyle = 'rgba(82,107,107,0.45)'; ctx.lineWidth = 7;
-        smooth(pts); ctx.stroke();
-        ctx.strokeStyle = m.color; ctx.lineWidth = 2; ctx.setLineDash([10, 8]); smooth(pts); ctx.stroke(); ctx.setLineDash([]);
-        lineTag(pts[0], m.id, m.color);
-        pts.forEach(p => {
-          const r = 7;
-          ctx.fillStyle = '#111416'; ctx.fillRect(sx(p) - r, sy(p) - r, 2 * r, 2 * r);
-          ctx.strokeStyle = '#6f9090'; ctx.lineWidth = 1.5; ctx.strokeRect(sx(p) - r, sy(p) - r, 2 * r, 2 * r);
-          ctx.fillStyle = '#a3c0c0'; ctx.font = "bold 9px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('M', sx(p), sy(p) + 0.5);
-        });
-      });
-      if (phase >= 5) {
-        boxLabel(V(c.railStation.x, c.railStation.y - 30), 'STAZIONE', '#8a7366', 70, 18);
-        boxLabel(V(c.airport.x + 40, c.airport.y), 'AEROPORTO', '#526b6b', 90, 40);
-      }
-    }
-
-    // servizi
-    c.faces.forEach(f => {
-      if (!built(f)) return;
-      f.services.forEach(s => {
-        const def = SRV[s.kind];
-        if (def.park ? !layers.park : !layers.services) return;
-        if (!s.fp) return;
-        if (phase < s.minPhase) {
-          // spazio riservato: l'edificio arriva in una fase successiva
-          pathPoly(s.fp.poly); ctx.setLineDash([4, 4]); ctx.strokeStyle = def.color; ctx.globalAlpha = 0.6; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-          return;
-        }
-        pathPoly(s.fp.poly); ctx.fillStyle = '#16181a'; ctx.fill(); ctx.strokeStyle = def.color; ctx.lineWidth = 1.5; ctx.stroke();
-        const r = cam.s > 0.09 ? 9 : 5;
-        const X = sx(s.fp.c), Y = sy(s.fp.c);
-        ctx.fillStyle = '#0d0e10'; ctx.fillRect(X - r, Y - r, 2 * r, 2 * r);
-        ctx.strokeStyle = def.color; ctx.lineWidth = 1.5; ctx.strokeRect(X - r, Y - r, 2 * r, 2 * r);
-        if (r > 6) {
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          if (def.icon === 'P') { ctx.fillStyle = def.color; ctx.font = "bold 12px 'Cinzel', serif"; }
-          else { ctx.fillStyle = def.color; ctx.font = "11px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"; }
-          ctx.fillText(def.icon, X, Y + 1);
-          if (cam.s > 0.22) { ctx.font = "bold 8px 'Space Mono', monospace"; ctx.fillStyle = '#a3a8a8'; ctx.fillText(def.label.toUpperCase(), X, Y + r + 7); }
-        }
-      });
-    });
-
-    // selezione + quote
-    const sel = selId !== null ? c.faces[selId] : null;
-    if (sel) {
-      pathPoly(sel.poly); ctx.strokeStyle = '#d6cfae'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]);
-      if (layers.dims && built(sel)) drawDims(sel);
-    }
-
-    // lunghezze dei tratti
-    if (layers.len && layers.roads) {
-      ctx.font = "9px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      c.segs.forEach(g => {
-        if (g.phase > phase) return;
-        const A = [sx(g.a), sy(g.a)], B = [sx(g.b), sy(g.b)], sl = Math.hypot(B[0] - A[0], B[1] - A[1]);
-        const txt = fmtLen(g.L), w = ctx.measureText(txt).width + 6;
-        if (sl < w + 14) return;
-        let ang = Math.atan2(B[1] - A[1], B[0] - A[0]);
-        if (ang > Math.PI / 2) ang -= Math.PI; else if (ang < -Math.PI / 2) ang += Math.PI;
-        ctx.save(); ctx.translate((A[0] + B[0]) / 2, (A[1] + B[1]) / 2); ctx.rotate(ang);
-        ctx.fillStyle = g.art ? 'rgba(30,24,14,0.92)' : 'rgba(9,10,11,0.85)'; ctx.fillRect(-w / 2, -6, w, 12);
-        ctx.fillStyle = g.art ? '#e0b070' : '#cfc8b0'; ctx.fillText(txt, 0, 0.5);
-        ctx.restore();
-      });
-    }
-    // etichette
-    if (layers.labels) {
-      c.faces.forEach(f => {
-        if (!built(f)) return;
-        const C = centroid(f.poly);
-        const X = sx(C), Y = sy(C) - (cam.s > 0.15 ? 0 : 0);
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        const small = city.S * cam.s < 110;
-        ctx.font = small ? "bold 9px 'Cinzel', serif" : "bold 11px 'Cinzel', serif";
-        const t1 = f.name.toUpperCase(), t2 = DTYPE[f.type].label.toUpperCase() + ' · F' + f.phase;
-        const w = Math.max(ctx.measureText(t1).width, small ? 0 : 70) + 10;
-        ctx.fillStyle = 'rgba(9,10,11,0.72)';
-        if (small) { ctx.fillRect(X - w / 2, Y - 7, w, 14); ctx.fillStyle = '#d0ccbc'; ctx.fillText(t1, X, Y); return; }
-        ctx.fillRect(X - w / 2, Y - 14, w, 28);
-        ctx.fillStyle = '#d0ccbc'; ctx.fillText(t1, X, Y - 5);
-        ctx.font = "9px 'Space Mono', monospace"; ctx.fillStyle = '#948b76'; ctx.fillText(t2, X, Y + 8);
-      });
-    }
-
-    // incroci trascinabili (strumento TERRENO)
-    if (tool === 'terrain') {
-      c.nodes.forEach((row, j) => row.forEach((q, i) => {
-        const moved = P.moves[j + '_' + i];
-        ctx.fillStyle = moved ? '#c8904a' : 'rgba(9,10,11,0.85)'; ctx.strokeStyle = '#c8904a'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(sx(q), sy(q), 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      }));
-    }
-    // vento + scala
-    ctx.fillStyle = '#7a7063'; ctx.font = "10px 'Space Mono', monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText('VENTO ' + dirOf(V(-1, 0))[3] + '  (industria sottovento)', 10, 14);
-    const bar = niceBar(120 / cam.s);
-    ctx.strokeStyle = '#a3a8a8'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(10, Hc - 28); ctx.lineTo(10 + bar * cam.s, Hc - 28); ctx.stroke();
-    ctx.fillStyle = '#a3a8a8'; ctx.fillText(bar >= 1000 ? (bar / 1000) + ' km' : bar + ' m', 14 + bar * cam.s, Hc - 28);
-  }
-  function lineTag(p, txt, col) {
-    ctx.font = "bold 9px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const w = ctx.measureText(txt).width + 8, X = sx(p) - 14, Y = sy(p) - 12;
-    ctx.fillStyle = '#0d0e10'; ctx.fillRect(X - w / 2, Y - 7, w, 14); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(X - w / 2, Y - 7, w, 14);
-    ctx.fillStyle = col; ctx.fillText(txt, X, Y);
-  }
-  function niceBar(m) { const s = [50, 100, 200, 250, 500, 1000, 2000, 5000]; let r = s[0]; s.forEach(v => { if (v <= m) r = v; }); return r; }
-  function drawStop(p, col, r) {
-    ctx.beginPath(); ctx.arc(sx(p), sy(p), r, 0, Math.PI * 2); ctx.fillStyle = '#0a0b0c'; ctx.fill();
-    ctx.lineWidth = 1.5; ctx.strokeStyle = col; ctx.stroke();
-  }
-  function boxLabel(p, txt, col, w, h) {
-    const W = Math.max(w * cam.s, 58), H = Math.max(h * cam.s, 16);
-    ctx.fillStyle = '#17181a'; ctx.fillRect(sx(p) - W / 2, sy(p) - H / 2, W, H);
-    ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.strokeRect(sx(p) - W / 2, sy(p) - H / 2, W, H);
-    ctx.fillStyle = '#a3a8a8'; ctx.font = "bold 9px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(txt, sx(p), sy(p));
-  }
-  function smooth(pts) {
-    ctx.beginPath(); ctx.moveTo(sx(pts[0]), sy(pts[0]));
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-      const c1 = add(p1, mul(sub(p2, p0), 1 / 6)), c2 = sub(p2, mul(sub(p3, p1), 1 / 6));
-      ctx.bezierCurveTo(sx(c1), sy(c1), sx(c2), sy(c2), sx(p2), sy(p2));
-    }
-  }
-  function drawDims(f) {
-    // quote tra le linee parallele al fronte, lungo una linea laterale alla spina
-    const ul = f.uLines, si = ul.findIndex(l => l.spine);
-    const uq = si >= 0 && si + 1 < ul.length ? (ul[si].pos + ul[si + 1].pos) / 2 : 40;
-    const pts = [{ pos: 0, type: f.frontType, front: true }].concat(f.vLines.filter(l => l.pos > 0));
-    ctx.font = "bold 9px 'Space Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = f.toW(uq, pts[i].pos), b = f.toW(uq, pts[i + 1].pos);
-      if (!inConvex(b, f.poly)) break;
-      ctx.strokeStyle = '#d6cfae'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(sx(a), sy(a)); ctx.lineTo(sx(b), sy(b)); ctx.stroke();
-      const d = pts[i + 1].pos - pts[i].pos, m = lerp(a, b, 0.5);
-      const txt = unit === 'm' ? Math.round(d) + ' m' : (d / 8).toFixed(d % 8 ? 1 : 0) + 'c';
-      const w = ctx.measureText(txt).width + 6;
-      ctx.fillStyle = 'rgba(9,10,11,0.9)'; ctx.fillRect(sx(m) - w / 2, sy(m) - 7, w, 14);
-      ctx.fillStyle = pts[i + 1].type === 'medium' || pts[i].type === 'medium' || pts[i].front ? '#c8904a' : '#d6cfae';
-      ctx.fillText(txt, sx(m), sy(m));
-    }
+    if (s.tip) mk('div', 'g-tip', s.tip);
+    const n = mk('div', 'g-next'); mk('b', '', i < LAST ? 'Vai avanti quando' : 'E poi', n); n.appendChild(document.createTextNode(s.next));
+    mk('div', 'g-sum', 'Ordine di grandezza a fine passo: ' + round(t.res).toLocaleString('it-IT') + ' abitanti, ' + round(t.jobs).toLocaleString('it-IT') + ' posti di lavoro.');
   }
 
-  // ---------------------------------------------------------------- pannelli
-  function cityTotals() {
-    let res = 0, jobs = 0, nb = 0, bus = 0, busVeh = 0, conflicts = 0, trans = 0, ok = 0;
-    city.faces.forEach(f => {
-      if (!built(f)) return;
-      nb++; res += f.stats.res; jobs += f.stats.jobs;
-      if (phase >= 2 && f.bus && f.type !== 'parco') { bus++; busVeh += busVehicles(f); }
-    });
-    Object.values(city.edges).forEach(e => {
-      const sc = seamClass(e); if (!sc) return;
-      if (sc.cls === 'bad') conflicts++; else if (sc.cls === 'warn') trans++; else ok++;
-    });
-    return { res, jobs, nb, bus, busVeh, conflicts, trans, ok };
+  function render(refit) {
+    [...$('gSteps').querySelectorAll('button')].forEach((b, i) => { b.className = i < S.step ? 'done' : ''; if (i === S.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    [...$('gViews').children].forEach(b => { const on = b.dataset.view === S.view; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+    $('gPrev').disabled = S.step === 0; $('gNext').disabled = S.step === LAST;
+    $('gSide').value = S.side; $('gFlip').value = S.flip; $('gUnit').value = S.unit;
+    card(); save(); if (refit) fit(); else draw();
   }
-  const MODE = [['piedi', '#d6cfae'], ['bici', '#6db36d'], ['TPL', '#6f9fa0'], ['auto', '#c85050']];
-  function splitBar(v) {
-    const s = v.reduce((a, b) => a + b, 0) || 1;
-    const bar = '<div style="display:flex;height:8px;margin:3px 0 2px;min-width:150px">' + v.map((x, m) => '<span style="flex:' + x / s + ';background:' + MODE[m][1] + '"></span>').join('') + '</div>';
-    return bar + v.map((x, m) => '<span style="color:' + MODE[m][1] + '">' + MODE[m][0] + ' ' + Math.round(100 * x / s) + '%</span>').join(' · ');
-  }
-  function busVehicles(f) { return Math.max(2, Math.min(10, Math.round(f.stats.res / 2500 + f.stats.jobs / 4000) + 1)); }
-  function popWithin(pred) { let s = 0; city.faces.forEach(f => { if (built(f) && pred(f)) s += f.stats.res + f.stats.jobs * 0.5; }); return s; }
+  const go = i => { S.step = Math.min(LAST, Math.max(0, i)); render(true); };
 
-  function renderInfo() {
-    const t = cityTotals();
-    let h = '<h4>Città · Fase ' + phase + '</h4>';
-    h += kv('Moduli costruiti', t.nb + ' / ' + city.faces.length);
-    h += kv('Area urbana', (t.nb * city.S * city.S / 1e6).toFixed(1) + ' km²');
-    h += kv('Abitanti (stima)', fmtInt(t.res));
-    h += kv('Posti di lavoro (stima)', fmtInt(t.jobs));
-    h += kv('Cuciture', '<span class="good">' + t.ok + '</span> · <span class="badc">' + t.conflicts + '</span> · <span class="warnc">' + t.trans + '</span>');
-    const tr = city.transit[phase], ev = evaluate(tr, scen());
-    h += kv('Spostamenti casa-lavoro', fmtInt(ev.trips) + ' / giorno');
-    h += kv('Come si spostano (stima)', splitBar(ev.tot));
-    const hot = ev.vc.filter(v => v >= 0.9).length, warm = ev.vc.filter(v => v >= 0.6 && v < 0.9).length;
-    h += kv('Arterie nell\'ora di punta', '<span class="badc">' + hot + ' congestionate</span> · <span class="warnc">' + warm + ' cariche</span> / ' + ev.vc.length);
-    if (phase >= 2) h += kv('Circolari di quartiere', t.bus + ' (' + t.busVeh + ' bus)');
-    tr.lines.forEach((l, li) => {
-      const st = ev.lineStats[li];
-      h += kv(l.name, (l.len / 1000).toFixed(1) + ' km · ' + st.veh + (l.type === 'metro' ? ' treni' : ' mezzi') + ' · ogni ' + Math.round(st.headway) + ' min<br><span style="color:var(--muted);font-weight:normal">' + fmtInt(st.peakPax) + ' pass./h nel tratto più carico</span>');
-    });
-    if (phase >= 2) h += kv('Industria specializzata', 'area sottovento, fuori griglia');
-    if (phase >= 5) h += kv('Treno esterno', 'stazione + scalo merci');
-    document.getElementById('cityInfo').innerHTML = h;
-
-    const f = selId !== null ? city.faces[selId] : null;
-    const el = document.getElementById('districtInfo');
-    if (!f) { el.innerHTML = '<h4>Quartiere</h4><div style="color:var(--muted)">Clicca un modulo sulla mappa per vedere orientamento, cuciture, isolati e consigli.</div>'; return; }
-    let d = '<h4>' + f.name + ' · ' + DTYPE[f.type].label + '</h4>';
-    if (f.off) { el.innerHTML = '<h4>Modulo escluso</h4><div style="color:var(--muted)">Terreno non edificabile (acqua, pendenza, riserva). La crescita lo aggira: i moduli dietro arrivano dai vicini. Con TERRENO attivo, clicca il modulo per riattivarlo.</div>'; return; }
-    if (!built(f)) d += '<div class="warnc" style="margin-bottom:6px;">Non ancora costruito: arriva in fase ' + f.phase + '.</div>';
-    d += kv('Fase di costruzione', f.phase);
-    d += kv('Orientamento griglia', deg(((f.theta % Math.PI) + Math.PI) % Math.PI).toFixed(1) + '°');
-    d += kv('Fronte', roadAt(f.frontType, phase) !== f.frontType ? ROAD.medium.label + ' → ' + ROAD[f.frontType].label.split(' (')[0] + ' dalla fase ' + LARGE_PHASE : ROAD[f.frontType].label);
-    d += kv('Prima locale dal fronte', fmtD(f.firstCtc));
-    d += kv('Isolati pieni', f.stats.pieno);
-    d += kv('Residui (servizi/verde)', f.stats.residuo + f.stats.profondo);
-    d += kv('Abitanti / lavoro (stima)', fmtInt(f.stats.res) + ' / ' + fmtInt(f.stats.jobs));
-    const zs = Object.entries(f.stats.zoneArea).sort((a, b) => b[1] - a[1]);
-    if (zs.length) d += kv('Zone principali', zs.slice(0, 3).map(([z, a]) => '<span style="color:' + ZCOL[z] + ';filter:brightness(1.8)">■</span> ' + ZNAME[z] + ' ' + (a / 10000).toFixed(1) + ' ha').join('<br>'));
-    if (f.services.length) d += kv('Servizi', f.services.map(s => {
-      const def = SRV[s.kind];
-      return '<span title="' + def.name + (def.unlock ? ' · ' + def.unlock : '') + '">' + def.label + ' ' + def.w + '×' + def.d + 'c</span>' +
-        (s.minPhase > f.phase ? ' (F' + s.minPhase + ')' : '') + (s.fp ? '' : ' <span class="badc">non entra</span>');
-    }).join('<br>'));
-    if (f.mob) {
-      const km = a => (a.reduce((s, r) => s + vlen(sub(r.b, r.a)), 0) / 1000).toFixed(1) + ' km';
-      const mm = [];
-      if (f.mob.bike.length) mm.push('ciclabili ' + km(f.mob.bike));
-      if (f.mob.bikePath.length) mm.push('piste ' + km(f.mob.bikePath));
-      if (f.mob.busLane.length) mm.push('corsie bus ' + km(f.mob.busLane) + (phase < 2 ? ' (F2)' : ''));
-      if (f.mob.oneway.length) mm.push(f.mob.oneway.length + ' tratti a senso unico');
-      if (f.mob.ped.length) mm.push('pedonali ' + km(f.mob.ped));
-      if (mm.length) d += kv('Mobilità', mm.join('<br>'));
-    }
-    {
-      const tr = city.transit[phase], ev = evaluate(tr, scen()), k = ev.modIdx.get(f.id);
-      if (k !== undefined && ev.byMod[k].some(x => x > 0)) d += kv('Chi parte da qui va in', splitBar(ev.byMod[k]));
-      const served = tr.lines.filter(l => l.stops.some(st => tr.mods[st.k] === f)).map(l => '<span style="color:' + l.color + '">' + l.name + '</span>');
-      d += kv('Linee', served.length ? served.join(', ') : '<span class="warnc">nessuna linea tra moduli</span>');
-    }
-    if (f.bus && f.type !== 'parco') d += kv('Circolare di quartiere', (f.bus.len / 1000).toFixed(1) + ' km · ' + busVehicles(f) + ' veicoli');
-
-    // consigli automatici
-    const tips = [];
-    if (f.snapped !== null && f.snapped !== undefined && Math.abs(f.snapDelta) > 1e-6) {
-      tips.push(['warn', 'Griglia ereditata da <b>' + city.faces[f.snapped].name + '</b> (ruotata di ' + Math.abs(deg(f.snapDelta)).toFixed(1) + '°): strade parallele al vicino, ma il fronte non è più parallelo alla griglia. Vale la pena solo se la continuità visiva conta più dei lotti persi.']);
-    }
-    const SIDE = ['nord', 'est', 'sud', 'ovest'];
-    f.ekeys.forEach((k, e) => {
-      const ed = city.edges[k], d = sideAngle(ed, f), cl = angCls(d);
-      const nb = f.nb[e] >= 0 ? ' (verso ' + city.faces[f.nb[e]].name + ')' : ' (bordo città)';
-      if (cl === 'bad') tips.push(['bad', 'Lato ' + SIDE[e] + nb + ': arteria storta di ' + d.toFixed(1) + '° rispetto alla griglia → strisce sottili e lotti che non crescono. Rendila parallela alla griglia oppure curvala decisamente (&gt;12°).']);
-      else if (cl === 'warn') tips.push(['warn', 'Lato ' + SIDE[e] + nb + ': ' + d.toFixed(1) + '° → transizione netta. I triangoli vanno a servizi, parcheggi o parchi.']);
-    });
-    f.services.filter(s => s.fp && s.fp.dedicated).forEach(s => { const def = SRV[s.kind]; tips.push(['warn', def.label + ' (' + def.w + '×' + def.d + ' celle) è più profondo di un isolato: ha un lotto dedicato, le strade locali che lo attraverserebbero sono state tolte. Decidilo prima di tracciarle.']); });
-    f.services.filter(s => !s.fp).forEach(s => { const def = SRV[s.kind]; tips.push(['bad', def.label + ' (' + def.name + ', ' + def.w + '×' + def.d + ' celle = ' + def.w * 8 + '×' + def.d * 8 + ' m) non entra in nessun isolato libero: serve un residuo più grande o un isolato dedicato.']); });
-    if (f.hop === 0 && phase === 1) tips.push(['warn', 'Fase 1 (M0–1): niente scuole, polizia e pompieri. Lascia libero lo spazio dove andranno (riquadri tratteggiati dalla fase 2).']);
-    if (f.stats.profondo) tips.push(['warn', f.stats.profondo + ' strisce più profonde di 6+6 celle: aggiungi un vicolo (8 m) nel mezzo o usale per servizi e parcheggi.']);
-    if (f.stats.residuo + f.stats.profondo > f.services.length + 2) tips.push(['', 'Residui liberi oltre ai servizi: piazze, parchi di quartiere, parcheggi. Non zonizzarli a forza.']);
-    if (f.hop === 0) tips.push(['', 'Borgo storico: resta a bassa densità. Densifica nei moduli nuovi invece di demolire.']);
-    if (f.ind0) tips.push(['warn', 'Ramo industriale: serve dalla fondazione (M0) per dare lavoro ai primi abitanti, ma sta fuori dalla città: sottovento, oltre una fascia libera, con il suo raccordo autostradale per i camion. Qui vanno anche discarica (M1) e deposito bus.']);
-    if (f.type === 'industria') tips.push(['', 'Sottovento rispetto alla città e vicino all\'autostrada. I camion devono raggiungere l\'arteria senza attraversare quartieri.']);
-    if (f.type === 'centro') tips.push(['', 'Centro: le locali parallele al fronte diventano coppie di sensi unici (versi alternati), le due accanto alla spina diventano pedonali fino al collettore. Le pedonali vanno servite: i mezzi di servizio le percorrono in un solo senso.']);
-    if (f.mob && f.mob.bike.length) tips.push(['', 'Corsie ciclabili su spina e collettore al posto della sosta a bordo strada: chi parcheggia usa le locali o i parcheggi.']);
-    {
-      const tr = city.transit[phase], ev = evaluate(tr, scen()), k = ev.modIdx.get(f.id);
-      if (k !== undefined) {
-        const v = ev.byMod[k], s = v.reduce((a, b) => a + b, 0) || 1, car = v[3] / s;
-        const served = tr.lines.some(l => l.stops.some(st => tr.mods[st.k] === f));
-        if (car > 0.6 && !served && phase >= 2) tips.push(['bad', 'Qui l\'auto vince (' + Math.round(car * 100) + '%): nessuna linea collega il modulo agli altri. Serve una fermata sul fronte o una linea bus verso il polo di lavoro più vicino.']);
-        else if (car > 0.6) tips.push(['warn', 'Auto al ' + Math.round(car * 100) + '%: prova sosta a pagamento, corsie bus o ciclabili e guarda come cambia la ripartizione.']);
-      }
-    }
-    if (f.station && phase >= f.station) tips.push(['good', 'Stazione metro sull\'incrocio spina × collettore: è l\'hub del modulo, bus e P&amp;R convergono qui.']);
-    if (tips.length) d += '<ul class="tips" style="margin-top:8px;">' + tips.map(t => '<li class="t-' + t[0] + '">' + t[1] + '</li>').join('') + '</ul>';
-    el.innerHTML = d;
-  }
-  const kv = (k, v) => '<div class="kv"><span>' + k + '</span><span>' + v + '</span></div>';
-  const fmtD = m => unit === 'm' ? Math.round(m) + ' m' : (m / 8) + ' celle';
-  const trim = (x, k) => (+x.toFixed(k)).toString();
-  function fmtLen(L) { return unit === 'm' ? trim(L, 1) + ' m' : trim(L / CELL, 1) + 'c'; }
-
-  // ---------------------------------------------------------------- controlli
-  function regen(keepView) {
-    city = generate(P);
-    if (selId !== null && selId >= city.faces.length) selId = null;
-    if (!keepView) fit();
-    draw(); renderInfo();
-  }
-  function setPhase(p) {
-    phase = p;
-    document.querySelectorAll('[data-phase]').forEach(b => b.classList.toggle('active', +b.dataset.phase === p));
-    draw(); renderInfo();
-  }
-  document.querySelectorAll('[data-phase]').forEach(b => b.addEventListener('click', () => setPhase(+b.dataset.phase)));
-  document.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.layer; layers[k] = !layers[k]; b.classList.toggle('active', layers[k]); draw(); renderInfo();
-  }));
-  document.getElementById('btn-unit').addEventListener('click', e => {
-    unit = unit === 'm' ? 'c' : 'm'; e.target.textContent = unit === 'm' ? 'UNITÀ: METRI' : 'UNITÀ: CELLE'; draw(); renderInfo();
+  STEPS.forEach((s, i) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.textContent = i + 1; b.title = s.title; b.setAttribute('aria-label', 'Passo ' + (i + 1) + ': ' + s.title);
+    b.addEventListener('click', () => go(i)); li.appendChild(b); $('gSteps').appendChild(li);
   });
-  const seedIn = document.getElementById('seedInput');
-  document.getElementById('btn-new').addEventListener('click', () => { P.seed = Math.floor(Math.random() * 99999) + 1; seedIn.value = P.seed; selId = null; regen(); });
-  seedIn.addEventListener('change', () => { P.seed = Math.max(1, parseInt(seedIn.value, 10) || 1); selId = null; regen(); });
-  document.getElementById('btn-align').addEventListener('click', e => {
-    P.align = !P.align; e.target.classList.toggle('active', P.align); e.target.textContent = 'ALLINEA MODULI: ' + (P.align ? 'ON' : 'OFF'); regen(true);
-  });
-  const sliders = [
-    ['sl-n', 'v-n', v => { P.n = v; selId = null; P.excl = {}; P.moves = {}; P.i0 = null; }, v => v + ' × ' + v, false],
-    ['sl-S', 'v-S', v => { P.S = v; }, v => v + ' m', false],
-    ['sl-org', 'v-org', v => { P.org = v / 100; }, v => v + '%', true],
-    ['sl-tol', 'v-tol', v => { P.tol = v; }, v => v + '°', true]
-  ];
-  sliders.forEach(([id, vid, set, fmt, keep]) => {
-    const el = document.getElementById(id), out = document.getElementById(vid);
-    out.textContent = fmt(+el.value);
-    el.addEventListener('input', () => { set(+el.value); out.textContent = fmt(+el.value); regen(keep); });
-  });
+  [...$('gViews').children].forEach(b => b.addEventListener('click', () => { S.view = b.dataset.view; render(false); }));
+  $('gPrev').addEventListener('click', () => go(S.step - 1));
+  $('gNext').addEventListener('click', () => go(S.step + 1));
+  $('gIn').addEventListener('click', () => zoom(0.75)); $('gOut').addEventListener('click', () => zoom(1.33)); $('gFit').addEventListener('click', fit);
+  $('gSide').addEventListener('change', e => { S.side = +e.target.value; render(true); });
+  $('gFlip').addEventListener('change', e => { S.flip = +e.target.value; render(true); });
+  $('gUnit').addEventListener('change', e => { S.unit = e.target.value; render(false); });
+  $('gReset').addEventListener('click', () => { if (confirm('Cancello le spunte e torno al passo 1?')) { S.done = {}; go(0); } });
 
-  // pan / zoom / selezione
-  let drag = null;
-  const local = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  function nodeAt(X, Y) {
-    let best = null;
-    city.nodes.forEach((row, j) => row.forEach((q, i) => { const d = Math.hypot(sx(q) - X, sy(q) - Y); if (d < 12 && (!best || d < best.d)) best = { j, i, d }; }));
-    return best;
-  }
-  canvas.addEventListener('pointerdown', e => {
-    const [X, Y] = local(e);
-    const nd = tool === 'terrain' ? nodeAt(X, Y) : null;
-    drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false, node: nd, base: nd ? city.nodes[nd.j][nd.i] : null };
-    canvas.setPointerCapture(e.pointerId);
-  });
-  const tip = document.getElementById('segTip');
-  function segAt(X, Y) {
-    let best = null;
-    city.segs.forEach(g => {
-      if (g.phase > phase || !layers.roads) return;
-      const ax = sx(g.a), ay = sy(g.a), bx = sx(g.b), by = sy(g.b), dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1;
-      const t = Math.max(0, Math.min(1, ((X - ax) * dx + (Y - ay) * dy) / l2)), d = Math.hypot(ax + t * dx - X, ay + t * dy - Y);
-      const tol = Math.max(5, ROAD[roadAt(g.type, phase)].w * cam.s / 2 + 2);
-      if (d < tol && (!best || d < best.d)) best = { g, d };
-    });
-    return best && best.g;
-  }
-  function showTip(e) {
-    const [X, Y] = local(e), g = segAt(X, Y);
-    if (!g) { tip.style.display = 'none'; return; }
-    const t = roadAt(g.type, phase), cells = g.L / CELL;
-    tip.innerHTML = g.what + ' · ' + ROAD[t].label.split(' (')[0] + (t !== g.type ? ' (poi grande)' : '') + '<br><b>' + trim(g.L, 2) + ' m</b> · ' + trim(cells, 2) + ' celle' + (Math.abs(cells - Math.round(cells)) < 0.01 ? '' : ' <span style="color:#948b76">(' + Math.floor(cells) + ' celle intere + ' + trim(g.L - Math.floor(cells) * CELL, 1) + ' m)</span>');
-    tip.style.display = 'block';
-    tip.style.left = Math.min(X + 14, Wc - tip.offsetWidth - 4) + 'px'; tip.style.top = Math.max(4, Y - 40) + 'px';
-  }
-  canvas.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
-  canvas.addEventListener('pointermove', e => {
-    if (!drag) { if (layers.len) showTip(e); else tip.style.display = 'none'; return; }
-    tip.style.display = 'none';
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; canvas.classList.add('dragging'); }
-    if (!drag.moved) return;
-    if (drag.node) {
-      const [X, Y] = local(e), w = toWorld(X, Y);
-      drag.to = V(q8(w.x), q8(w.y));
-      draw();
-      // anteprima: le quattro arterie che toccano l'incrocio
-      const { j, i } = drag.node, nb = [[j - 1, i], [j + 1, i], [j, i - 1], [j, i + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a <= city.n && b <= city.n);
-      ctx.strokeStyle = '#c8904a'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
-      nb.forEach(([a, b]) => { const q = city.nodes[a][b]; ctx.beginPath(); ctx.moveTo(sx(drag.to), sy(drag.to)); ctx.lineTo(sx(q), sy(q)); ctx.stroke(); });
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#c8904a'; ctx.beginPath(); ctx.arc(sx(drag.to), sy(drag.to), 6, 0, Math.PI * 2); ctx.fill();
-      return;
+  // ---- trascinamento, rotella, due dita
+  const pt = new Map();
+  const at = e => { const r = svg.getBoundingClientRect(); return [vb.x + (e.clientX - r.left) / r.width * vb.w, vb.y + (e.clientY - r.top) / r.height * vb.h]; };
+  svg.addEventListener('pointerdown', e => { pt.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener('pointermove', e => {
+    const o = pt.get(e.pointerId); if (!o) return;
+    const k = vb.w / svg.clientWidth, n = [e.clientX, e.clientY];
+    if (pt.size === 1) { vb.x -= (n[0] - o[0]) * k; vb.y -= (n[1] - o[1]) * k; pt.set(e.pointerId, n); draw(); }
+    else if (pt.size === 2) {
+      const q = [...pt.entries()].find(x => x[0] !== e.pointerId)[1], d0 = Math.hypot(o[0] - q[0], o[1] - q[1]), d1 = Math.hypot(n[0] - q[0], n[1] - q[1]);
+      pt.set(e.pointerId, n);
+      if (d0 > 5 && d1 > 5) { const m = at({ clientX: (n[0] + q[0]) / 2, clientY: (n[1] + q[1]) / 2 }); zoom(d0 / d1, m[0], m[1]); }
     }
-    cam.x = drag.cx - dx / cam.s; cam.y = drag.cy - dy / cam.s; draw();
   });
-  canvas.addEventListener('pointerup', e => {
-    if (drag && drag.node && drag.moved && drag.to) moveNode(drag.node, drag.base, drag.to);
-    else if (drag && !drag.moved) {
-      const [X, Y] = local(e), w = toWorld(X, Y);
-      const f = city.faces.find(ff => inConvex(w, ff.poly));
-      if (tool === 'terrain' && f && f.i >= 0) toggleExcl(f);
-      else if (tool === 'borgo' && f) setBorgo(f);
-      else { selId = f ? (selId === f.id ? null : f.id) : null; draw(); renderInfo(); }
-    }
-    drag = null; canvas.classList.remove('dragging');
-  });
-
-  // ---------------------------------------------------------------- adattamento alla mappa
-  let tool = null;
-  P.excl = {}; P.moves = {}; P.i0 = null;
-  const hint = document.getElementById('editHint');
-  function say(msg) { hint.style.display = msg ? '' : 'none'; hint.textContent = msg || ''; }
-  function setTool(t) {
-    tool = tool === t ? null : t;
-    document.getElementById('btn-terrain').classList.toggle('active', tool === 'terrain');
-    document.getElementById('btn-borgo').classList.toggle('active', tool === 'borgo');
-    say(tool === 'terrain' ? 'TERRENO: clicca un modulo per escluderlo o riattivarlo (acqua, pendenze). Trascina un incrocio (pallino) per piegare le arterie sul terreno: si sposta a passi di 8 m.'
-      : tool === 'borgo' ? 'SPOSTA BORGO: clicca un modulo della fila lungo l\'autostrada.' : '');
-    draw();
-  }
-  function toggleExcl(f) {
-    if (f === city.origin) { say('Il borgo non si può escludere: spostalo prima con SPOSTA BORGO.'); return; }
-    const key = f.i + '_' + f.j;
-    if (P.excl[key]) delete P.excl[key]; else P.excl[key] = true;
-    if (selId === f.id) selId = null;
-    regen(true);
-  }
-  function setBorgo(f) {
-    if (f.j !== city.n - 1) { say('Il borgo nasce sulla fila che tocca l\'autostrada: scegli un modulo di quella fila.'); return; }
-    P.i0 = f.i; delete P.excl[f.i + '_' + f.j];
-    selId = null; tool = 'borgo'; setTool('borgo');
-    regen(true);
-  }
-  function moveNode(nd, base, to) {
-    const { j, i } = nd, n = city.n, test = city.nodes.map(r => r.slice());
-    test[j][i] = to;
-    for (let b = Math.max(0, j - 1); b <= Math.min(n - 1, j); b++) for (let a = Math.max(0, i - 1); a <= Math.min(n - 1, i); a++) {
-      if (!isConvex([test[b][a], test[b][a + 1], test[b + 1][a + 1], test[b + 1][a]])) { say('Spostamento annullato: un modulo diventerebbe concavo. Sposta l\'incrocio di meno.'); draw(); return; }
-    }
-    const key = j + '_' + i, old = P.moves[key] || V(0, 0);
-    P.moves[key] = V(old.x + to.x - base.x, old.y + to.y - base.y);
-    say('Incrocio spostato di ' + Math.round(vlen(P.moves[key])) + ' m in tutto (multipli di 8).');
-    regen(true);
-  }
-  function updOrient() {
-    document.getElementById('btn-hw').textContent = 'AUTOSTRADA: ' + dirOf(V(0, 1))[2];
-    document.getElementById('btn-wind').textContent = 'INDUSTRIA: ' + dirOf(V(-1, 0))[2];
-  }
-  document.getElementById('btn-hw').addEventListener('click', () => { view.rot = (view.rot + 1) % 4; updOrient(); fit(); draw(); });
-  document.getElementById('btn-wind').addEventListener('click', () => { view.flip = !view.flip; updOrient(); fit(); draw(); });
-  document.getElementById('btn-terrain').addEventListener('click', () => setTool('terrain'));
-  document.getElementById('btn-borgo').addEventListener('click', () => setTool('borgo'));
-  document.getElementById('btn-reset').addEventListener('click', () => { P.excl = {}; P.moves = {}; P.i0 = null; selId = null; say(''); regen(true); });
-  function zoomAt(X, Y, k) {
-    const before = toView(X, Y);
-    cam.s = Math.max(0.02, Math.min(3, cam.s * k));
-    const after = toView(X, Y);
-    cam.x += before.x - after.x; cam.y += before.y - after.y;
-    draw();
-  }
-  canvas.addEventListener('wheel', e => {
-    e.preventDefault();
-    const r = canvas.getBoundingClientRect();
-    zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015));
-  }, { passive: false });
-  document.getElementById('z-in').addEventListener('click', () => zoomAt(Wc / 2, Hc / 2, 1.4));
-  document.getElementById('z-out').addEventListener('click', () => zoomAt(Wc / 2, Hc / 2, 1 / 1.4));
-  document.getElementById('z-fit').addEventListener('click', () => { fit(); draw(); });
-  window.addEventListener('resize', resize);
-
-  resize();
-  regen();
-  setPhase(1);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
+  ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, e => pt.delete(e.pointerId)));
+  // la rotella ingrandisce solo con Ctrl, così la pagina continua a scorrere
+  svg.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const m = at(e); zoom(e.deltaY > 0 ? 1.15 : 0.87, m[0], m[1]); }, { passive: false });
+  new ResizeObserver(fit).observe(svg);
+  render(true);
 })();
 </script>
 </body>

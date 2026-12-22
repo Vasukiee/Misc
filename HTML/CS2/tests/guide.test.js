@@ -1,0 +1,88 @@
+// Verifica della città guida: node HTML/CS2/tests/guide.test.js
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
+const html = fs.readFileSync(path.join(__dirname, '..', 'cs2-reference.html'), 'utf8');
+const m = html.match(/<script id="guide-model">([\s\S]*?)<\/script>/);
+assert(m, 'manca lo script guide-model');
+const G = vm.runInNewContext(m[1] + '\n;GUIDE', {});
+const N = G.STEPS.length;
+let n = 0;
+const test = (name, fn) => { fn(); n++; console.log('ok  ' + name); };
+const all = fn => { for (let i = 0; i < N; i++) fn(G.stateAt(i), i, G.STEPS[i]); };
+const HALF = { small: 8, medium: 12, large: 16 };
+const roadBox = r => r.a[0] === r.b[0]
+  ? [r.a[0] - HALF[r.t], Math.min(r.a[1], r.b[1]), r.a[0] + HALF[r.t], Math.max(r.a[1], r.b[1])]
+  : [Math.min(r.a[0], r.b[0]), r.a[1] - HALF[r.t], Math.max(r.a[0], r.b[0]), r.a[1] + HALF[r.t]];
+const box = q => [q.x, q.y, q.x + q.w * 8, q.y + q.h * 8];
+const hit = (p, q) => p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3];
+const show = o => JSON.stringify(o);
+
+test('da 10 a 15 passi, milestone mai in calo', () => {
+  assert(N >= 10 && N <= 15);
+  for (let i = 1; i < N; i++) assert(G.STEPS[i].m >= G.STEPS[i - 1].m);
+});
+test('ogni passo ha perché, segnale per proseguire e qualcosa da fare', () => G.STEPS.forEach(s => {
+  assert(s.title && s.why && s.next, s.title);
+  assert(s.roads.length + s.zones.length + s.services.length > 0, s.title);
+}));
+test('strade dritte, ogni tratto tra due incroci è un multiplo di 8 m', () => all((st, i) => {
+  st.roads.forEach(r => assert(r.a[0] === r.b[0] || r.a[1] === r.b[1], show(r)));
+  G.segments(i).forEach(s => assert(s.len > 0 && s.len % 8 === 0, i + ' ' + show(s)));
+}));
+test('nessun tratto sotto i 100 m', () => all((st, i) => G.segments(i).forEach(s => assert(s.len >= 100, i + ' ' + show(s)))));
+test('zone ed edifici a celle intere', () => all(st => st.zones.concat(st.services).forEach(q =>
+  assert(Number.isInteger(q.w) && Number.isInteger(q.h) && q.w > 0 && q.h > 0, show(q)))));
+test('niente si sovrappone: strade, zone, edifici', () => all((st, i) => {
+  const items = st.zones.concat(st.services);
+  items.forEach((p, a) => {
+    items.slice(a + 1).forEach(q => assert(!hit(box(p), box(q)), i + ' ' + show(p) + show(q)));
+    st.roads.forEach(r => assert(!hit(box(p), roadBox(r)), i + ' ' + show(p) + show(r)));
+  });
+}));
+test('ogni cella zonizzata è entro 6 celle dal bordo di una strada', () => all((st, i) => st.zones.filter(z => z.z !== 'PARK').forEach(z => {
+  for (let c = 0; c < z.w; c++) for (let d = 0; d < z.h; d++) {
+    const x = z.x + c * 8 + 4, y = z.y + d * 8 + 4;
+    const ok = st.roads.some(r => { const b = roadBox(r);
+      return (x > b[0] && x < b[2] && Math.max(b[1] - y, y - b[3]) <= 48) || (y > b[1] && y < b[3] && Math.max(b[0] - x, x - b[2]) <= 48); });
+    assert(ok, i + ' ' + show(z) + ' cella ' + c + ',' + d);
+  }
+})));
+test('ogni edificio di servizio tocca una strada (al massimo 8 m)', () => all((st, i) => st.services.forEach(s => {
+  const b = box(s), g = [b[0] - 8.1, b[1] - 8.1, b[2] + 8.1, b[3] + 8.1];
+  assert(st.roads.some(r => hit(g, roadBox(r))), i + ' ' + show(s));
+})));
+test('nulla prima del suo sblocco', () => G.STEPS.forEach(s => {
+  s.zones.forEach(z => assert(G.ZONES[z.z].m <= s.m, s.title + ' ' + z.z));
+  s.services.forEach(v => assert(G.SERVICES[v.k].m <= s.m, s.title + ' ' + v.k));
+}));
+test('strade grandi solo dalla M1', () => all((st, i, s) => { if (s.m < 1) assert(!st.roads.some(r => r.t === 'large'), s.title); }));
+test('nessun edificio a filo del viale prima che sia allargato', () => all((st, i) => {
+  const med = st.roads.filter(r => r.viale && r.t !== 'large');
+  st.zones.concat(st.services).forEach(q => med.forEach(r => {
+    const b = roadBox(r); assert(!hit(box(q), [b[0] - 4, b[1], b[2] + 4, b[3]]), i + ' ' + show(q));
+  }));
+}));
+test('fino all\'acquisto di caselle tutto sta nell\'area iniziale', () => all((st, i, s) => {
+  if (G.STEPS.slice(0, i + 1).some(q => q.tiles)) return;
+  const A = G.START;
+  st.zones.concat(st.services).map(box).concat(st.roads.map(roadBox)).forEach(b =>
+    assert(b[0] >= A[0] && b[1] >= A[1] && b[2] <= A[2] && b[3] <= A[3], s.title + ' ' + show(b)));
+}));
+test('area iniziale non più grande di 9 caselle', () => assert(G.START[2] - G.START[0] <= 1800 && G.START[3] - G.START[1] <= 1800));
+test('la rete è collegata allo svincolo a ogni passo', () => all((st, i) => {
+  const segs = G.segments(i), k = p => p.join(), seen = new Set(['0,0']);
+  for (let go = true; go;) { go = false; segs.forEach(s => { const a = seen.has(k(s.a)), b = seen.has(k(s.b)); if (a !== b) { seen.add(k(s.a)); seen.add(k(s.b)); go = true; } }); }
+  segs.forEach(s => assert(seen.has(k(s.a)), i + ' ' + show(s)));
+}));
+test('case e lavoro crescono insieme', () => { const r = []; for (let i = 0; i < N; i++) { const t = G.totals(i); r.push(t.jobs / (t.res / 2)); }
+  console.log('    posti per lavoratore: ' + r.map(x => x.toFixed(2)).join(' '));
+  r.forEach((x, i) => assert(x >= 0.6 && x <= 1.6, 'passo ' + (i + 1) + ': ' + x.toFixed(2))); });
+test('la città cresce per gradi: mai più del triplo delle celle in un passo', () => { for (let i = 1; i < N; i++) assert(G.totals(i).cells <= 3 * G.totals(i - 1).cells, 'passo ' + (i + 1)); });
+test('le linee corrono su strade costruite', () => all((st, i) => st.lines.filter(l => l.t !== 'metro').forEach(l => {
+  for (let k = 1; k < l.p.length; k++) {
+    const a = l.p[k - 1], b = l.p[k];
+    for (let u = 0; u <= 1; u += 0.05) { const x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u;
+      assert(st.roads.some(r => { const q = roadBox(r); return x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]; }), i + ' ' + l.n + ' ' + x + ',' + y); }
+  }
+})));
+console.log('OK: ' + n + ' test');
